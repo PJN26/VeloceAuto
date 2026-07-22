@@ -3,6 +3,7 @@ const cors = require('cors');
 const helmet = require('helmet');
 const morgan = require('morgan');
 const cookieParser = require('cookie-parser');
+const authRoutes = require('./routes/authRoutes');
 
 const app = express();
 
@@ -18,5 +19,7 @@ app.get('/api/health', (req, res) => {
     message: 'API is running'
   });
 });
+
+app.use('/api/auth', authRoutes);
 
 module.exports = app;
