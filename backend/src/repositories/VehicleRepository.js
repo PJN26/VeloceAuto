@@ -28,7 +28,7 @@ class VehicleRepository {
   }
 
   async update(id, updateData) {
-    return await Vehicle.findByIdAndUpdate(id, updateData, { new: true, runValidators: true }).populate('createdBy', 'name email role');
+    return await Vehicle.findByIdAndUpdate(id, updateData, { returnDocument: 'after', runValidators: true }).populate('createdBy', 'name email role');
   }
 
   async delete(id) {
