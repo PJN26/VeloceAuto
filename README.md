@@ -419,3 +419,32 @@ Allows customers and admins to purchase cars from the catalog:
 2. **Interactive States**: The button changes to a disabled spinner to prevent double submissions.
 3. **Local State Sync**: On successful API completion, a success toast alert triggers and the inventory count decrements locally in real-time.
 4. **Button Lock**: The "Purchase" button automatically locks and shows "Sold Out" when a vehicle's `quantity === 0`.
+
+---
+
+## 19. Admin Vehicle Management Panel
+
+The **Admin Control Center** (available at `/admin`) provides full administrative command over the car dealership inventory catalog:
+* **Interactive Data Table**: Lists all catalog items with their specifications, quantities, prices, unique VIN numbers, and status indicators.
+* **Add Vehicle**: Opens an entry form modal to add a new car to the database.
+* **Edit Vehicle**: Pre-populates the shared form modal to modify catalog specifications of existing vehicles.
+* **Delete Vehicle**: Requests custom window validation confirmation before dispatching deletion commands.
+* **Restock Vehicle**: Offers positive-integer restock counts to increment stock levels.
+
+---
+
+## 20. Role-Based Route Protection
+
+Access controls are enforced on both the routing table and layout views:
+1. **Route Guards**: [ProtectedRoute.jsx](file:///e:/Placement/Incubyte_Project/car-dealership-inventory/frontend/src/routes/ProtectedRoute.jsx) checks the authenticated user's role parameters against the route's `allowedRoles` array.
+2. **Access Denied Screen**: Non-admin users attempting to load `/admin` directly will see an overlay warning screen advising they lack privileges, with a link to navigate back to `/dashboard`.
+3. **Responsive Navbar**: The [Navbar](file:///e:/Placement/Incubyte_Project/car-dealership-inventory/frontend/src/components/layout/Navbar.jsx) displays an "Admin Panel" link next to the logo *only* when the authenticated user's role is `admin`.
+
+---
+
+## 21. Admin CRUD & Restock Workflow
+
+* **Create**: `POST /api/vehicles` (Request: all specifications, Response: created vehicle profile).
+* **Update**: `PUT /api/vehicles/:id` (Request: modified fields, Response: updated vehicle profile).
+* **Delete**: `DELETE /api/vehicles/:id` (Response: success confirmation). Wipes listing from active table layout on confirmation.
+* **Restock**: `POST /api/vehicles/:id/restock` (Request: `{ quantity }`, Response: updated vehicle profile). Increment stock values dynamically.

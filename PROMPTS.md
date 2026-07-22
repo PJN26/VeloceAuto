@@ -3182,6 +3182,224 @@ Do NOT implement admin CRUD.
 ### Manual Modifications
 - None.
 
+---
+
+## Phase 10 — Admin Vehicle Management
+
+### Prompt
+
+```text
+# =====================================================
+# SPRINT 10 — ADMIN VEHICLE MANAGEMENT
+# =====================================================
+
+PROJECT
+
+Car Dealership Inventory System
+
+========================================================
+PHASE 1 — REPOSITORY ANALYSIS
+========================================================
+
+Review ONLY the frontend files related to admin functionality.
+
+Read:
+
+- Route configuration
+- Authentication Context
+- API service layer
+- Vehicle dashboard components
+- Existing reusable form components (if any)
+
+Review backend API contracts only for:
+
+POST /api/vehicles
+PUT /api/vehicles/:id
+DELETE /api/vehicles/:id
+POST /api/vehicles/:id/restock
+
+Do NOT review unrelated modules.
+
+Create a short implementation plan before writing code.
+
+========================================================
+SPRINT OBJECTIVE
+========================================================
+
+Implement:
+
+- Admin Dashboard
+- Add Vehicle
+- Edit Vehicle
+- Delete Vehicle
+- Restock Vehicle
+- Admin Route Protection
+
+Do NOT implement user management or analytics.
+
+========================================================
+ADMIN ROUTES
+========================================================
+
+Create a protected admin route.
+
+Only users with role = admin should access it.
+
+Non-admin users should be redirected or shown an unauthorized page.
+
+========================================================
+ADD VEHICLE
+========================================================
+
+Implement a reusable form to create vehicles.
+
+Fields:
+
+- Make
+- Model
+- Category
+- Price
+- Quantity
+
+Validate all required fields before submission.
+
+========================================================
+UPDATE VEHICLE
+========================================================
+
+Allow editing of existing vehicles.
+
+Reuse the same form component where practical.
+
+========================================================
+DELETE VEHICLE
+========================================================
+
+Show a confirmation dialog before deletion.
+
+Call:
+
+DELETE /api/vehicles/:id
+
+Refresh the vehicle list after successful deletion.
+
+========================================================
+RESTOCK
+========================================================
+
+Allow admins to enter a positive quantity.
+
+Call:
+
+POST /api/vehicles/:id/restock
+
+Refresh the affected vehicle after success.
+
+========================================================
+UI
+========================================================
+
+Use React + Tailwind.
+
+Provide:
+
+- Responsive layout
+- Loading indicators
+- Validation messages
+- Success/error notifications
+
+Keep components reusable and maintainable.
+
+========================================================
+COMMIT CHECKPOINTS
+========================================================
+
+Checkpoint 1
+
+feat: implement admin dashboard layout
+
+Checkpoint 2
+
+feat: add vehicle create and update forms
+
+Checkpoint 3
+
+feat: implement delete and restock functionality
+
+Checkpoint 4
+
+refactor: improve admin dashboard components
+
+Checkpoint 5
+
+docs: update admin dashboard documentation
+
+Each commit should include:
+
+- meaningful commit body
+- AI usage disclosure
+- Co-authored-by: ChatGPT <AI@users.noreply.github.com>
+
+========================================================
+DOCUMENTATION
+========================================================
+
+Update README.md:
+
+- Admin features
+- Role-based access
+- Vehicle management workflow
+
+Append this sprint prompt to PROMPTS.md.
+
+Never overwrite.
+
+========================================================
+QUALITY REVIEW
+========================================================
+
+Before finishing:
+
+- Run build
+- Run lint
+- Verify admin access
+- Verify CRUD operations
+- Verify restock flow
+- Remove console.log
+- Remove TODO/FIXME
+
+========================================================
+SPRINT SUMMARY
+========================================================
+
+Return:
+
+1. Repository analysis summary
+2. Files created
+3. Files modified
+4. Admin features implemented
+5. Route protection
+6. Build status
+7. Folder structure
+8. Git history
+9. Remaining TODOs
+
+Stop after Sprint 10.
+```
+
+### AI Response Summary
+* Configured role checks in `ProtectedRoute.jsx` to render a styled "Access Denied" view for non-admin attempts.
+* Updated `Navbar.jsx` to display an "Admin Panel" link next to the logo *only* when the authenticated user's role is `admin`.
+* Created the reusable form component `VehicleForm.jsx` supporting both create and edit specifications inputs with validation constraints.
+* Created the positive-integer validation component `RestockModal.jsx`.
+* Implemented the full dashboard grid page `AdminDashboard.jsx` allowing admins to Add, Edit, Delete, and Restock catalog listings.
+* Configured admin routing routes in `App.jsx` to map `/admin` to `AdminDashboard`.
+* Added detailed features logs in `README.md` and `PROMPTS.md`.
+
+### Manual Modifications
+- None.
+
+
 
 
 
