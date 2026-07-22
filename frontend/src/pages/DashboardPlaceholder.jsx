@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import toast from 'react-hot-toast';
+import { motion } from 'framer-motion';
 import api from '../services/api';
 import SearchFilters from '../components/vehicle/SearchFilters';
 import VehicleCard from '../components/vehicle/VehicleCard';
@@ -111,111 +112,181 @@ function DashboardPlaceholder() {
   };
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-      {/* Dashboard Top Section */}
-      <div className="mb-6 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
-        <div>
-          <h1 className="text-2xl md:text-3xl font-extrabold tracking-tight text-white">
-            Vehicle Catalog
-          </h1>
-          <p className="text-slate-400 text-sm mt-1">
-            Browse our complete inventory, search for specific models, and make purchases.
-          </p>
+    <div className="w-full bg-brand-bg min-h-screen text-white">
+      {/* Premium Hero Section */}
+      <div className="relative h-[75vh] w-full flex items-center justify-center overflow-hidden border-b border-brand-border bg-slate-950">
+        {/* Dark overlay graphic of sports car */}
+        <div 
+          className="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1617788138017-80ad40651399?w=1600&auto=format&fit=crop&q=80')] bg-cover bg-center"
+          style={{ filter: 'brightness(0.35)' }}
+        ></div>
+        
+        {/* Gradient overlays */}
+        <div className="absolute inset-0 bg-gradient-to-t from-brand-bg via-brand-bg/40 to-transparent"></div>
+        
+        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center z-10 flex flex-col items-center">
+          <motion.span 
+            initial={{ opacity: 0, y: 15 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6 }}
+            className="text-brand-red font-poppins text-xs md:text-sm font-black tracking-[0.25em] uppercase mb-4"
+          >
+            Exceptional Cars. Exceptional Experience.
+          </motion.span>
+          <motion.h1 
+            initial={{ opacity: 0, y: 25 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.7, delay: 0.1 }}
+            className="text-4xl md:text-7xl font-poppins font-black uppercase text-white tracking-tight leading-none mb-6"
+          >
+            Find Your <span className="text-brand-red">Perfect Match</span>
+          </motion.h1>
+          <motion.p 
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8, delay: 0.2 }}
+            className="max-w-2xl text-brand-muted text-sm md:text-base mb-8 font-light leading-relaxed"
+          >
+            Discover a curated collection of ultra-luxury performance vehicles, supercars, and premium family utility transports. Engineered to inspire your journey.
+          </motion.p>
+          <motion.div 
+            initial={{ opacity: 0, scale: 0.95 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 0.6, delay: 0.3 }}
+            className="flex flex-col sm:flex-row gap-4 items-center justify-center"
+          >
+            <button
+              onClick={() => {
+                document.getElementById('catalog-section')?.scrollIntoView({ behavior: 'smooth' });
+              }}
+              className="px-8 py-3.5 rounded-xl bg-brand-red hover:bg-red-500 font-poppins font-bold text-sm text-white shadow-xl shadow-brand-red/20 hover:shadow-brand-red/40 hover:-translate-y-0.5 active:scale-95 transition-all duration-300 cursor-pointer"
+            >
+              Browse Inventory
+            </button>
+            <button
+              onClick={() => {
+                document.getElementById('catalog-section')?.scrollIntoView({ behavior: 'smooth' });
+              }}
+              className="px-8 py-3.5 rounded-xl bg-brand-surface hover:bg-slate-800 border border-brand-border text-sm font-poppins font-bold text-white hover:border-brand-red/30 hover:-translate-y-0.5 active:scale-95 transition-all duration-300 cursor-pointer"
+            >
+              Learn More
+            </button>
+          </motion.div>
         </div>
       </div>
 
-      {/* Filter Control Box */}
-      <SearchFilters onFilterChange={handleFilterChange} />
+      {/* Catalog Display container */}
+      <div id="catalog-section" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 scroll-mt-24">
+        {/* Dashboard Top Section */}
+        <div className="mb-8 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+          <div>
+            <h2 className="text-2xl md:text-4xl font-poppins font-black uppercase text-white tracking-tight">
+              Vehicle Catalog
+            </h2>
+            <p className="text-brand-muted text-sm mt-1">
+              Browse our complete inventory, search for specific models, and make purchases.
+            </p>
+          </div>
+        </div>
 
-      {/* Dynamic Grid Contents */}
-      {error ? (
-        /* Error panel */
-        <div className="bg-slate-900/50 border border-slate-800 rounded-2xl p-12 text-center shadow-md">
-          <div className="w-12 h-12 rounded-full bg-red-500/10 text-red-400 flex items-center justify-center mx-auto mb-4">
-            <svg className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2">
-              <path strokeLinecap="round" strokeLinejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
-            </svg>
-          </div>
-          <h3 className="text-lg font-bold text-white mb-2">Error Loading Catalog</h3>
-          <p className="text-sm text-slate-400 max-w-sm mx-auto mb-6">{error}</p>
-          <button
-            onClick={fetchVehicles}
-            className="px-4 py-2 bg-indigo-600 hover:bg-indigo-500 text-white font-semibold text-xs rounded-xl shadow-lg transition-colors active:scale-95"
-          >
-            Try Again
-          </button>
-        </div>
-      ) : loading && vehicles.length === 0 ? (
-        /* Grid Loader Skeleton */
-        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
-          {[...Array(8)].map((_, index) => (
-            <div
-              key={index}
-              className="bg-slate-900/20 border border-slate-850 rounded-2xl p-5 h-[360px] animate-pulse flex flex-col justify-between"
-            >
-              <div className="bg-slate-850 h-32 rounded-xl mb-4"></div>
-              <div>
-                <div className="h-4 bg-slate-800 rounded w-2/3 mb-2"></div>
-                <div className="h-3.5 bg-slate-850 rounded w-1/2 mb-4"></div>
-              </div>
-              <div className="flex items-center justify-between border-t border-slate-850 pt-4">
-                <div className="h-6 bg-slate-800 rounded w-1/3"></div>
-                <div className="h-8 bg-slate-800 rounded w-24"></div>
-              </div>
+        {/* Filter Control Box */}
+        <SearchFilters onFilterChange={handleFilterChange} />
+
+        {/* Dynamic Grid Contents */}
+        {error ? (
+          /* Error panel */
+          <div className="bg-brand-surface border border-brand-border rounded-2xl p-12 text-center shadow-md">
+            <div className="w-12 h-12 rounded-full bg-red-500/10 text-red-400 flex items-center justify-center mx-auto mb-4">
+              <svg className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2">
+                <path strokeLinecap="round" strokeLinejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+              </svg>
             </div>
-          ))}
-        </div>
-      ) : vehicles.length === 0 ? (
-        /* Empty State Screen */
-        <div className="bg-slate-900/30 border border-slate-800/80 rounded-2xl p-16 text-center shadow-lg">
-          <div className="w-16 h-16 rounded-full bg-slate-800/50 text-slate-500 flex items-center justify-center mx-auto mb-4">
-            <svg className="w-8 h-8" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="1.5">
-              <path strokeLinecap="round" strokeLinejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
-            </svg>
+            <h3 className="text-lg font-bold text-white mb-2">Error Loading Catalog</h3>
+            <p className="text-sm text-brand-muted max-w-sm mx-auto mb-6">{error}</p>
+            <button
+              onClick={fetchVehicles}
+              className="px-5 py-2.5 bg-brand-red hover:bg-red-500 text-white font-bold text-xs rounded-xl shadow-lg transition-all active:scale-95 cursor-pointer"
+            >
+              Try Again
+            </button>
           </div>
-          <h3 className="text-lg font-bold text-white mb-2">No Vehicles Found</h3>
-          <p className="text-sm text-slate-400 max-w-sm mx-auto">
-            {"We couldn't find any vehicles matching your search criteria. Try modifying your filters or clear them to see all."}
-          </p>
-        </div>
-      ) : (
-        /* Grid Display list */
-        <div>
+        ) : loading && vehicles.length === 0 ? (
+          /* Grid Loader Skeleton */
           <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
-            {vehicles.map((vehicle) => (
-              <VehicleCard
-                key={vehicle._id}
-                vehicle={vehicle}
-                onPurchase={handlePurchase}
-                isPurchasing={purchasingId === vehicle._id}
-              />
+            {[...Array(8)].map((_, index) => (
+              <div
+                key={index}
+                className="bg-brand-surface/30 border border-brand-border rounded-2xl p-5 h-[360px] animate-pulse flex flex-col justify-between"
+              >
+                <div className="bg-brand-border/40 h-32 rounded-xl mb-4"></div>
+                <div>
+                  <div className="h-4 bg-brand-border/60 rounded w-2/3 mb-2"></div>
+                  <div className="h-3.5 bg-brand-border/40 rounded w-1/2 mb-4"></div>
+                </div>
+                <div className="flex items-center justify-between border-t border-brand-border pt-4">
+                  <div className="h-6 bg-brand-border/60 rounded w-1/3"></div>
+                  <div className="h-8 bg-brand-border/60 rounded w-24"></div>
+                </div>
+              </div>
             ))}
           </div>
-
-          {/* Pagination Controls */}
-          {pagination.totalPages > 1 && (
-            <div className="mt-12 flex items-center justify-center gap-4">
-              <button
-                onClick={() => setPage((p) => Math.max(1, p - 1))}
-                disabled={!pagination.hasPrevPage || loading}
-                className="px-4 py-2 border border-slate-800 hover:border-slate-700 bg-slate-900/50 disabled:opacity-30 disabled:pointer-events-none text-slate-300 font-semibold rounded-xl text-xs uppercase tracking-wide transition-all active:scale-[0.98]"
-              >
-                Previous
-              </button>
-              <span className="text-xs font-mono text-slate-400 uppercase tracking-wider">
-                Page {pagination.currentPage} of {pagination.totalPages}
-              </span>
-              <button
-                onClick={() => setPage((p) => Math.min(pagination.totalPages, p + 1))}
-                disabled={!pagination.hasNextPage || loading}
-                className="px-4 py-2 border border-slate-800 hover:border-slate-700 bg-slate-900/50 disabled:opacity-30 disabled:pointer-events-none text-slate-300 font-semibold rounded-xl text-xs uppercase tracking-wide transition-all active:scale-[0.98]"
-              >
-                Next
-              </button>
+        ) : vehicles.length === 0 ? (
+          /* Empty State Screen */
+          <div className="bg-brand-surface/50 border border-brand-border rounded-2xl p-16 text-center shadow-lg">
+            <div className="w-16 h-16 rounded-full bg-brand-border/50 text-brand-muted flex items-center justify-center mx-auto mb-4">
+              <svg className="w-8 h-8" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="1.5">
+                <path strokeLinecap="round" strokeLinejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+              </svg>
             </div>
-          )}
-        </div>
-      )}
+            <h3 className="text-lg font-bold text-white mb-2">No Vehicles Found</h3>
+            <p className="text-sm text-brand-muted max-w-sm mx-auto">
+              {"We couldn't find any vehicles matching your search criteria. Try modifying your filters or clear them to see all."}
+            </p>
+          </div>
+        ) : (
+          /* Grid Display list */
+          <div>
+            <motion.div 
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5, delay: 0.1 }}
+              className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6"
+            >
+              {vehicles.map((vehicle) => (
+                <VehicleCard
+                  key={vehicle._id}
+                  vehicle={vehicle}
+                  onPurchase={handlePurchase}
+                  isPurchasing={purchasingId === vehicle._id}
+                />
+              ))}
+            </motion.div>
+
+            {/* Pagination Controls */}
+            {pagination.totalPages > 1 && (
+              <div className="mt-12 flex items-center justify-center gap-4">
+                <button
+                  onClick={() => setPage((p) => Math.max(1, p - 1))}
+                  disabled={!pagination.hasPrevPage || loading}
+                  className="px-4 py-2 border border-brand-border hover:border-brand-muted bg-brand-surface disabled:opacity-30 disabled:pointer-events-none text-slate-300 font-semibold rounded-xl text-xs uppercase tracking-wide transition-all active:scale-[0.98] cursor-pointer"
+                >
+                  Previous
+                </button>
+                <span className="text-xs font-mono text-brand-muted uppercase tracking-wider">
+                  Page {pagination.currentPage} of {pagination.totalPages}
+                </span>
+                <button
+                  onClick={() => setPage((p) => Math.min(pagination.totalPages, p + 1))}
+                  disabled={!pagination.hasNextPage || loading}
+                  className="px-4 py-2 border border-brand-border hover:border-brand-muted bg-brand-surface disabled:opacity-30 disabled:pointer-events-none text-slate-300 font-semibold rounded-xl text-xs uppercase tracking-wide transition-all active:scale-[0.98] cursor-pointer"
+                >
+                  Next
+                </button>
+              </div>
+            )}
+          </div>
+        )}
+      </div>
     </div>
   );
 }
