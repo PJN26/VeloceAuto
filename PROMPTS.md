@@ -4084,3 +4084,19 @@ Redesign UI/UX of Car Dealership Inventory System. Step 1: Theme System.
 
 ### AI Usage Disclosure
 This redesign step was implemented using Gemini AI assistance.
+
+---
+
+## Redesign Phase - Step 2: Homepage / Layout
+
+**Prompt**
+Redesign UI/UX of Car Dealership Inventory System. Step 2: Homepage / Layout (Navbar and styling).
+
+### AI Response Summary
+- Redesigned `Navbar.jsx` with a glassmorphic look using backing blur, dynamic shadow gradients, and theme transitions.
+- Added custom sun/moon theme toggler.
+- Integrated Framer Motion spring rotation/scale micro-animations on logo.
+- Replaced hardcoded text/bg colors in Navbar with theme-aware custom styles.
+
+### AI Usage Disclosure
+This redesign step was implemented using Gemini AI assistance.
