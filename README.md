@@ -390,3 +390,32 @@ We configure an API helper instance in [api.js](file:///e:/Placement/Incubyte_Pr
 Defined in [AuthContext.jsx](file:///e:/Placement/Incubyte_Project/car-dealership-inventory/frontend/src/context/AuthContext.jsx):
 1. **Auto-check**: On page load, if a token is present, verifies with `/api/auth/profile` to retrieve user information.
 2. **Global Access Hook**: Exposes login, registration, and logout handlers via the custom hook `useAuth()`.
+
+---
+
+## 16. Vehicle Dashboard Features
+
+The **Vehicle Dashboard** is the main dashboard workspace for authenticated users. It lists the vehicles available in the inventory catalog:
+* **Dynamic Grid Layout**: Responsive structure displaying vehicle details: Make, Model, Category, Price, and Quantity.
+* **Loading State**: An animated shimmer skeleton grid plays during initial loading states or search transitions.
+* **Empty State View**: Displays a clean panel when search inputs result in zero matches.
+* **Error State View**: An overlay panel displays if network or connection failures block API requests, offering a quick "Try Again" trigger.
+
+---
+
+## 17. Search & Filtering System
+
+The dashboard supports live filtering of the vehicle inventory list using the backend `/api/vehicles/search` endpoint:
+* **Debounced Inputs**: Key typing triggers a 400ms local timeout debounce to avoid spamming backend request listeners.
+* **Filter Fields**: Supports filtering by `make`, `model`, `category`, and price bounds (`minPrice`, `maxPrice`).
+* **Validation Guards**: Prevents making server queries with invalid parameters (e.g. `minPrice > maxPrice` or negative values) and displays error indicators under fields locally.
+
+---
+
+## 18. Vehicle Purchase Workflow
+
+Allows customers and admins to purchase cars from the catalog:
+1. **Purchase Trigger**: Clicking the "Purchase" button on a [VehicleCard](file:///e:/Placement/Incubyte_Project/car-dealership-inventory/frontend/src/components/vehicle/VehicleCard.jsx) initiates a transaction request `POST /api/vehicles/:id/purchase`.
+2. **Interactive States**: The button changes to a disabled spinner to prevent double submissions.
+3. **Local State Sync**: On successful API completion, a success toast alert triggers and the inventory count decrements locally in real-time.
+4. **Button Lock**: The "Purchase" button automatically locks and shows "Sold Out" when a vehicle's `quantity === 0`.

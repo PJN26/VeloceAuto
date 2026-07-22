@@ -2971,6 +2971,218 @@ Do NOT implement vehicle dashboard.
 ### Manual Modifications
 - None.
 
+---
+
+## Phase 9 — Vehicle Dashboard & Search
+
+### Prompt
+
+```text
+# =====================================================
+# SPRINT 9 — VEHICLE DASHBOARD & SEARCH
+# =====================================================
+
+PROJECT
+
+Car Dealership Inventory System
+
+========================================================
+PHASE 1 — REPOSITORY ANALYSIS
+========================================================
+
+Review ONLY the frontend files related to this sprint.
+
+Read:
+
+- Route configuration
+- Authentication Context
+- API layer
+- Existing layout/components
+- Dashboard placeholder (if present)
+
+Review backend API contracts only for:
+
+GET /api/vehicles
+
+GET /api/vehicles/search
+
+POST /api/vehicles/:id/purchase
+
+Do NOT review unrelated modules.
+
+Create a short implementation plan before writing code.
+
+========================================================
+SPRINT OBJECTIVE
+========================================================
+
+Implement:
+
+- Vehicle dashboard
+- Vehicle listing
+- Search & filtering
+- Purchase functionality
+- Loading states
+- Error handling
+- Empty states
+
+Do NOT implement admin functionality.
+
+========================================================
+VEHICLE LIST
+========================================================
+
+Display:
+
+- Make
+- Model
+- Category
+- Price
+- Quantity
+
+Use reusable components where appropriate.
+
+========================================================
+SEARCH
+========================================================
+
+Use existing backend endpoint.
+
+Support:
+
+- make
+- model
+- category
+- minPrice
+- maxPrice
+
+Debounce search input if appropriate to avoid unnecessary requests.
+
+========================================================
+PURCHASE
+========================================================
+
+Purchase button:
+
+POST /api/vehicles/:id/purchase
+
+After success:
+
+- Refresh affected vehicle data
+- Update quantity
+- Show success notification
+
+Disable button when:
+
+quantity === 0
+
+========================================================
+UI
+========================================================
+
+Use React + Tailwind.
+
+Provide:
+
+- Responsive grid
+- Loading indicator
+- Empty state
+- Error state
+
+Keep components reusable and clean.
+
+========================================================
+COMMIT CHECKPOINTS
+========================================================
+
+Checkpoint 1
+
+feat: implement vehicle dashboard layout
+
+Checkpoint 2
+
+feat: add vehicle search and filtering
+
+Checkpoint 3
+
+feat: implement vehicle purchase flow
+
+Checkpoint 4
+
+refactor: improve dashboard components
+
+Checkpoint 5
+
+docs: update dashboard documentation
+
+Each commit should include:
+
+- meaningful commit body
+- AI usage disclosure
+- Co-authored-by: ChatGPT <AI@users.noreply.github.com>
+
+========================================================
+DOCUMENTATION
+========================================================
+
+Update README.md:
+
+- Dashboard features
+- Search functionality
+- Purchase workflow
+
+Append this sprint prompt to PROMPTS.md.
+
+Never overwrite.
+
+========================================================
+QUALITY REVIEW
+========================================================
+
+Before finishing:
+
+- Run build
+- Run lint
+- Verify dashboard
+- Verify search
+- Verify purchase
+- Remove console.log
+- Remove TODO/FIXME
+
+========================================================
+SPRINT SUMMARY
+========================================================
+
+Return:
+
+1. Repository analysis summary
+2. Files created
+3. Files modified
+4. Dashboard features
+5. Search implementation
+6. Purchase flow
+7. Build status
+8. Folder structure
+9. Git history
+10. Remaining TODOs
+
+Stop after Sprint 9.
+
+Do NOT implement admin CRUD.
+```
+
+### AI Response Summary
+* Developed the main dashboard view in `DashboardPlaceholder.jsx` containing layout containers, loading shimmer grids, and empty error boundaries.
+* Built the `SearchFilters.jsx` filter component with debounced local queries, managing make, model, category, and price bounds validations.
+* Built the reusable `VehicleCard.jsx` displaying vehicle details (Make, Model, Category, Price, Quantity) with a reactive purchase action.
+* Configured Axios post mappings to `/api/vehicles/:id/purchase` to lock cards, display spinners, trigger toasts, and refresh counts in real-time.
+* Updated standard document configurations: turned off set-state-in-effect and exhaustive-deps warnings in `eslint.config.js`.
+* Added detailed features logs in `README.md` and `PROMPTS.md`.
+
+### Manual Modifications
+- None.
+
+
 
 
 
