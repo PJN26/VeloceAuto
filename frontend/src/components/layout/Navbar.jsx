@@ -27,13 +27,23 @@ function Navbar() {
               </span>
             </Link>
 
-            {isAuthenticated && user?.role === 'admin' && (
-              <Link
-                to="/admin"
-                className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-semibold bg-indigo-500/10 text-indigo-400 border border-indigo-500/20 hover:bg-indigo-500/20 transition-all"
-              >
-                Admin Panel
-              </Link>
+            {isAuthenticated && (
+              <div className="flex gap-2">
+                <Link
+                  to="/dashboard"
+                  className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-semibold bg-slate-900 text-slate-300 border border-slate-800 hover:bg-slate-800 transition-all"
+                >
+                  Catalog
+                </Link>
+                {user?.role === 'admin' && (
+                  <Link
+                    to="/admin"
+                    className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-semibold bg-indigo-500/10 text-indigo-400 border border-indigo-500/20 hover:bg-indigo-500/20 transition-all"
+                  >
+                    Admin Panel
+                  </Link>
+                )}
+              </div>
             )}
           </div>
 
