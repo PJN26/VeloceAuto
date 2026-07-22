@@ -83,21 +83,22 @@ function DashboardPlaceholder() {
       const response = await api.post(`/vehicles/${id}/purchase`);
       if (response.data?.success) {
         toast.success('Vehicle purchased successfully!', { id: toastId });
-        
+
         // Optimistically update quantity locally in state to keep UX responsive
         setVehicles((prevVehicles) =>
           prevVehicles.map((v) =>
             v._id === id ? { ...v, quantity: Math.max(0, v.quantity - 1) } : v
           )
         );
-        
+
         // Refresh full state in background to pull any changes
         fetchVehicles();
       } else {
         throw new Error('Transaction rejected by server.');
       }
     } catch (err) {
-      const errorMsg = err.response?.data?.error?.message || err.message || 'Failed to complete purchase.';
+      const errorMsg =
+        err.response?.data?.error?.message || err.message || 'Failed to complete purchase.';
       toast.error(errorMsg, { id: toastId });
       // Reload on conflict/out of stock errors
       fetchVehicles();
@@ -116,17 +117,17 @@ function DashboardPlaceholder() {
       {/* Cinematic Hero Section */}
       <div className="relative h-[85vh] w-full flex items-center justify-center overflow-hidden border-b border-brand-border/30 bg-zinc-950">
         {/* Dark overlay graphic of sports car */}
-        <div 
+        <div
           className="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1617788138017-80ad40651399?w=1600&auto=format&fit=crop&q=80')] bg-cover bg-center"
           style={{ filter: 'brightness(0.3)' }}
         ></div>
-        
+
         {/* Gradient overlays */}
         <div className="absolute inset-0 bg-gradient-to-t from-brand-bg via-brand-bg/50 to-transparent"></div>
         <div className="absolute inset-0 bg-radial-gradient from-transparent via-transparent to-zinc-950/70"></div>
-        
+
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center z-10 flex flex-col items-center">
-          <motion.span 
+          <motion.span
             initial={{ opacity: 0, y: 15 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6 }}
@@ -134,23 +135,27 @@ function DashboardPlaceholder() {
           >
             Exceptional Cars. Exceptional Experience.
           </motion.span>
-          <motion.h1 
+          <motion.h1
             initial={{ opacity: 0, y: 25 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, delay: 0.1 }}
             className="text-4xl md:text-8xl font-sans font-black uppercase text-white tracking-tight leading-none mb-6"
           >
-            Find Your <span className="font-display font-light italic lowercase text-brand-red">perfect match</span>
+            Find Your{' '}
+            <span className="font-display font-light italic lowercase text-brand-red">
+              perfect match
+            </span>
           </motion.h1>
-          <motion.p 
+          <motion.p
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.2 }}
             className="max-w-xl text-zinc-300 text-sm md:text-base mb-8 font-light leading-relaxed"
           >
-            Discover a curated collection of ultra-luxury performance vehicles, supercars, and premium family utility transports. Engineered to inspire your journey.
+            Discover a curated collection of ultra-luxury performance vehicles, supercars, and
+            premium family utility transports. Engineered to inspire your journey.
           </motion.p>
-          <motion.div 
+          <motion.div
             initial={{ opacity: 0, scale: 0.95 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.6, delay: 0.3 }}
@@ -177,7 +182,10 @@ function DashboardPlaceholder() {
       </div>
 
       {/* Catalog Display container */}
-      <div id="catalog-section" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 scroll-mt-24">
+      <div
+        id="catalog-section"
+        className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 scroll-mt-24"
+      >
         {/* Dashboard Top Section */}
         <div className="mb-12 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
           <div>
@@ -198,8 +206,18 @@ function DashboardPlaceholder() {
           /* Error panel */
           <div className="bg-brand-surface/30 backdrop-blur-md border border-brand-border/40 rounded-3xl p-12 text-center shadow-2xl">
             <div className="w-12 h-12 rounded-full bg-red-500/10 text-red-500 flex items-center justify-center mx-auto mb-4 border border-red-500/20">
-              <svg className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2">
-                <path strokeLinecap="round" strokeLinejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+              <svg
+                className="w-6 h-6"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+                strokeWidth="2"
+              >
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"
+                />
               </svg>
             </div>
             <h3 className="text-lg font-bold text-brand-text mb-2">Error Loading Catalog</h3>
@@ -235,19 +253,31 @@ function DashboardPlaceholder() {
           /* Empty State Screen */
           <div className="bg-brand-surface/30 backdrop-blur-md border border-brand-border/40 rounded-3xl p-16 text-center shadow-2xl">
             <div className="w-16 h-16 rounded-full bg-brand-border/20 text-brand-text-muted flex items-center justify-center mx-auto mb-4 border border-brand-border/40">
-              <svg className="w-7 h-7" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="1.5">
-                <path strokeLinecap="round" strokeLinejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+              <svg
+                className="w-7 h-7"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+                strokeWidth="1.5"
+              >
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"
+                />
               </svg>
             </div>
             <h3 className="text-lg font-bold text-brand-text mb-2">No Vehicles Found</h3>
             <p className="text-sm text-brand-text-muted max-w-sm mx-auto">
-              {"We couldn't find any vehicles matching your search criteria. Try modifying your filters or clear them to see all."}
+              {
+                "We couldn't find any vehicles matching your search criteria. Try modifying your filters or clear them to see all."
+              }
             </p>
           </div>
         ) : (
           /* Grid Display list */
           <div>
-            <motion.div 
+            <motion.div
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, delay: 0.1 }}

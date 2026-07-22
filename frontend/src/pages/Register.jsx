@@ -58,7 +58,7 @@ function Register() {
       <div className="absolute top-1/4 left-1/4 -translate-x-1/2 -translate-y-1/2 w-80 h-80 rounded-full bg-brand-red/5 blur-3xl pointer-events-none"></div>
       <div className="absolute bottom-1/4 right-1/4 translate-x-1/2 translate-y-1/2 w-80 h-80 rounded-full bg-brand-red/5 blur-3xl pointer-events-none"></div>
 
-      <motion.div 
+      <motion.div
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.6 }}
@@ -66,7 +66,13 @@ function Register() {
       >
         <Link to="/" className="flex items-center justify-center gap-2.5 group">
           <div className="w-12 h-12 rounded-xl bg-gradient-to-tr from-brand-red to-red-500 flex items-center justify-center shadow-lg shadow-brand-red/30 group-hover:scale-105 transition-transform duration-300">
-            <svg className="w-6 h-6 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2.5">
+            <svg
+              className="w-6 h-6 text-white"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+              strokeWidth="2.5"
+            >
               <path strokeLinecap="round" strokeLinejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
             </svg>
           </div>
@@ -79,13 +85,16 @@ function Register() {
         </h2>
         <p className="mt-2 text-center text-xs text-brand-text-muted uppercase tracking-wider">
           Or{' '}
-          <Link to="/login" className="font-bold text-brand-red hover:text-red-500 transition-colors">
+          <Link
+            to="/login"
+            className="font-bold text-brand-red hover:text-red-500 transition-colors"
+          >
             sign in to your existing account
           </Link>
         </p>
       </motion.div>
 
-      <motion.div 
+      <motion.div
         initial={{ opacity: 0, y: 25 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.6, delay: 0.1 }}
@@ -94,7 +103,10 @@ function Register() {
         <div className="bg-brand-card/40 backdrop-blur-xl border border-brand-border/40 py-8 px-6 shadow-2xl rounded-3xl sm:px-10">
           <form className="space-y-6" onSubmit={handleSubmit(onSubmit)}>
             <div>
-              <label htmlFor="name" className="block text-[10px] font-bold text-brand-text-muted uppercase tracking-widest mb-2">
+              <label
+                htmlFor="name"
+                className="block text-[10px] font-bold text-brand-text-muted uppercase tracking-widest mb-2"
+              >
                 Full Name
               </label>
               <div className="mt-1">
@@ -110,8 +122,16 @@ function Register() {
                 />
                 {errors.name && (
                   <p className="mt-1.5 text-xs text-red-500 font-medium flex items-center gap-1.5 animate-in fade-in duration-200">
-                    <svg className="w-3.5 h-3.5 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
-                      <path fillRule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7 4a1 1 0 11-2 0 1 1 0 012 0zm-1-9a1 1 0 00-1 1v4a1 1 0 102 0V6a1 1 0 00-1-1z" clipRule="evenodd" />
+                    <svg
+                      className="w-3.5 h-3.5 flex-shrink-0"
+                      fill="currentColor"
+                      viewBox="0 0 20 20"
+                    >
+                      <path
+                        fillRule="evenodd"
+                        d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7 4a1 1 0 11-2 0 1 1 0 012 0zm-1-9a1 1 0 00-1 1v4a1 1 0 102 0V6a1 1 0 00-1-1z"
+                        clipRule="evenodd"
+                      />
                     </svg>
                     {errors.name.message}
                   </p>
@@ -120,7 +140,10 @@ function Register() {
             </div>
 
             <div>
-              <label htmlFor="email" className="block text-[10px] font-bold text-brand-text-muted uppercase tracking-widest mb-2">
+              <label
+                htmlFor="email"
+                className="block text-[10px] font-bold text-brand-text-muted uppercase tracking-widest mb-2"
+              >
                 Email Address
               </label>
               <div className="mt-1">
@@ -140,8 +163,16 @@ function Register() {
                 />
                 {errors.email && (
                   <p className="mt-1.5 text-xs text-red-500 font-medium flex items-center gap-1.5 animate-in fade-in duration-200">
-                    <svg className="w-3.5 h-3.5 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
-                      <path fillRule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7 4a1 1 0 11-2 0 1 1 0 012 0zm-1-9a1 1 0 00-1 1v4a1 1 0 102 0V6a1 1 0 00-1-1z" clipRule="evenodd" />
+                    <svg
+                      className="w-3.5 h-3.5 flex-shrink-0"
+                      fill="currentColor"
+                      viewBox="0 0 20 20"
+                    >
+                      <path
+                        fillRule="evenodd"
+                        d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7 4a1 1 0 11-2 0 1 1 0 012 0zm-1-9a1 1 0 00-1 1v4a1 1 0 102 0V6a1 1 0 00-1-1z"
+                        clipRule="evenodd"
+                      />
                     </svg>
                     {errors.email.message}
                   </p>
@@ -150,7 +181,10 @@ function Register() {
             </div>
 
             <div>
-              <label htmlFor="password" className="block text-[10px] font-bold text-brand-text-muted uppercase tracking-widest mb-2">
+              <label
+                htmlFor="password"
+                className="block text-[10px] font-bold text-brand-text-muted uppercase tracking-widest mb-2"
+              >
                 Password
               </label>
               <div className="mt-1">
@@ -170,8 +204,16 @@ function Register() {
                 />
                 {errors.password && (
                   <p className="mt-1.5 text-xs text-red-500 font-medium flex items-center gap-1.5 animate-in fade-in duration-200">
-                    <svg className="w-3.5 h-3.5 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
-                      <path fillRule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7 4a1 1 0 11-2 0 1 1 0 012 0zm-1-9a1 1 0 00-1 1v4a1 1 0 102 0V6a1 1 0 00-1-1z" clipRule="evenodd" />
+                    <svg
+                      className="w-3.5 h-3.5 flex-shrink-0"
+                      fill="currentColor"
+                      viewBox="0 0 20 20"
+                    >
+                      <path
+                        fillRule="evenodd"
+                        d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7 4a1 1 0 11-2 0 1 1 0 012 0zm-1-9a1 1 0 00-1 1v4a1 1 0 102 0V6a1 1 0 00-1-1z"
+                        clipRule="evenodd"
+                      />
                     </svg>
                     {errors.password.message}
                   </p>
@@ -180,7 +222,10 @@ function Register() {
             </div>
 
             <div>
-              <label htmlFor="confirmPassword" className="block text-[10px] font-bold text-brand-text-muted uppercase tracking-widest mb-2">
+              <label
+                htmlFor="confirmPassword"
+                className="block text-[10px] font-bold text-brand-text-muted uppercase tracking-widest mb-2"
+              >
                 Confirm Password
               </label>
               <div className="mt-1">
@@ -197,8 +242,16 @@ function Register() {
                 />
                 {errors.confirmPassword && (
                   <p className="mt-1.5 text-xs text-red-500 font-medium flex items-center gap-1.5 animate-in fade-in duration-200">
-                    <svg className="w-3.5 h-3.5 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
-                      <path fillRule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7 4a1 1 0 11-2 0 1 1 0 012 0zm-1-9a1 1 0 00-1 1v4a1 1 0 102 0V6a1 1 0 00-1-1z" clipRule="evenodd" />
+                    <svg
+                      className="w-3.5 h-3.5 flex-shrink-0"
+                      fill="currentColor"
+                      viewBox="0 0 20 20"
+                    >
+                      <path
+                        fillRule="evenodd"
+                        d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7 4a1 1 0 11-2 0 1 1 0 012 0zm-1-9a1 1 0 00-1 1v4a1 1 0 102 0V6a1 1 0 00-1-1z"
+                        clipRule="evenodd"
+                      />
                     </svg>
                     {errors.confirmPassword.message}
                   </p>
@@ -215,8 +268,19 @@ function Register() {
               >
                 {loading ? (
                   <svg className="animate-spin h-4 w-4 text-white" fill="none" viewBox="0 0 24 24">
-                    <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"></circle>
-                    <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                    <circle
+                      className="opacity-25"
+                      cx="12"
+                      cy="12"
+                      r="10"
+                      stroke="currentColor"
+                      strokeWidth="4"
+                    ></circle>
+                    <path
+                      className="opacity-75"
+                      fill="currentColor"
+                      d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"
+                    ></path>
                   </svg>
                 ) : (
                   'Create Account'

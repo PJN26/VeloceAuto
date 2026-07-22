@@ -57,7 +57,7 @@ function AdminDashboard() {
     );
     try {
       const formData = new FormData();
-      
+
       // Append fields to FormData, skipping non-spec attributes
       Object.keys(data).forEach((key) => {
         if (['_id', 'createdBy', 'createdAt', 'updatedAt', 'images', '__v'].includes(key)) {
@@ -132,7 +132,9 @@ function AdminDashboard() {
     setRestockSubmitting(true);
     const toastId = toast.loading('Registering restock inventory count...');
     try {
-      const response = await api.post(`/vehicles/${id}/restock`, { quantity: parseInt(quantity, 10) });
+      const response = await api.post(`/vehicles/${id}/restock`, {
+        quantity: parseInt(quantity, 10),
+      });
       if (response.data?.success) {
         toast.success('Inventory stock level incremented successfully!', { id: toastId });
         setRestockOpen(false);
@@ -170,7 +172,9 @@ function AdminDashboard() {
       {/* Top Banner section */}
       <div className="mb-12 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-6 border-b border-brand-border/30 pb-8">
         <div>
-          <h1 className="text-3xl md:text-5xl font-sans font-black uppercase text-brand-text tracking-tight">Admin Control Center</h1>
+          <h1 className="text-3xl md:text-5xl font-sans font-black uppercase text-brand-text tracking-tight">
+            Admin Control Center
+          </h1>
           <p className="text-sm text-brand-text-muted mt-2">
             Manage showroom specifications, delete records, and restock catalog lines.
           </p>
@@ -180,7 +184,13 @@ function AdminDashboard() {
           onClick={openCreateModal}
           className="sm:self-center inline-flex items-center gap-2 px-6 py-3 bg-brand-red hover:bg-red-600 text-white text-xs font-bold uppercase tracking-widest rounded-xl shadow-lg shadow-brand-red/15 hover:shadow-brand-red/35 transition-all duration-300 active:scale-95 cursor-pointer"
         >
-          <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2.5">
+          <svg
+            className="w-4 h-4"
+            fill="none"
+            viewBox="0 0 24 24"
+            stroke="currentColor"
+            strokeWidth="2.5"
+          >
             <path strokeLinecap="round" strokeLinejoin="round" d="M12 4v16m8-8H4" />
           </svg>
           Add New Vehicle
@@ -208,7 +218,7 @@ function AdminDashboard() {
         <div className="bg-brand-surface/30 backdrop-blur-md border border-brand-border/40 rounded-3xl p-16 text-center shadow-2xl">
           <h3 className="text-lg font-bold text-brand-text mb-2">Inventory is Empty</h3>
           <p className="text-sm text-brand-text-muted max-w-sm mx-auto mb-6">
-            {"There are no vehicles currently stored in the system catalog database."}
+            {'There are no vehicles currently stored in the system catalog database.'}
           </p>
           <button
             onClick={openCreateModal}
@@ -223,13 +233,27 @@ function AdminDashboard() {
           <table className="min-w-full divide-y divide-brand-border/30">
             <thead className="bg-brand-surface/60">
               <tr>
-                <th className="px-6 py-4 text-left text-[10px] font-bold text-brand-text-muted uppercase tracking-widest">Make / Model</th>
-                <th className="px-6 py-4 text-left text-[10px] font-bold text-brand-text-muted uppercase tracking-widest">Category</th>
-                <th className="px-6 py-4 text-left text-[10px] font-bold text-brand-text-muted uppercase tracking-widest font-mono">VIN</th>
-                <th className="px-6 py-4 text-left text-[10px] font-bold text-brand-text-muted uppercase tracking-widest">Price</th>
-                <th className="px-6 py-4 text-left text-[10px] font-bold text-brand-text-muted uppercase tracking-widest">Qty</th>
-                <th className="px-6 py-4 text-left text-[10px] font-bold text-brand-text-muted uppercase tracking-widest">Status</th>
-                <th className="px-6 py-4 text-right text-[10px] font-bold text-brand-text-muted uppercase tracking-widest">Actions</th>
+                <th className="px-6 py-4 text-left text-[10px] font-bold text-brand-text-muted uppercase tracking-widest">
+                  Make / Model
+                </th>
+                <th className="px-6 py-4 text-left text-[10px] font-bold text-brand-text-muted uppercase tracking-widest">
+                  Category
+                </th>
+                <th className="px-6 py-4 text-left text-[10px] font-bold text-brand-text-muted uppercase tracking-widest font-mono">
+                  VIN
+                </th>
+                <th className="px-6 py-4 text-left text-[10px] font-bold text-brand-text-muted uppercase tracking-widest">
+                  Price
+                </th>
+                <th className="px-6 py-4 text-left text-[10px] font-bold text-brand-text-muted uppercase tracking-widest">
+                  Qty
+                </th>
+                <th className="px-6 py-4 text-left text-[10px] font-bold text-brand-text-muted uppercase tracking-widest">
+                  Status
+                </th>
+                <th className="px-6 py-4 text-right text-[10px] font-bold text-brand-text-muted uppercase tracking-widest">
+                  Actions
+                </th>
               </tr>
             </thead>
             <tbody className="divide-y divide-brand-border/20">
@@ -237,7 +261,9 @@ function AdminDashboard() {
                 <tr key={v._id} className="hover:bg-brand-surface/40 transition-colors">
                   <td className="px-6 py-4 whitespace-nowrap">
                     <div className="text-sm font-bold text-brand-text">{v.make}</div>
-                    <div className="text-xs text-brand-text-muted mt-0.5 uppercase tracking-wider">{v.model} ({v.year})</div>
+                    <div className="text-xs text-brand-text-muted mt-0.5 uppercase tracking-wider">
+                      {v.model} ({v.year})
+                    </div>
                   </td>
                   <td className="px-6 py-4 whitespace-nowrap text-xs text-brand-text-muted capitalize">
                     {v.category || '—'}
@@ -257,8 +283,8 @@ function AdminDashboard() {
                         v.quantity === 0
                           ? 'bg-red-500/10 text-red-500 border-red-500/20'
                           : v.status === 'available'
-                          ? 'bg-emerald-500/10 text-emerald-400 border-emerald-500/20'
-                          : 'bg-amber-500/10 text-amber-400 border-amber-500/20'
+                            ? 'bg-emerald-500/10 text-emerald-400 border-emerald-500/20'
+                            : 'bg-amber-500/10 text-amber-400 border-amber-500/20'
                       }`}
                     >
                       {v.quantity === 0 ? 'Out of Stock' : v.status}

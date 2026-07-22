@@ -1,27 +1,27 @@
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Outfit:wght@300;400;500;600;700;800;900&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap');
-@import "tailwindcss";
+@import 'tailwindcss';
 
 :root {
   /* Dark Mode (Default) */
-  --brand-red: #DC2626;
-  --brand-bg: #09090B;
+  --brand-red: #dc2626;
+  --brand-bg: #09090b;
   --brand-surface: #121214;
-  --brand-card: #18181C;
-  --brand-border: #27272A;
-  --brand-muted: #A1A1AA;
-  --brand-text: #FFFFFF;
-  --brand-text-muted: #71717A;
+  --brand-card: #18181c;
+  --brand-border: #27272a;
+  --brand-muted: #a1a1aa;
+  --brand-text: #ffffff;
+  --brand-text-muted: #71717a;
 }
 
 html.light {
   /* Optional Light Mode */
-  --brand-bg: #F4F4F5;
-  --brand-surface: #FFFFFF;
-  --brand-card: #FAFAFA;
-  --brand-border: #E4E4E7;
-  --brand-muted: #71717A;
-  --brand-text: #09090B;
-  --brand-text-muted: #52525B;
+  --brand-bg: #f4f4f5;
+  --brand-surface: #ffffff;
+  --brand-card: #fafafa;
+  --brand-border: #e4e4e7;
+  --brand-muted: #71717a;
+  --brand-text: #09090b;
+  --brand-text-muted: #52525b;
 }
 
 @theme {
@@ -44,25 +44,32 @@ body {
   color: var(--brand-text);
   font-family: var(--font-sans);
   overflow-x: hidden;
-  transition: background-color 0.3s ease, color 0.3s ease;
+  transition:
+    background-color 0.3s ease,
+    color 0.3s ease;
 }
 
-h1, h2, h3, h4, h5, h6 {
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
   font-family: var(--font-poppins);
   color: var(--brand-text);
 }
 
-button, 
-[type="button"], 
-[type="reset"], 
-[type="submit"] {
+button,
+[type='button'],
+[type='reset'],
+[type='submit'] {
   cursor: pointer;
 }
 
 button:disabled,
-[type="button"]:disabled,
-[type="reset"]:disabled,
-[type="submit"]:disabled {
+[type='button']:disabled,
+[type='reset']:disabled,
+[type='submit']:disabled {
   cursor: not-allowed;
 }
 

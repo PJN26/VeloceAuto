@@ -24,29 +24,41 @@ function Navbar() {
   };
 
   return (
-    <nav className={`sticky top-0 z-50 transition-all duration-300 ${
-      scrolled 
-        ? 'bg-brand-surface/75 backdrop-blur-xl border-b border-brand-border/40 shadow-2xl py-3' 
-        : 'bg-transparent border-b border-transparent py-5'
-    }`}>
+    <nav
+      className={`sticky top-0 z-50 transition-all duration-300 ${
+        scrolled
+          ? 'bg-brand-surface/75 backdrop-blur-xl border-b border-brand-border/40 shadow-2xl py-3'
+          : 'bg-transparent border-b border-transparent py-5'
+      }`}
+    >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-16">
           <div className="flex items-center gap-6">
             <Link to="/" className="flex items-center gap-2.5 group">
-              <motion.div 
+              <motion.div
                 whileHover={{ rotate: 10, scale: 1.05 }}
-                transition={{ type: "spring", stiffness: 350, damping: 15 }}
+                transition={{ type: 'spring', stiffness: 350, damping: 15 }}
                 className="w-10 h-10 rounded-xl bg-gradient-to-tr from-brand-red to-red-500 flex items-center justify-center shadow-lg shadow-brand-red/30 cursor-pointer"
               >
-                <svg className="w-5 h-5 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2.5">
-                  <path strokeLinecap="round" strokeLinejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+                <svg
+                  className="w-5 h-5 text-white"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                  stroke="currentColor"
+                  strokeWidth="2.5"
+                >
+                  <path
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    d="M13 10V3L4 14h7v7l9-11h-7z"
+                  />
                 </svg>
               </motion.div>
               <span className="text-xl font-poppins font-black uppercase tracking-wider text-brand-text">
                 Veloce<span className="text-brand-red">Auto</span>
               </span>
             </Link>
- 
+
             {isAuthenticated && user?.role === 'admin' && (
               <Link
                 to="/admin"
@@ -57,7 +69,7 @@ function Navbar() {
               </Link>
             )}
           </div>
- 
+
           <div className="flex items-center gap-4">
             {/* Theme Toggle Button */}
             <motion.button
@@ -67,12 +79,32 @@ function Navbar() {
               aria-label="Toggle theme"
             >
               {theme === 'dark' ? (
-                <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2">
-                  <path strokeLinecap="round" strokeLinejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364-6.364l-.707.707M6.343 17.657l-.707.707m0-12.728l.707.707m12.728 12.728l.707-.707M12 8a4 4 0 100 8 4 4 0 000-8z" />
+                <svg
+                  className="w-5 h-5"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                >
+                  <path
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364-6.364l-.707.707M6.343 17.657l-.707.707m0-12.728l.707.707m12.728 12.728l.707-.707M12 8a4 4 0 100 8 4 4 0 000-8z"
+                  />
                 </svg>
               ) : (
-                <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2">
-                  <path strokeLinecap="round" strokeLinejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+                <svg
+                  className="w-5 h-5"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                >
+                  <path
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"
+                  />
                 </svg>
               )}
             </motion.button>
@@ -81,15 +113,27 @@ function Navbar() {
               <div className="flex items-center gap-6">
                 <div className="hidden md:flex flex-col items-end text-right">
                   <span className="text-sm font-semibold text-brand-text">{user?.name}</span>
-                  <span className="text-[10px] text-brand-red font-mono uppercase tracking-widest font-semibold">{user?.role}</span>
+                  <span className="text-[10px] text-brand-red font-mono uppercase tracking-widest font-semibold">
+                    {user?.role}
+                  </span>
                 </div>
                 <button
                   onClick={handleLogout}
                   className="relative group overflow-hidden px-4 py-2 rounded-xl bg-brand-card border border-brand-border/40 hover:border-brand-red/50 text-brand-text-muted hover:text-brand-text transition-all duration-300 cursor-pointer"
                 >
                   <span className="relative z-10 font-medium text-sm flex items-center gap-2">
-                    <svg className="w-4 h-4 text-brand-red group-hover:text-brand-text transition-colors" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2">
-                      <path strokeLinecap="round" strokeLinejoin="round" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" />
+                    <svg
+                      className="w-4 h-4 text-brand-red group-hover:text-brand-text transition-colors"
+                      fill="none"
+                      viewBox="0 0 24 24"
+                      stroke="currentColor"
+                      strokeWidth="2"
+                    >
+                      <path
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"
+                      />
                     </svg>
                     Logout
                   </span>
