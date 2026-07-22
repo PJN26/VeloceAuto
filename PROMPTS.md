@@ -3399,6 +3399,219 @@ Stop after Sprint 10.
 ### Manual Modifications
 - None.
 
+---
+
+## Sprint 11 - Vehicle Image Upload
+
+### Prompt
+
+```text
+# =====================================================
+# SPRINT 11 — VEHICLE IMAGE UPLOAD
+# =====================================================
+
+PROJECT
+
+Car Dealership Inventory System
+
+========================================================
+PHASE 1 — REPOSITORY ANALYSIS
+========================================================
+
+Review ONLY the files related to image upload.
+
+Read:
+
+Backend:
+- Vehicle model
+- Vehicle controller
+- Vehicle service
+- Vehicle repository
+- Vehicle routes
+- Validation middleware
+- Environment configuration
+
+Frontend:
+- Vehicle dashboard
+- Admin vehicle form
+- API layer
+
+Do NOT review unrelated modules.
+
+Create a short implementation plan before writing code.
+
+========================================================
+SPRINT OBJECTIVE
+========================================================
+
+Implement vehicle image upload using:
+
+- Multer
+- Cloudinary
+
+Store only the Cloudinary secure URL in MongoDB.
+
+========================================================
+BACKEND
+========================================================
+
+Configure:
+
+- Cloudinary
+- Multer (memory storage preferred)
+
+Vehicle model:
+
+Add:
+
+image: String
+
+Create Vehicle:
+
+Accept multipart/form-data.
+
+Upload image to Cloudinary.
+
+Save secure_url.
+
+Update Vehicle:
+
+Replace image if a new image is provided.
+
+Keep existing image if no new file is uploaded.
+
+========================================================
+VALIDATION
+========================================================
+
+Allow:
+
+jpg
+
+jpeg
+
+png
+
+webp
+
+Reject unsupported file types.
+
+Maximum file size:
+
+5 MB
+
+Return proper HTTP status codes.
+
+========================================================
+FRONTEND
+========================================================
+
+Admin Form:
+
+- Image upload input
+- Preview selected image
+- Upload using multipart/form-data
+
+Dashboard:
+
+Display vehicle image.
+
+Provide a fallback placeholder when no image exists.
+
+========================================================
+COMMIT CHECKPOINTS
+========================================================
+
+Checkpoint 1
+
+chore: configure multer and cloudinary
+
+Checkpoint 2
+
+feat: implement vehicle image upload
+
+Checkpoint 3
+
+feat: display vehicle images in frontend
+
+Checkpoint 4
+
+refactor: improve image upload workflow
+
+Checkpoint 5
+
+docs: update image upload documentation
+
+Each commit should include:
+
+- meaningful commit body
+- AI usage disclosure
+- Co-authored-by: ChatGPT <AI@users.noreply.github.com>
+
+========================================================
+DOCUMENTATION
+========================================================
+
+Update README.md:
+
+- Cloudinary setup
+- Environment variables
+- Image upload workflow
+
+Append this sprint prompt to PROMPTS.md.
+
+Never overwrite existing content.
+
+========================================================
+QUALITY REVIEW
+========================================================
+
+Before finishing:
+
+- Run backend tests
+- Run frontend build
+- Run lint
+- Verify image upload
+- Verify image replacement
+- Remove console.log
+- Remove TODO/FIXME
+
+========================================================
+SPRINT SUMMARY
+========================================================
+
+Return:
+
+1. Repository analysis summary
+2. Files created
+3. Files modified
+4. Cloudinary configuration
+5. Multer configuration
+6. Image upload flow
+7. Build status
+8. Folder structure
+9. Git history
+10. Remaining TODOs
+
+Stop after Sprint 11.
+```
+
+### AI Response Summary
+* Configured Cloudinary inside `backend/src/utils/cloudinary.js` to upload file buffers utilizing `upload_stream`.
+* Configured Multer inside `backend/src/middleware/upload.js` with memory storage, size limits (5 MB), and format filters (.jpg, .jpeg, .png, .webp).
+* Updated the `Vehicle` mongoose model to include `image: String`.
+* Integrated Joi schema validation in `vehicleValidators.js` to allow optional `image`.
+* Updated `VehicleService`, `vehicleController`, and `vehicleRoutes` on the backend to handle multipart/form-data requests, pass uploaded images to Cloudinary, and save the secure url.
+* Added backend image upload integration tests in `backend/tests/vehicles/upload.test.js` covering successful uploads, file size limits, and type validations.
+* Built beautiful image upload inputs and instant previews in `VehicleForm.jsx`.
+* Modified `AdminDashboard.jsx` to submit form data as `FormData` instead of JSON.
+* Updated `VehicleCard.jsx` to render the uploaded vehicle image with fallback decorative illustrations.
+* Verified that both frontend and backend build, lint, and test suites are fully clean and passing.
+
+### Manual Modifications
+- None.
+
+
 
 
 

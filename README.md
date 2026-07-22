@@ -448,3 +448,33 @@ Access controls are enforced on both the routing table and layout views:
 * **Update**: `PUT /api/vehicles/:id` (Request: modified fields, Response: updated vehicle profile).
 * **Delete**: `DELETE /api/vehicles/:id` (Response: success confirmation). Wipes listing from active table layout on confirmation.
 * **Restock**: `POST /api/vehicles/:id/restock` (Request: `{ quantity }`, Response: updated vehicle profile). Increment stock values dynamically.
+
+---
+
+## 22. Vehicle Image Upload System (Multer & Cloudinary)
+
+This system implements vehicle image upload capabilities utilizing Multer for file extraction and Cloudinary for cloud hosting storage.
+
+### Cloudinary Configuration & Setup
+1. Create a Cloudinary account.
+2. Retrieve your **Cloud Name**, **API Key**, and **API Secret** from the Cloudinary Console Dashboard.
+3. Configure the environment variables in `backend/.env` (see the section below).
+
+### Environment Variables
+Configure the following variables in the `backend/.env` file:
+```env
+# Cloudinary Keys
+CLOUDINARY_CLOUD_NAME=your_cloudinary_cloud_name
+CLOUDINARY_API_KEY=your_cloudinary_api_key
+CLOUDINARY_API_SECRET=your_cloudinary_api_secret
+```
+
+### Image Upload Workflow
+1. **Frontend Request**: The admin clicks the upload input in [VehicleForm.jsx](file:///e:/Placement/Incubyte_Project/car-dealership-inventory/frontend/src/components/forms/VehicleForm.jsx) and selects a file (`.jpg`, `.jpeg`, `.png`, `.webp`).
+2. **Client-Side Validation**: Checks file type and size (< 5 MB) before sending.
+3. **Form Packaging**: [AdminDashboard.jsx](file:///e:/Placement/Incubyte_Project/car-dealership-inventory/frontend/src/pages/AdminDashboard.jsx) creates a `FormData` object containing text fields and the image file, making the API call with `multipart/form-data` headers.
+4. **Backend Processing**: 
+   - Multer middleware parses the incoming request in memory.
+   - Joi validation validates the request body.
+   - The file buffer is streamed to Cloudinary using `cloudinary.uploader.upload_stream`.
+   - The resulting secure url is saved in MongoDB under the `image` field.
