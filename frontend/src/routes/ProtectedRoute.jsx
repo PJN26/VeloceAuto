@@ -9,12 +9,12 @@ function ProtectedRoute({ allowedRoles }) {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-slate-950 flex flex-col items-center justify-center">
+      <div className="min-h-screen bg-brand-bg flex flex-col items-center justify-center">
         <div className="relative w-16 h-16">
-          <div className="absolute inset-0 border-4 border-indigo-500/20 rounded-full"></div>
-          <div className="absolute inset-0 border-4 border-t-indigo-500 rounded-full animate-spin"></div>
+          <div className="absolute inset-0 border-4 border-brand-red/20 rounded-full"></div>
+          <div className="absolute inset-0 border-4 border-t-brand-red rounded-full animate-spin"></div>
         </div>
-        <p className="mt-4 text-slate-400 font-medium tracking-wide animate-pulse">
+        <p className="mt-4 text-brand-text-muted font-medium tracking-wide animate-pulse">
           Initializing session...
         </p>
       </div>
@@ -28,12 +28,12 @@ function ProtectedRoute({ allowedRoles }) {
   // Check if role authorization restrictions apply
   if (allowedRoles && !allowedRoles.includes(user?.role)) {
     return (
-      <div className="min-h-screen bg-slate-950 text-slate-100 flex flex-col">
+      <div className="min-h-screen bg-brand-bg text-brand-text flex flex-col transition-colors duration-300">
         <Navbar />
         <main className="flex-grow flex items-center justify-center px-4 relative overflow-hidden">
-          <div className="absolute top-1/4 left-1/4 -translate-x-1/2 -translate-y-1/2 w-80 h-80 rounded-full bg-red-600/5 blur-3xl pointer-events-none"></div>
-          <div className="bg-slate-900/40 backdrop-blur-xl border border-slate-800/80 max-w-md w-full rounded-2xl p-8 text-center shadow-2xl z-10">
-            <div className="w-16 h-16 rounded-full bg-red-500/10 text-red-500 flex items-center justify-center mx-auto mb-6">
+          <div className="absolute top-1/4 left-1/4 -translate-x-1/2 -translate-y-1/2 w-80 h-80 rounded-full bg-brand-red/5 blur-3xl pointer-events-none"></div>
+          <div className="bg-brand-card/40 backdrop-blur-xl border border-brand-border/40 max-w-md w-full rounded-3xl p-8 text-center shadow-2xl z-10 animate-in fade-in zoom-in-95 duration-300">
+            <div className="w-16 h-16 rounded-full bg-brand-red/10 text-brand-red flex items-center justify-center mx-auto mb-6">
               <svg
                 className="w-8 h-8"
                 fill="none"
@@ -48,15 +48,17 @@ function ProtectedRoute({ allowedRoles }) {
                 />
               </svg>
             </div>
-            <h1 className="text-2xl font-black text-white mb-2">Access Denied</h1>
-            <p className="text-slate-400 text-sm mb-8 leading-relaxed">
+            <h1 className="text-2xl font-black text-brand-text tracking-tight uppercase mb-2">
+              Access Denied
+            </h1>
+            <p className="text-brand-text-muted text-sm mb-8 leading-relaxed">
               {
                 'You do not have the required administrative permissions to access the Admin Panel dashboard.'
               }
             </p>
             <Link
               to="/dashboard"
-              className="inline-flex items-center justify-center px-6 py-2.5 rounded-xl text-sm font-semibold text-white bg-indigo-600 hover:bg-indigo-500 transition-colors shadow-lg shadow-indigo-600/20 active:scale-95"
+              className="inline-flex items-center justify-center px-6 py-2.5 rounded-xl text-xs font-bold uppercase tracking-widest text-white bg-brand-red hover:bg-red-600 transition-all shadow-lg shadow-brand-red/15 hover:shadow-brand-red/35 active:scale-95 cursor-pointer"
             >
               Back to Dashboard
             </Link>
@@ -68,7 +70,7 @@ function ProtectedRoute({ allowedRoles }) {
   }
 
   return (
-    <div className="min-h-screen bg-slate-950 text-slate-100 flex flex-col">
+    <div className="min-h-screen bg-brand-bg text-brand-text flex flex-col transition-colors duration-300">
       <Navbar />
       <main className="flex-grow">
         <Outlet />
