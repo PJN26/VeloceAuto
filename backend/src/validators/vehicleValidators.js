@@ -47,7 +47,14 @@ const searchVehicleRules = [
   query('maxPrice')
     .optional()
     .custom((value, { req }) => {
-      if (req.query.minPrice !== undefined && parseFloat(value) < parseFloat(req.query.minPrice)) {
+      const minPriceVal = parseFloat(req.query.minPrice);
+      const maxPriceVal = parseFloat(value);
+      if (
+        req.query.minPrice !== undefined &&
+        !isNaN(minPriceVal) &&
+        !isNaN(maxPriceVal) &&
+        maxPriceVal < minPriceVal
+      ) {
         throw new Error('maxPrice must be greater than or equal to minPrice');
       }
       return true;
