@@ -1,18 +1,26 @@
-const { param, body } = require('express-validator');
+const Joi = require('joi');
 
-const purchaseRules = [param('id').isMongoId().withMessage('Invalid vehicle ID format')];
+const idParamSchema = Joi.object({
+  id: Joi.string()
+    .regex(/^[0-9a-fA-F]{24}$/)
+    .required()
+    .messages({
+      'string.pattern.base': 'Invalid vehicle ID format',
+      'string.empty': 'Invalid vehicle ID format',
+      'any.required': 'Invalid vehicle ID format',
+    }),
+});
 
-const restockRules = [
-  param('id').isMongoId().withMessage('Invalid vehicle ID format'),
-  body('quantity')
-    .exists()
-    .withMessage('Quantity is required')
-    .bail()
-    .isInt({ gt: 0 })
-    .withMessage('Quantity must be an integer greater than 0'),
-];
+const restockSchema = Joi.object({
+  quantity: Joi.number().integer().greater(0).required().messages({
+    'any.required': 'Quantity is required',
+    'number.base': 'Quantity must be an integer greater than 0',
+    'number.integer': 'Quantity must be an integer greater than 0',
+    'number.greater': 'Quantity must be an integer greater than 0',
+  }),
+});
 
 module.exports = {
-  purchaseRules,
-  restockRules,
+  idParamSchema,
+  restockSchema,
 };

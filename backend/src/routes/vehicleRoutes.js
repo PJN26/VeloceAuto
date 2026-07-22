@@ -1,25 +1,29 @@
 const express = require('express');
 const vehicleController = require('../controllers/vehicleController');
 const {
-  createVehicleRules,
-  updateVehicleRules,
-  searchVehicleRules,
+  createVehicleSchema,
+  updateVehicleSchema,
+  searchVehicleSchema,
 } = require('../validators/vehicleValidators');
 const validate = require('../middleware/validate');
 const { authenticateUser, authorizeRoles } = require('../middleware/authMiddleware');
 
-const { purchaseRules, restockRules } = require('../validators/inventoryValidators');
+const { idParamSchema, restockSchema } = require('../validators/inventoryValidators');
 
 const router = express.Router();
 
-router.post('/:id/purchase', authenticateUser, purchaseRules, validate, vehicleController.purchase);
+router.post(
+  '/:id/purchase',
+  authenticateUser,
+  validate({ params: idParamSchema }),
+  vehicleController.purchase
+);
 
 router.post(
   '/:id/restock',
   authenticateUser,
   authorizeRoles('admin'),
-  restockRules,
-  validate,
+  validate({ params: idParamSchema, body: restockSchema }),
   vehicleController.restock
 );
 
@@ -27,14 +31,18 @@ router.post(
   '/',
   authenticateUser,
   authorizeRoles('admin', 'manager'),
-  createVehicleRules,
-  validate,
+  validate({ body: createVehicleSchema }),
   vehicleController.create
 );
 
 router.get('/', authenticateUser, vehicleController.list);
 
-router.get('/search', authenticateUser, searchVehicleRules, validate, vehicleController.search);
+router.get(
+  '/search',
+  authenticateUser,
+  validate({ query: searchVehicleSchema }),
+  vehicleController.search
+);
 
 router.get('/:id', authenticateUser, vehicleController.getById);
 
@@ -42,8 +50,7 @@ router.put(
   '/:id',
   authenticateUser,
   authorizeRoles('admin', 'manager'),
-  updateVehicleRules,
-  validate,
+  validate({ body: updateVehicleSchema }),
   vehicleController.update
 );
 

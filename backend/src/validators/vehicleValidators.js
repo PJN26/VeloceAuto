@@ -1,68 +1,104 @@
-const { body, query } = require('express-validator');
+const Joi = require('joi');
 
-const createVehicleRules = [
-  body('make').trim().notEmpty().withMessage('Make is required'),
-  body('model').trim().notEmpty().withMessage('Model is required'),
-  body('category').optional().trim().notEmpty().withMessage('Category cannot be empty'),
-  body('year')
-    .isInt({ min: 1886, max: 2100 })
-    .withMessage('Year must be an integer between 1886 and 2100'),
-  body('vin').trim().notEmpty().withMessage('VIN is required'),
-  body('price').isFloat({ gt: 0 }).withMessage('Price must be a positive number'),
-  body('mileage').optional().isInt({ min: 0 }).withMessage('Mileage cannot be negative'),
-  body('status')
-    .optional()
-    .isIn(['available', 'reserved', 'sold'])
-    .withMessage('Status must be available, reserved, or sold'),
-  body('images').optional().isArray().withMessage('Images must be an array of strings'),
-];
+const createVehicleSchema = Joi.object({
+  make: Joi.string().trim().required().messages({
+    'string.empty': 'Make is required',
+    'any.required': 'Make is required',
+  }),
+  model: Joi.string().trim().required().messages({
+    'string.empty': 'Model is required',
+    'any.required': 'Model is required',
+  }),
+  category: Joi.string().trim().min(1).optional().messages({
+    'string.empty': 'Category cannot be empty',
+  }),
+  year: Joi.number().integer().min(1886).max(2100).required().messages({
+    'number.base': 'Year must be an integer between 1886 and 2100',
+    'number.integer': 'Year must be an integer between 1886 and 2100',
+    'number.min': 'Year must be an integer between 1886 and 2100',
+    'number.max': 'Year must be an integer between 1886 and 2100',
+    'any.required': 'Year must be an integer between 1886 and 2100',
+  }),
+  vin: Joi.string().trim().required().messages({
+    'string.empty': 'VIN is required',
+    'any.required': 'VIN is required',
+  }),
+  price: Joi.number().positive().required().messages({
+    'number.base': 'Price must be a positive number',
+    'number.positive': 'Price must be a positive number',
+    'any.required': 'Price must be a positive number',
+  }),
+  mileage: Joi.number().integer().min(0).optional().messages({
+    'number.base': 'Mileage cannot be negative',
+    'number.integer': 'Mileage cannot be negative',
+    'number.min': 'Mileage cannot be negative',
+  }),
+  status: Joi.string().valid('available', 'reserved', 'sold').optional().messages({
+    'any.only': 'Status must be available, reserved, or sold',
+  }),
+  images: Joi.array().items(Joi.string()).optional().messages({
+    'array.base': 'Images must be an array of strings',
+  }),
+}).unknown(true);
 
-const updateVehicleRules = [
-  body('make').optional().trim().notEmpty().withMessage('Make cannot be empty'),
-  body('model').optional().trim().notEmpty().withMessage('Model cannot be empty'),
-  body('category').optional().trim().notEmpty().withMessage('Category cannot be empty'),
-  body('year')
-    .optional()
-    .isInt({ min: 1886, max: 2100 })
-    .withMessage('Year must be an integer between 1886 and 2100'),
-  body('vin').optional().trim().notEmpty().withMessage('VIN cannot be empty'),
-  body('price').optional().isFloat({ gt: 0 }).withMessage('Price must be a positive number'),
-  body('mileage').optional().isInt({ min: 0 }).withMessage('Mileage cannot be negative'),
-  body('status')
-    .optional()
-    .isIn(['available', 'reserved', 'sold'])
-    .withMessage('Status must be available, reserved, or sold'),
-  body('images').optional().isArray().withMessage('Images must be an array of strings'),
-];
+const updateVehicleSchema = Joi.object({
+  make: Joi.string().trim().min(1).optional().messages({
+    'string.empty': 'Make cannot be empty',
+  }),
+  model: Joi.string().trim().min(1).optional().messages({
+    'string.empty': 'Model cannot be empty',
+  }),
+  category: Joi.string().trim().min(1).optional().messages({
+    'string.empty': 'Category cannot be empty',
+  }),
+  year: Joi.number().integer().min(1886).max(2100).optional().messages({
+    'number.base': 'Year must be an integer between 1886 and 2100',
+    'number.integer': 'Year must be an integer between 1886 and 2100',
+    'number.min': 'Year must be an integer between 1886 and 2100',
+    'number.max': 'Year must be an integer between 1886 and 2100',
+  }),
+  vin: Joi.string().trim().min(1).optional().messages({
+    'string.empty': 'VIN cannot be empty',
+  }),
+  price: Joi.number().positive().optional().messages({
+    'number.base': 'Price must be a positive number',
+    'number.positive': 'Price must be a positive number',
+  }),
+  mileage: Joi.number().integer().min(0).optional().messages({
+    'number.base': 'Mileage cannot be negative',
+    'number.integer': 'Mileage cannot be negative',
+    'number.min': 'Mileage cannot be negative',
+  }),
+  status: Joi.string().valid('available', 'reserved', 'sold').optional().messages({
+    'any.only': 'Status must be available, reserved, or sold',
+  }),
+  images: Joi.array().items(Joi.string()).optional().messages({
+    'array.base': 'Images must be an array of strings',
+  }),
+}).unknown(true);
 
-const searchVehicleRules = [
-  query('minPrice')
-    .optional()
-    .isFloat({ min: 0 })
-    .withMessage('minPrice must be greater than or equal to 0'),
-  query('maxPrice')
-    .optional()
-    .isFloat({ min: 0 })
-    .withMessage('maxPrice must be greater than or equal to 0'),
-  query('maxPrice')
-    .optional()
-    .custom((value, { req }) => {
-      const minPriceVal = parseFloat(req.query.minPrice);
-      const maxPriceVal = parseFloat(value);
-      if (
-        req.query.minPrice !== undefined &&
-        !isNaN(minPriceVal) &&
-        !isNaN(maxPriceVal) &&
-        maxPriceVal < minPriceVal
-      ) {
-        throw new Error('maxPrice must be greater than or equal to minPrice');
-      }
-      return true;
-    }),
-];
+const searchVehicleSchema = Joi.object({
+  minPrice: Joi.number().min(0).optional().messages({
+    'number.base': 'minPrice must be greater than or equal to 0',
+    'number.min': 'minPrice must be greater than or equal to 0',
+  }),
+  maxPrice: Joi.number().min(0).optional().messages({
+    'number.base': 'maxPrice must be greater than or equal to 0',
+    'number.min': 'maxPrice must be greater than or equal to 0',
+  }),
+})
+  .custom((value, helpers) => {
+    const minPrice = parseFloat(value.minPrice);
+    const maxPrice = parseFloat(value.maxPrice);
+    if (!isNaN(minPrice) && !isNaN(maxPrice) && maxPrice < minPrice) {
+      return helpers.message('maxPrice must be greater than or equal to minPrice');
+    }
+    return value;
+  })
+  .unknown(true);
 
 module.exports = {
-  createVehicleRules,
-  updateVehicleRules,
-  searchVehicleRules,
+  createVehicleSchema,
+  updateVehicleSchema,
+  searchVehicleSchema,
 };
