@@ -1,4 +1,28 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Poppins:wght@300;400;500;600;700;800;900&display=swap');
 @import "tailwindcss";
+
+@theme {
+  --color-brand-red: #DC2626;
+  --color-brand-bg: #0B0F19;
+  --color-brand-surface: #131A24;
+  --color-brand-card: #1A2332;
+  --color-brand-border: #2B3648;
+  --color-brand-muted: #B4BBC6;
+
+  --font-sans: 'Inter', sans-serif;
+  --font-poppins: 'Poppins', sans-serif;
+}
+
+body {
+  background-color: #0B0F19;
+  color: white;
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-poppins);
+}
 
 button, 
 [type="button"], 
@@ -12,4 +36,30 @@ button:disabled,
 [type="reset"]:disabled,
 [type="submit"]:disabled {
   cursor: not-allowed;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0B0F19;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #2B3648;
+  border-radius: 9999px;
+  border: 2px solid #0B0F19;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #DC2626;
+}
+
+/* Custom Selection */
+::selection {
+  background-color: #DC2626;
+  color: white;
 }
