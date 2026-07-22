@@ -149,3 +149,12 @@ All commits follow the **Conventional Commits** specification:
 *   `docs: ...` for documentation changes
 *   `refactor: ...` for structural edits without features
 *   `chore: ...` for package/config setups
+
+---
+
+## 6. Backend Testing Stack
+
+The backend test suite is configured with a robust local isolation model:
+*   **Jest**: Test orchestrator and assertion provider.
+*   **Supertest**: Handles routing agent simulator queries without binding the Express application to a real network port.
+*   **mongodb-memory-server**: Automates spinning up a sandboxed, in-memory MongoDB daemon locally. Mongoose connects to this temporary database instance, ensuring data changes do not leak between test cases.

@@ -616,3 +616,236 @@ Return
 
 Do not generate application logic.
 
+---
+
+## Phase 2 – Testing Infrastructure & Health Endpoint
+
+### Prompt
+
+```text
+You are a Senior Software Engineer working on a production-ready MERN application.
+
+Project:
+Car Dealership Inventory System
+
+Stack
+
+Backend
+- Node.js
+- Express (JavaScript)
+- MongoDB
+- Mongoose
+
+Testing
+- Jest
+- Supertest
+- mongodb-memory-server
+
+Architecture
+
+Controller
+↓
+
+Service
+↓
+
+Repository
+
+This project MUST follow Test Driven Development.
+
+=====================================================
+
+OBJECTIVE
+
+Build the complete backend testing infrastructure.
+
+This phase MUST contain proper RED → GREEN → REFACTOR commits.
+
+=====================================================
+
+Tasks
+
+1.
+
+Configure Jest for Node.js.
+
+2.
+
+Configure Supertest.
+
+3.
+
+Configure mongodb-memory-server.
+
+4.
+
+Create
+
+tests/setup.js
+
+that
+
+- connects to in-memory MongoDB before tests
+- clears database before each test
+- disconnects after all tests
+
+5.
+
+Create
+
+jest.config.js
+
+6.
+
+Update package.json scripts if needed.
+
+7.
+
+Create
+
+GET /api/health
+
+Return
+
+HTTP 200
+
+{
+  "success": true,
+  "message": "API is running"
+}
+
+This endpoint exists ONLY for verifying the testing setup.
+
+=====================================================
+
+TDD Workflow
+
+STEP 1 (RED)
+
+Write failing integration test for
+
+GET /api/health
+
+Verify
+
+Status 200
+
+Correct JSON
+
+Run tests.
+
+Tests must fail.
+
+-----------------------------------------------------
+
+Update PROMPTS.md
+
+Append this AI prompt.
+
+Update README.md
+
+Add a section describing
+
+Backend Testing Stack
+
+=====================================================
+
+Create Git Commit Automatically
+
+Title
+
+test: add health endpoint integration test
+
+Body
+
+Added the first failing integration test for the health endpoint as the initial
+step of the Test Driven Development workflow.
+
+Used ChatGPT to assist in generating the initial Jest and Supertest test structure.
+The test cases were reviewed and validated manually.
+
+Co-authored-by: ChatGPT <AI@users.noreply.github.com>
+
+=====================================================
+
+STEP 2 (GREEN)
+
+Implement the minimum code required to make the health endpoint test pass.
+
+Do NOT add unnecessary logic.
+
+Run tests until they pass.
+
+Update README if necessary.
+
+Commit automatically.
+
+Title
+
+feat: implement health check endpoint
+
+Body
+
+Implemented the minimal health check endpoint required to satisfy the
+existing integration test.
+
+Used ChatGPT to assist with the initial Express route structure.
+The implementation was reviewed and verified manually.
+
+Co-authored-by: ChatGPT <AI@users.noreply.github.com>
+
+=====================================================
+
+STEP 3 (REFACTOR)
+
+Review the testing setup.
+
+Improve readability.
+
+Extract reusable helpers if needed.
+
+Do not change behaviour.
+
+Run all tests again.
+
+Commit automatically.
+
+Title
+
+refactor: improve backend testing setup
+
+Body
+
+Refactored the testing infrastructure to improve maintainability while
+keeping all tests passing.
+
+Used ChatGPT to review the testing configuration and suggest improvements.
+All refactoring decisions were manually verified.
+
+Co-authored-by: ChatGPT <AI@users.noreply.github.com>
+
+=====================================================
+
+Deliverables
+
+Return
+
+1. Files created
+
+2. Files modified
+
+3. Test results
+
+4. Current coverage
+
+5. Folder structure
+
+6. Confirmation that all commits were created successfully
+
+Do not implement authentication.
+
+Do not implement business logic.
+
+Only complete the testing infrastructure.
+```
+
