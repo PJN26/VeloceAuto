@@ -3849,6 +3849,225 @@ Do NOT deploy the application.
 ### Manual Modifications
 - None.
 
+---
+
+## Sprint 13A - Theme, Layout & Branding
+
+### Prompt
+
+```text
+Use the provided image strictly for its visual style, dark/light theme contrast, typography hierarchy, and red/slate/white color palette. Do NOT copy the layout, text, logos, vehicles, or specific content from the reference image. Apply these aesthetic choices to a completely new UI design.
+
+# =====================================================
+# UI SPRINT 13A — THEME, LAYOUT & BRANDING
+# =====================================================
+
+IMPORTANT
+
+This sprint only improves the overall UI theme and layout.
+
+Do NOT modify:
+
+- Business Logic
+- APIs
+- Authentication
+- Context
+- Services
+- Dashboard logic
+- Vehicle Cards
+- Forms
+
+Everything must continue working exactly the same.
+
+========================================================
+
+OBJECTIVE
+
+Transform the application into a premium luxury automotive website using an original design.
+
+Do NOT copy any existing website.
+
+========================================================
+
+Create
+
+✓ Tailwind Theme
+
+✓ Premium Color Palette
+
+✓ Better Typography
+
+✓ Sticky Navbar
+
+✓ Hero Section
+
+✓ Footer
+
+✓ Global Styling
+
+✓ Framer Motion Animations
+
+========================================================
+
+COLOR PALETTE
+
+Primary
+
+#DC2626
+
+Background
+
+#0B0F19
+
+Surface
+
+#131A24
+
+Card
+
+#1A2332
+
+Border
+
+#2B3648
+
+Text
+
+White
+
+Secondary Text
+
+#B4BBC6
+
+========================================================
+
+TYPOGRAPHY
+
+Use
+
+Poppins
+
+Headings
+
+Inter
+
+Body
+
+========================================================
+
+Navbar
+
+Original design.
+
+Sticky.
+
+Transparent.
+
+Blur after scrolling.
+
+Responsive.
+
+========================================================
+
+Hero
+
+Original premium hero.
+
+Large automotive image.
+
+Dark overlay.
+
+Large typography.
+
+Animated CTA buttons.
+
+========================================================
+
+Footer
+
+Completely redesign.
+
+========================================================
+
+Global Styling
+
+Improve:
+
+Buttons
+
+Containers
+
+Spacing
+
+Scrollbar
+
+Selection
+
+Transitions
+
+========================================================
+
+Animations
+
+Use Framer Motion.
+
+Subtle.
+
+========================================================
+
+COMMITS
+
+Checkpoint 1
+
+style: implement premium theme system
+
+Checkpoint 2
+
+style: redesign navigation and hero
+
+Checkpoint 3
+
+style: redesign footer and global layout
+
+Checkpoint 4
+
+docs: update UI documentation
+
+========================================================
+
+Update
+
+README
+
+PROMPTS.md
+
+========================================================
+
+Run
+
+Build
+
+Lint
+
+Verify responsiveness
+
+========================================================
+
+Stop after Sprint 13A.
+```
+
+### AI Response Summary
+* Configured Poppins and Inter typography imports inside `frontend/src/styles/global.css`.
+* Established custom brand colors (brand-red, brand-bg, brand-surface, brand-card, and brand-border) in Tailwind CSS v4 `@theme` settings.
+* Installed `framer-motion` inside the frontend package to power transition animations.
+* Redesigned `Navbar.jsx` with window scroll listener, backing blur, dynamic shadow gradients, and Poppins typography.
+* Redesigned `DashboardPlaceholder.jsx` to render a full-width high-contrast automotive Hero header with Framer Motion entry animations.
+* Redesigned `Footer.jsx` as a structured four-column luxury site index detailing sales hours, care information, directories, and social handles.
+* Refactored `VehicleCard.jsx` boundaries and typography colors to align with the new theme colors.
+
+### Manual Modifications
+- None.
+
 
 
 

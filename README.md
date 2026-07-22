@@ -534,3 +534,23 @@ To prepare the catalog application for high volume scale, we suggest:
 2.  **Redis Cache Integration**: Caching results of frequently queryable endpoints (e.g. `/api/vehicles/search` and GET `/api/vehicles`) to reduce MongoDB pipeline execution overhead.
 3.  **Image Optimization Pipeline**: Performing automated compression, cropping, and formatting transformations via Cloudinary transformations before serving to clients.
 4.  **Advanced Auditing Logs**: Tracking vehicle specification change logs and admin restock transactions in dedicated log databases.
+
+---
+
+## 26. Premium Brand Theme & Layout System (Sprint 13A)
+
+A premium UI overhaul has been implemented using **Tailwind CSS v4** and **Framer Motion**, matching a luxury automotive brand identity.
+
+### Visual Aesthetic & Palette
+- **Primary Accent**: Deep Racing Red (`#DC2626`)
+- **Background Layer**: Slate Dark Blue (`#0B0F19`)
+- **Surface Layer**: Elevated Dark Slate (`#131A24`)
+- **Card Panels**: Contrast Slate (`#1A2332`)
+- **Borders & Dividers**: Solid Muted Slate (`#2B3648`)
+- **Typography**: Poppins (headings) and Inter (body content)
+
+### Redesigned Layout Elements
+1. **Sticky Header Navbar**: Translucent transparent header that transitions to a blurred backdrop with shadows on scroll.
+2. **Dynamic Hero Banner**: Interactive automotive landing graphic with overlay typography, animated call-to-actions, and scroll-to-catalog transitions.
+3. **Structured Footer**: A comprehensive four-column brand index showing corporate details, support hour tables, and legal/privacy routes.
+4. **Framer Motion Transitions**: Smooth entry fade-ins and scale animations applied on page layouts and vehicle catalogs.
