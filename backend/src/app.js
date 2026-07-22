@@ -14,6 +14,12 @@ app.use(morgan('dev'));
 app.use(express.json());
 app.use(cookieParser());
 
+// Disable caching for API responses
+app.use((req, res, next) => {
+  res.set('Cache-Control', 'no-store, no-cache, must-revalidate, private');
+  next();
+});
+
 app.get('/api/health', (req, res) => {
   res.status(200).json({
     success: true,
