@@ -114,8 +114,7 @@ describe('Inventory Management', () => {
     });
 
     it('should return 401 if request is unauthorized (no token)', async () => {
-      const res = await request(app)
-        .post(`/api/vehicles/${testVehicleId}/purchase`);
+      const res = await request(app).post(`/api/vehicles/${testVehicleId}/purchase`);
 
       expect(res.statusCode).toBe(401);
       expect(res.body.success).toBe(false);

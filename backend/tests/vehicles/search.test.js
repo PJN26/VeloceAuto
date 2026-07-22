@@ -73,7 +73,7 @@ describe('GET /api/vehicles/search', () => {
     expect(res.statusCode).toBe(200);
     expect(res.body.success).toBe(true);
     expect(res.body.data.vehicles).toHaveLength(2);
-    expect(res.body.data.vehicles.every(v => v.make === 'Toyota')).toBe(true);
+    expect(res.body.data.vehicles.every((v) => v.make === 'Toyota')).toBe(true);
   });
 
   it('should search successfully by model', async () => {
@@ -149,8 +149,7 @@ describe('GET /api/vehicles/search', () => {
   });
 
   it('should fail with 401 when request is unauthorized', async () => {
-    const res = await request(app)
-      .get('/api/vehicles/search?make=Toyota');
+    const res = await request(app).get('/api/vehicles/search?make=Toyota');
 
     expect(res.statusCode).toBe(401);
     expect(res.body.success).toBe(false);

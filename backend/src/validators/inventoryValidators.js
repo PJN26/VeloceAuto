@@ -1,15 +1,9 @@
 const { param, body } = require('express-validator');
 
-const purchaseRules = [
-  param('id')
-    .isMongoId()
-    .withMessage('Invalid vehicle ID format'),
-];
+const purchaseRules = [param('id').isMongoId().withMessage('Invalid vehicle ID format')];
 
 const restockRules = [
-  param('id')
-    .isMongoId()
-    .withMessage('Invalid vehicle ID format'),
+  param('id').isMongoId().withMessage('Invalid vehicle ID format'),
   body('quantity')
     .exists()
     .withMessage('Quantity is required')

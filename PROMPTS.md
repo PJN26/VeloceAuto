@@ -2453,5 +2453,320 @@ Do NOT implement Purchase or Restock.
 ### Manual Modifications
 - None.
 
+---
+
+## Phase 7 – Sprint 7: Inventory Management
+
+### Prompt
+
+```text
+# =====================================================
+# SPRINT 7 — INVENTORY MANAGEMENT
+# =====================================================
+
+PROJECT
+
+Car Dealership Inventory System
+
+========================================================
+PHASE 1 — REPOSITORY ANALYSIS
+========================================================
+
+Before writing any code:
+
+1. Read the existing repository.
+2. Review Vehicle Model.
+3. Review Vehicle Repository.
+4. Review Vehicle Service.
+5. Review Vehicle Controller.
+6. Review Vehicle Routes.
+7. Review Authentication Middleware.
+8. Review Authorization Middleware.
+9. Review Existing Tests.
+10. Review Validation Strategy.
+
+Do NOT generate code yet.
+
+Produce a short implementation plan describing:
+
+- files to modify
+- reusable services
+- reusable repository methods
+- validation strategy
+
+Only after the plan begin implementation.
+
+========================================================
+SPRINT OBJECTIVE
+========================================================
+
+Implement ONLY:
+
+POST /api/vehicles/:id/purchase
+
+POST /api/vehicles/:id/restock
+
+Do NOT modify existing CRUD behavior.
+
+Do NOT modify search behavior.
+
+========================================================
+PURCHASE ENDPOINT
+========================================================
+
+POST
+
+/api/vehicles/:id/purchase
+
+Access
+
+Authenticated users
+
+Behavior
+
+- Validate vehicle ID.
+- Return 404 if vehicle not found.
+- If quantity <= 0 return:
+
+HTTP 409 Conflict
+
+Message:
+
+"Vehicle is out of stock."
+
+- Otherwise decrease quantity by exactly 1.
+
+- Return updated vehicle.
+
+Use an atomic database update (single database operation) where practical to avoid race conditions.
+
+========================================================
+RESTOCK ENDPOINT
+========================================================
+
+POST
+
+/api/vehicles/:id/restock
+
+Access
+
+Admin only
+
+Request Body
+
+{
+    "quantity": 5
+}
+
+Validation
+
+quantity > 0
+
+Behavior
+
+- Validate vehicle ID.
+- Return 404 if vehicle not found.
+- Increase quantity by supplied value.
+- Return updated vehicle.
+
+Use an atomic database update (single database operation) where practical.
+
+========================================================
+VALIDATION
+========================================================
+
+Validate
+
+- valid MongoDB ObjectId
+- quantity is required
+- quantity > 0
+- unauthorized access
+- forbidden access
+
+Return proper HTTP status codes.
+
+========================================================
+TDD
+========================================================
+
+Follow
+
+RED
+
+↓
+
+GREEN
+
+↓
+
+REFACTOR
+
+Purchase Tests
+
+✓ successful purchase
+
+✓ out of stock
+
+✓ vehicle not found
+
+✓ invalid id
+
+✓ unauthorized request
+
+Restock Tests
+
+✓ admin success
+
+✓ normal user forbidden
+
+✓ invalid quantity
+
+✓ vehicle not found
+
+✓ invalid id
+
+✓ unauthorized request
+
+All previous tests must continue passing.
+
+========================================================
+COMMIT CHECKPOINTS
+========================================================
+
+Checkpoint 1
+
+test: add inventory endpoint tests
+
+Body
+
+Added failing integration tests for purchase and restock endpoints following
+Test Driven Development.
+
+Used ChatGPT to assist in generating the initial Jest and Supertest test cases.
+The test scenarios were reviewed and refined manually.
+
+Co-authored-by: ChatGPT <AI@users.noreply.github.com>
+
+--------------------------------------------------------
+
+Checkpoint 2
+
+feat: implement purchase endpoint
+
+Body
+
+Implemented vehicle purchase functionality by decreasing inventory quantity
+with proper validation and authorization.
+
+Used ChatGPT to assist with the service and repository implementation.
+The business logic was reviewed manually.
+
+Co-authored-by: ChatGPT <AI@users.noreply.github.com>
+
+--------------------------------------------------------
+
+Checkpoint 3
+
+feat: implement restock endpoint
+
+Body
+
+Implemented vehicle restock functionality with admin authorization and
+quantity validation.
+
+Used ChatGPT to assist with controller and service scaffolding.
+The implementation was reviewed manually.
+
+Co-authored-by: ChatGPT <AI@users.noreply.github.com>
+
+--------------------------------------------------------
+
+Checkpoint 4
+
+refactor: improve inventory module
+
+Body
+
+Refactored inventory services to improve readability, remove duplication,
+and preserve clean architecture while keeping all tests passing.
+
+Used ChatGPT to review refactoring opportunities.
+All changes were manually verified.
+
+Co-authored-by: ChatGPT <AI@users.noreply.github.com>
+
+--------------------------------------------------------
+
+Checkpoint 5
+
+docs: update inventory documentation
+
+Body
+
+Updated README.md and PROMPTS.md with inventory APIs, validation rules,
+usage examples, and AI-assisted development notes.
+
+Used ChatGPT during development. Documentation was reviewed before committing.
+
+Co-authored-by: ChatGPT <AI@users.noreply.github.com>
+
+========================================================
+QUALITY REVIEW
+========================================================
+
+Before finishing:
+
+Run all tests.
+
+Run lint.
+
+Run prettier.
+
+Verify
+
+- Authentication tests pass.
+- Vehicle CRUD tests pass.
+- Search tests pass.
+- Inventory tests pass.
+- No TODO
+- No FIXME
+- No console.log
+
+========================================================
+SPRINT SUMMARY
+========================================================
+
+Return
+
+1. Repository analysis summary
+2. Files created
+3. Files modified
+4. Inventory endpoints
+5. Validation rules
+6. Test results
+7. Coverage
+8. Folder structure
+9. Git history
+10. Remaining TODOs
+
+Stop after Sprint 7.
+
+Do NOT implement frontend.
+```
+
+### AI Response Summary
+*   Added `quantity` to the Mongoose `Vehicle` model schema with default `0` and a non-negative constraint.
+*   Implemented `decrementQuantity` and `incrementQuantity` in `VehicleRepository` using MongoDB atomic operators (`$inc`).
+*   Added `purchaseVehicle` and `restockVehicle` methods to `VehicleService` containing validation, check logic, and atomic database operation execution.
+*   Refactored redundant ID checking and fetching across multiple service methods by leveraging the existing `getVehicleById` method.
+*   Wrote inventory validation rules in `inventoryValidators.js`.
+*   Added handler endpoints for purchase and restock in `vehicleController.js` and registered them in `vehicleRoutes.js`.
+*   Authored Supertest integration tests in `inventory.test.js` covering successful and edge cases.
+*   Updated `README.md` and `PROMPTS.md` documentation.
+
+### Manual Modifications
+- None.
+
+
 
 

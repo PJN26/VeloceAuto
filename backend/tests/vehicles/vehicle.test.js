@@ -32,7 +32,10 @@ describe('Vehicle Management', () => {
       createdAt: new Date(),
       updatedAt: new Date(),
     });
-    managerToken = jwt.sign({ id: managerRes.insertedId, email: 'manager@example.com', role: 'manager' }, JWT_SECRET);
+    managerToken = jwt.sign(
+      { id: managerRes.insertedId, email: 'manager@example.com', role: 'manager' },
+      JWT_SECRET
+    );
 
     // Insert a customer user
     const customerRes = await mongoose.connection.db.collection('users').insertOne({
@@ -43,7 +46,10 @@ describe('Vehicle Management', () => {
       createdAt: new Date(),
       updatedAt: new Date(),
     });
-    customerToken = jwt.sign({ id: customerRes.insertedId, email: 'customer@example.com', role: 'customer' }, JWT_SECRET);
+    customerToken = jwt.sign(
+      { id: customerRes.insertedId, email: 'customer@example.com', role: 'customer' },
+      JWT_SECRET
+    );
   });
 
   describe('POST /api/vehicles', () => {
@@ -89,9 +95,7 @@ describe('Vehicle Management', () => {
     });
 
     it('should fail with 401 if unauthenticated', async () => {
-      const res = await request(app)
-        .post('/api/vehicles')
-        .send(validVehicle);
+      const res = await request(app).post('/api/vehicles').send(validVehicle);
 
       expect(res.statusCode).toBe(401);
       expect(res.body.success).toBe(false);
@@ -287,7 +291,7 @@ describe('Vehicle Management', () => {
         .get('/api/vehicles?make=Toyota')
         .set('Authorization', `Bearer ${customerToken}`);
       expect(resMake.body.data.vehicles).toHaveLength(2);
-      expect(resMake.body.data.vehicles.every(v => v.make === 'Toyota')).toBe(true);
+      expect(resMake.body.data.vehicles.every((v) => v.make === 'Toyota')).toBe(true);
 
       // Filter by status
       const resStatus = await request(app)
@@ -388,9 +392,7 @@ describe('Vehicle Management', () => {
     });
 
     it('should fail with 401 if unauthenticated', async () => {
-      const res = await request(app)
-        .put(`/api/vehicles/${vehicleId}`)
-        .send({ price: 21000 });
+      const res = await request(app).put(`/api/vehicles/${vehicleId}`).send({ price: 21000 });
 
       expect(res.statusCode).toBe(401);
       expect(res.body.success).toBe(false);
@@ -470,8 +472,7 @@ describe('Vehicle Management', () => {
     });
 
     it('should fail with 401 if unauthenticated', async () => {
-      const res = await request(app)
-        .delete(`/api/vehicles/${vehicleId}`);
+      const res = await request(app).delete(`/api/vehicles/${vehicleId}`);
 
       expect(res.statusCode).toBe(401);
       expect(res.body.success).toBe(false);

@@ -301,3 +301,45 @@ npm run test
 *   `GET /api/vehicles/search?category=SUV`
 *   `GET /api/vehicles/search?minPrice=15000&maxPrice=25000`
 *   `GET /api/vehicles/search?make=Toyota&category=Sedan&minPrice=10000&maxPrice=30000`
+
+---
+
+## 12. Inventory Management API Specification
+
+### Endpoint Catalog
+| Method | Endpoint | Auth Required | Access Level | Description |
+|---|---|---|---|---|
+| `POST` | `/api/vehicles/:id/purchase` | Yes | All Roles | Decreases vehicle stock quantity by exactly 1. |
+| `POST` | `/api/vehicles/:id/restock` | Yes | Admin Only | Increases vehicle stock quantity by the supplied amount. |
+
+### Purchase Flow
+1. **Request**: Authenticated client makes a `POST` request to `/api/vehicles/:id/purchase`.
+2. **ID Validation**: Server validates that `:id` is a valid MongoDB ObjectId format, returning `400 Bad Request` if invalid.
+3. **Existence Check**: Server searches for the vehicle. Returns `404 Not Found` if it does not exist.
+4. **Stock Check**: If the vehicle's `quantity <= 0`, server rejects the transaction with `409 Conflict` (Message: `"Vehicle is out of stock."`).
+5. **Atomic Decrement**: Server atomically decrements the stock quantity by exactly 1 in a single database operation to prevent race conditions.
+6. **Response**: Server returns the updated vehicle document with HTTP `200 OK`.
+
+### Restock Flow
+1. **Request**: Admin client makes a `POST` request to `/api/vehicles/:id/restock` with a JSON payload specifying the restock `quantity`.
+2. **Authorization**: Server ensures only authenticated users with the `admin` role can access this endpoint. Returns `403 Forbidden` for non-admin users.
+3. **ID & Payload Validation**: Server validates that `:id` is a valid MongoDB ObjectId, and `quantity` in the request body is present, an integer, and greater than `0`.
+4. **Existence Check**: Server searches for the vehicle. Returns `404 Not Found` if it does not exist.
+5. **Atomic Increment**: Server atomically increments the stock quantity by the supplied value in a single database operation.
+6. **Response**: Server returns the updated vehicle document with HTTP `200 OK`.
+
+### Validation Rules
+*   `id`: Must be a valid MongoDB ObjectId.
+*   `quantity` (Restock only): Required, must be an integer, and must be strictly greater than 0 (`quantity > 0`).
+
+### Example Requests
+*   **Purchase Vehicle**:
+    `POST /api/vehicles/60d000000000000000000001/purchase`
+*   **Restock Vehicle**:
+    `POST /api/vehicles/60d000000000000000000001/restock`
+    Payload:
+    ```json
+    {
+      "quantity": 5
+    }
+    ```
