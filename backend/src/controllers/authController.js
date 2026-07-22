@@ -58,6 +58,34 @@ class AuthController {
       });
     }
   }
+
+  async getProfile(req, res) {
+    try {
+      const user = await authService.getUserProfile(req.user.id);
+      return res.status(200).json({
+        success: true,
+        message: 'User profile retrieved successfully',
+        data: { user }
+      });
+    } catch (error) {
+      if (error.code === 'NOT_FOUND') {
+        return res.status(404).json({
+          success: false,
+          error: {
+            code: 'NOT_FOUND',
+            message: error.message
+          }
+        });
+      }
+      return res.status(500).json({
+        success: false,
+        error: {
+          code: 'INTERNAL_SERVER_ERROR',
+          message: 'An unexpected error occurred. Please try again later.'
+        }
+      });
+    }
+  }
 }
 
 module.exports = new AuthController();

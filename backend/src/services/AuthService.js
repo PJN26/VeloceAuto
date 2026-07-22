@@ -56,6 +56,16 @@ class AuthService {
     return { token, user: userJson };
   }
 
+  async getUserProfile(id) {
+    const user = await userRepository.findById(id);
+    if (!user) {
+      const error = new Error('User not found');
+      error.code = 'NOT_FOUND';
+      throw error;
+    }
+    return this._serializeUser(user);
+  }
+
   /**
    * Helper function to serialize user objects and omit passwords.
    * @private
