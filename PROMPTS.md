@@ -4150,3 +4150,20 @@ Redesign UI/UX of Car Dealership Inventory System. Step 5: Dashboard (Dealership
 
 ### AI Usage Disclosure
 This redesign step was implemented using Gemini AI assistance.
+
+---
+
+## Redesign Phase - Step 6: Admin UI
+
+**Prompt**
+Redesign UI/UX of Car Dealership Inventory System. Step 6: Admin UI (Control Panel).
+
+### AI Response Summary
+- Upgraded the admin control banner with large, elegant header text and structured subtitle descriptions.
+- Re-styled the "Add New Vehicle" CTA button in `AdminDashboard.jsx` to render with brand-red gradients, customized padding, and bold, uppercase text styles.
+- Transformed the inventory display grid into a glassmorphic data table with a blur backing, soft borders, and smooth row hover colors.
+- Redesigned table badges (stock metrics/availability status) to render in rounded container states with custom border lines and micro-contrast colors.
+- Stylized administrative operations (Restock, Edit, Delete buttons) as premium custom pills with hover transition settings.
+
+### AI Usage Disclosure
+This redesign step was implemented using Gemini AI assistance.
