@@ -139,6 +139,61 @@ class VehicleService {
       },
     };
   }
+
+  /**
+   * Updates an existing vehicle.
+   * @param {string} id - The vehicle ID.
+   * @param {Object} updateData - The update payload.
+   * @returns {Promise<Object>} The updated vehicle document.
+   */
+  async updateVehicle(id, updateData) {
+    if (!mongoose.Types.ObjectId.isValid(id)) {
+      const error = new Error('Invalid vehicle ID format');
+      error.code = 'INVALID_ID_FORMAT';
+      throw error;
+    }
+
+    const vehicle = await vehicleRepository.findById(id);
+    if (!vehicle) {
+      const error = new Error('Vehicle not found');
+      error.code = 'NOT_FOUND';
+      throw error;
+    }
+
+    if (updateData.vin) {
+      const existingVehicle = await vehicleRepository.findByVin(updateData.vin);
+      if (existingVehicle && existingVehicle._id.toString() !== id) {
+        const error = new Error('VIN is already registered');
+        error.code = 'DUPLICATE_VIN';
+        throw error;
+      }
+    }
+
+    const updatedVehicle = await vehicleRepository.update(id, updateData);
+    return updatedVehicle;
+  }
+
+  /**
+   * Deletes a vehicle by ID.
+   * @param {string} id - The vehicle ID.
+   * @returns {Promise<void>} Resolves when delete is complete.
+   */
+  async deleteVehicle(id) {
+    if (!mongoose.Types.ObjectId.isValid(id)) {
+      const error = new Error('Invalid vehicle ID format');
+      error.code = 'INVALID_ID_FORMAT';
+      throw error;
+    }
+
+    const vehicle = await vehicleRepository.findById(id);
+    if (!vehicle) {
+      const error = new Error('Vehicle not found');
+      error.code = 'NOT_FOUND';
+      throw error;
+    }
+
+    await vehicleRepository.delete(id);
+  }
 }
 
 module.exports = new VehicleService();

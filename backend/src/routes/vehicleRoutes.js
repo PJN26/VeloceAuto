@@ -1,6 +1,6 @@
 const express = require('express');
 const vehicleController = require('../controllers/vehicleController');
-const { createVehicleRules } = require('../validators/vehicleValidators');
+const { createVehicleRules, updateVehicleRules } = require('../validators/vehicleValidators');
 const validate = require('../middleware/validate');
 const { authenticateUser, authorizeRoles } = require('../middleware/authMiddleware');
 
@@ -25,6 +25,22 @@ router.get(
   '/:id',
   authenticateUser,
   vehicleController.getById
+);
+
+router.put(
+  '/:id',
+  authenticateUser,
+  authorizeRoles('admin', 'manager'),
+  updateVehicleRules,
+  validate,
+  vehicleController.update
+);
+
+router.delete(
+  '/:id',
+  authenticateUser,
+  authorizeRoles('admin'),
+  vehicleController.delete
 );
 
 module.exports = router;
