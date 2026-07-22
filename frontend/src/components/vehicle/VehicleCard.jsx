@@ -5,9 +5,9 @@ function VehicleCard({ vehicle, onPurchase, isPurchasing }) {
   const isOutOfStock = quantity === 0;
 
   return (
-    <div className="group bg-slate-900/40 backdrop-blur-md border border-slate-800/80 hover:border-indigo-500/50 rounded-2xl overflow-hidden shadow-xl hover:shadow-indigo-500/5 hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between h-[360px]">
+    <div className="group bg-brand-card/45 backdrop-blur-md border border-brand-border hover:border-brand-red/50 rounded-2xl overflow-hidden shadow-xl hover:shadow-brand-red/5 hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between h-[360px]">
       {/* Visual top bar / graphic representation */}
-      <div className="relative h-32 bg-gradient-to-tr from-slate-950 to-indigo-950/40 flex items-center justify-center border-b border-slate-800/50 overflow-hidden">
+      <div className="relative h-32 bg-gradient-to-tr from-slate-950 to-brand-border/20 flex items-center justify-center border-b border-brand-border/50 overflow-hidden">
         {image ? (
           <img
             src={image}
@@ -15,14 +15,14 @@ function VehicleCard({ vehicle, onPurchase, isPurchasing }) {
             className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
           />
         ) : (
-          <svg className="w-16 h-16 text-slate-700/60 group-hover:text-indigo-400/50 group-hover:scale-110 transition-all duration-300" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="1.5">
+          <svg className="w-16 h-16 text-slate-700/60 group-hover:text-brand-red/50 group-hover:scale-110 transition-all duration-300" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="1.5">
             <path strokeLinecap="round" strokeLinejoin="round" d="M8.25 18.75a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m3 0h6m-9 0H3.375a1.125 1.125 0 01-1.125-1.125V14.25m17.25 4.5a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m3 0h1.125c.621 0 1.129-.504 1.09-1.124l-.077-1.25V14.25m-18 0h18m-18 0l-1.09-4.36A1.5 1.5 0 013.318 8.25h17.364a1.5 1.5 0 011.458 1.64l-1.09 4.36m-18 0h18m-14.25 0V11.25m3.75 3V11.25m3.75 3V11.25m3.75 3V11.25" />
           </svg>
         )}
 
         {/* Decorative category badge */}
         {category && (
-          <span className="absolute top-3 left-3 px-2 py-0.5 rounded-md text-[10px] font-bold tracking-wider uppercase bg-indigo-500/10 text-indigo-400 border border-indigo-500/20 z-10 backdrop-blur-sm">
+          <span className="absolute top-3 left-3 px-2 py-0.5 rounded-md text-[10px] font-bold tracking-wider uppercase bg-brand-red/10 text-brand-red border border-brand-red/20 z-10 backdrop-blur-sm">
             {category}
           </span>
         )}
@@ -43,17 +43,17 @@ function VehicleCard({ vehicle, onPurchase, isPurchasing }) {
       <div className="p-5 flex-grow flex flex-col justify-between">
         <div>
           <div className="flex items-baseline gap-2">
-            <h3 className="text-xl font-bold text-white group-hover:text-indigo-400 transition-colors truncate">
+            <h3 className="text-xl font-bold text-white group-hover:text-brand-red transition-colors truncate">
               {make}
             </h3>
-            <span className="text-xs text-slate-500 font-medium">{year}</span>
+            <span className="text-xs text-brand-muted font-medium">{year}</span>
           </div>
-          <p className="text-sm font-semibold text-slate-400 mt-1 truncate">{model}</p>
+          <p className="text-sm font-semibold text-brand-muted mt-1 truncate">{model}</p>
         </div>
 
-        <div className="mt-4 flex items-center justify-between border-t border-slate-800/40 pt-4">
+        <div className="mt-4 flex items-center justify-between border-t border-brand-border/40 pt-4">
           <div>
-            <span className="text-xs text-slate-500 block">Price</span>
+            <span className="text-xs text-brand-muted block">Price</span>
             <span className="text-2xl font-black bg-gradient-to-r from-white to-slate-300 bg-clip-text text-transparent">
               ${price.toLocaleString()}
             </span>
@@ -62,10 +62,10 @@ function VehicleCard({ vehicle, onPurchase, isPurchasing }) {
           <button
             onClick={() => onPurchase(_id)}
             disabled={isOutOfStock || isPurchasing}
-            className={`px-4 py-2 rounded-xl text-xs font-bold tracking-wide uppercase transition-all duration-300 flex items-center justify-center gap-1.5 ${
+            className={`px-4 py-2 rounded-xl text-xs font-bold tracking-wide uppercase transition-all duration-300 flex items-center justify-center gap-1.5 cursor-pointer ${
               isOutOfStock
-                ? 'bg-slate-800 text-slate-500 cursor-not-allowed border border-slate-800/50'
-                : 'bg-indigo-600 text-white hover:bg-indigo-500 active:scale-[0.97] hover:shadow-lg hover:shadow-indigo-600/20'
+                ? 'bg-brand-surface text-brand-muted cursor-not-allowed border border-brand-border/50'
+                : 'bg-brand-red text-white hover:bg-red-500 active:scale-[0.97] hover:shadow-lg hover:shadow-brand-red/20'
             }`}
           >
             {isPurchasing ? (
