@@ -35,3 +35,45 @@ A full-stack Car Dealership Inventory System built using the MERN stack followin
 ## Project Status
 
 🚧 Planning Phase
+
+## Project Architecture
+
+The backend follows a layered architecture:
+
+```
+Routes
+↓
+
+Controllers
+↓
+
+Services
+↓
+
+Repositories
+↓
+
+MongoDB
+```
+
+Authentication is handled using JWT, and authorization is enforced through role-based middleware for Admin and Customer users.
+
+## Development Process
+
+This project is developed using Test-Driven Development (TDD).
+
+Each feature follows:
+
+1. Write failing tests (Red)
+2. Implement the minimum code to pass (Green)
+3. Refactor while keeping tests passing (Refactor)
+
+The backend follows a layered architecture:
+
+Routes
+→ Controllers
+→ Services
+→ Repositories
+→ MongoDB
+
+Conventional Commits are used throughout the project to document the development process.
