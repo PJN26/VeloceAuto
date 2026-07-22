@@ -4116,3 +4116,20 @@ Redesign UI/UX of Car Dealership Inventory System. Step 3: Search Section (Float
 
 ### AI Usage Disclosure
 This redesign step was implemented using Gemini AI assistance.
+
+---
+
+## Redesign Phase - Step 4: Vehicle Cards
+
+**Prompt**
+Redesign UI/UX of Car Dealership Inventory System. Step 4: Vehicle Cards (Luxury Cards).
+
+### AI Response Summary
+- Upgraded `VehicleCard.jsx` to render high-contrast luxury car listings with increased card height (`400px`) and larger image container (`h-44`).
+- Introduced hover lifts (`whileHover={{ y: -6 }}`) using spring physical response.
+- Styled badges (category/inventory stock) using semi-transparent overlay backgrounds (`bg-brand-bg/60`) and high-end borders.
+- Replaced basic currency texts with dark-light gradient fills and luxury label typography.
+- Styled CTA buttons with spring tap animations (`whileTap={{ scale: 0.96 }}`) and premium hover transitions.
+
+### AI Usage Disclosure
+This redesign step was implemented using Gemini AI assistance.
