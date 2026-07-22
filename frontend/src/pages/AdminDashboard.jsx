@@ -85,7 +85,8 @@ function AdminDashboard() {
     }
   };
 
-  // Handle Delete operation with custom dialog confirmation check
+  // Handles vehicle deletion logic: prompts the user with a browser confirmation dialog,
+  // then dispatches DELETE command to backend and refreshes listing records on success.
   const handleDelete = async (id, make, model) => {
     const confirmation = window.confirm(
       `Are you sure you want to permanently delete the ${make} ${model} from the system catalog? This action cannot be undone.`
