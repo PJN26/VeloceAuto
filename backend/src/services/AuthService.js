@@ -24,10 +24,7 @@ class AuthService {
       password: passwordHash
     });
 
-    // Return user details without password
-    const userJson = user.toJSON();
-    delete userJson.password;
-    return userJson;
+    return this._serializeUser(user);
   }
 
   async loginUser(email, password) {
@@ -54,10 +51,19 @@ class AuthService {
       { expiresIn: process.env.JWT_EXPIRY || '1h' }
     );
 
-    const userJson = user.toJSON();
-    delete userJson.password;
+    const userJson = this._serializeUser(user);
 
     return { token, user: userJson };
+  }
+
+  /**
+   * Helper function to serialize user objects and omit passwords.
+   * @private
+   */
+  _serializeUser(user) {
+    const userJson = user.toJSON();
+    delete userJson.password;
+    return userJson;
   }
 }
 
