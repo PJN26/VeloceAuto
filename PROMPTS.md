@@ -1129,7 +1129,323 @@ STOP after registration is complete.
 *   Updated `README.md` and `PROMPTS.md` for Step 1.
 *   Executed RED test suite confirming validation failure.
 
-### Manual Modifications:
-*   Added Jest Timeout parameters to setup checks.
+---
+
+## Phase 4 – Sprint 4: Authentication Module
+
+### Prompt
+
+```text
+You are a Senior Software Engineer responsible for Sprint 4 of a production-ready MERN application.
+
+Project:
+Car Dealership Inventory System
+
+TECH STACK
+- Node.js
+- Express.js (JavaScript)
+- MongoDB
+- Mongoose
+- Jest
+- Supertest
+- bcrypt
+- jsonwebtoken
+- express-validator
+
+ARCHITECTURE
+Routes
+→ Controllers
+→ Services
+→ Repositories
+→ Database
+
+Follow:
+- Test Driven Development
+- SOLID Principles
+- Repository Pattern
+- Conventional Commits
+
+=====================================================
+SPRINT OBJECTIVE
+=====================================================
+
+Implement the complete Authentication module.
+
+This sprint includes:
+
+1. User Model
+2. Registration
+3. Login
+4. JWT Authentication
+5. Authentication Middleware
+6. Role Authorization Middleware
+7. Protected Route
+8. Integration Tests
+
+Do NOT implement vehicle functionality.
+
+=====================================================
+MILESTONE 1 — USER MODEL
+=====================================================
+
+Tasks
+
+Create User schema.
+
+Fields
+
+- name
+- email
+- password
+- role
+- timestamps
+
+Requirements
+
+- email unique
+- password hashed before save
+- role enum:
+  - admin
+  - manager
+  - customer
+- default role customer
+
+Validation
+
+- required fields
+- valid email
+- password minimum 8 chars
+
+Update README.md with User Model documentation.
+
+Append this sprint prompt to PROMPTS.md.
+
+Create Git Commit
+
+Title
+
+feat: create user model
+
+Body
+
+Implemented the User model with validation, password hashing, and role support.
+
+Used ChatGPT to assist with the schema structure and validation rules.
+The implementation was reviewed and customized before committing.
+
+Co-authored-by: ChatGPT <AI@users.noreply.github.com>
+
+=====================================================
+MILESTONE 2 — REGISTRATION (TDD)
+=====================================================
+
+RED
+
+Write failing integration tests.
+
+Cases
+
+- successful registration
+- duplicate email
+- invalid email
+- short password
+- missing fields
+
+Commit
+
+test: add registration endpoint tests
+
+GREEN
+
+Implement
+
+POST /api/auth/register
+
+Use bcrypt.
+
+Return proper HTTP status codes.
+
+Commit
+
+feat: implement user registration
+
+REFACTOR
+
+Improve validation.
+
+Improve service layer.
+
+Remove duplication.
+
+Commit
+
+refactor: improve registration module
+
+Update README.
+
+Update PROMPTS.
+
+=====================================================
+MILESTONE 3 — LOGIN (TDD)
+=====================================================
+
+RED
+
+Write failing tests.
+
+Cases
+
+- valid login
+- wrong password
+- unknown email
+- validation errors
+
+Commit
+
+test: add login endpoint tests
+
+GREEN
+
+Implement
+
+POST /api/auth/login
+
+Verify password.
+
+Generate JWT.
+
+Commit
+
+feat: implement login endpoint
+
+REFACTOR
+
+Improve authentication service.
+
+Commit
+
+refactor: improve authentication module
+
+Update README.
+
+Update PROMPTS.
+
+=====================================================
+MILESTONE 4 — AUTH MIDDLEWARE
+=====================================================
+
+Implement
+
+authenticateUser
+
+Requirements
+
+- Bearer Token
+- verify JWT
+- attach user to request
+
+Write tests.
+
+Commit
+
+feat: add authentication middleware
+
+=====================================================
+MILESTONE 5 — ROLE AUTHORIZATION
+=====================================================
+
+Create
+
+authorizeRoles(...roles)
+
+Protect routes.
+
+Write tests.
+
+Commit
+
+feat: implement role authorization middleware
+
+=====================================================
+MILESTONE 6 — PROTECTED ROUTE
+=====================================================
+
+Create
+
+GET /api/auth/profile
+
+Returns authenticated user.
+
+Protected using middleware.
+
+Write integration tests.
+
+Commit
+
+feat: add authenticated profile endpoint
+
+=====================================================
+SPRINT CLEANUP
+=====================================================
+
+Run
+
+npm test
+
+All tests must pass.
+
+Update README
+
+Include
+
+- Authentication APIs
+- JWT Flow
+- User Roles
+- Running Tests
+
+Append this entire sprint prompt to PROMPTS.md.
+
+Create final commit.
+
+Commit
+
+docs: update authentication documentation
+
+Body
+
+Updated project documentation to include authentication APIs,
+JWT usage, testing workflow, and AI-assisted development notes.
+
+Used ChatGPT during development. All generated content was reviewed
+and adjusted where necessary.
+
+Co-authored-by: ChatGPT <AI@users.noreply.github.com>
+
+=====================================================
+SPRINT OUTPUT
+=====================================================
+
+Return
+
+1. Files created
+
+2. Files modified
+
+3. API Endpoints
+
+4. Test Results
+
+5. Coverage
+
+6. Current Folder Structure
+
+7. Git Commit History for this Sprint
+
+Do not start Vehicle CRUD.
+
+Stop after Sprint 4.
+```
+
+
 
 

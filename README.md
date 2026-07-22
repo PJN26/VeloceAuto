@@ -200,3 +200,14 @@ Execute the following command inside the `backend` directory to run only the reg
 ```bash
 npm run test -- tests/auth/register.test.js
 ```
+
+---
+
+## 8. User Model Specification
+
+The system persists user details and access control parameters inside the `users` collection:
+*   **name**: String, required, trimmed.
+*   **email**: String, required, lowercase, trimmed, unique index enforced.
+*   **password**: String, required, stored as a secure bcrypt hash string.
+*   **role**: String, enum values `['admin', 'manager', 'customer']`, default `'customer'`.
+*   **timestamps**: Auto-populates Mongoose `createdAt` and `updatedAt` fields.
