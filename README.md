@@ -158,3 +158,45 @@ The backend test suite is configured with a robust local isolation model:
 *   **Jest**: Test orchestrator and assertion provider.
 *   **Supertest**: Handles routing agent simulator queries without binding the Express application to a real network port.
 *   **mongodb-memory-server**: Automates spinning up a sandboxed, in-memory MongoDB daemon locally. Mongoose connects to this temporary database instance, ensuring data changes do not leak between test cases.
+
+---
+
+## 7. Registration API Specification
+
+### Endpoint: `POST /api/auth/register`
+*   **Purpose**: Creates a guest user account as a customer.
+*   **Auth Required**: No (Public)
+*   **Request Body**:
+    ```json
+    {
+      "name": "John Doe",
+      "email": "john@example.com",
+      "password": "Password123!"
+    }
+    ```
+*   **Success Response** (HTTP `201 Created`):
+    ```json
+    {
+      "success": true,
+      "message": "User registered successfully",
+      "data": {
+        "user": {
+          "id": "60d000000000000000000001",
+          "name": "John Doe",
+          "email": "john@example.com",
+          "role": "customer"
+        }
+      }
+    }
+    ```
+
+### Validation Rules:
+*   `name`: Required, non-empty string.
+*   `email`: Required, valid email format, unique in database.
+*   `password`: Required, minimum 8 characters in length.
+
+### How to Run Registration Tests:
+Execute the following command inside the `backend` directory to run only the registration integration suite:
+```bash
+npm run test -- tests/auth/register.test.js
+```

@@ -849,3 +849,287 @@ Do not implement business logic.
 Only complete the testing infrastructure.
 ```
 
+---
+
+## Phase 3 – User Registration (TDD)
+
+### Prompt
+
+```text
+You are acting as a Senior Backend Engineer working on a production-ready MERN application.
+
+Project:
+Car Dealership Inventory System
+
+IMPORTANT
+
+Follow:
+
+- Test Driven Development (STRICT)
+- Clean Architecture
+- SOLID Principles
+- Repository Pattern
+- Conventional Commits
+
+Tech Stack
+
+- Node.js
+- Express.js (JavaScript)
+- MongoDB
+- Mongoose
+- Jest
+- Supertest
+- bcrypt
+- express-validator
+
+=====================================================
+
+OBJECTIVE
+
+Implement User Registration ONLY.
+
+DO NOT implement Login.
+
+DO NOT implement JWT generation.
+
+DO NOT implement authentication middleware.
+
+Only User Model + Register endpoint.
+
+=====================================================
+
+Architecture
+
+Routes
+↓
+
+Controller
+↓
+
+Service
+↓
+
+Repository
+↓
+
+MongoDB
+
+Business logic MUST stay inside services.
+
+=====================================================
+
+Create
+
+User Schema
+
+Fields
+
+name
+
+email
+
+password
+
+role
+
+createdAt
+
+updatedAt
+
+Requirements
+
+email unique
+
+password hashed
+
+default role customer
+
+timestamps true
+
+Validation
+
+name required
+
+email valid
+
+password minimum 8 characters
+
+=====================================================
+
+ENDPOINT
+
+POST
+
+/api/auth/register
+
+=====================================================
+
+TDD WORKFLOW
+
+=============================
+STEP 1
+RED
+=============================
+
+Write integration tests BEFORE implementation.
+
+Test Cases
+
+✓ Register user successfully
+
+✓ Duplicate email
+
+✓ Invalid email
+
+✓ Password shorter than 8 characters
+
+✓ Missing required fields
+
+Run tests.
+
+They MUST fail.
+
+Update README
+
+Add Registration Testing section.
+
+Append this prompt to PROMPTS.md.
+
+Automatically create git commit.
+
+Commit Title
+
+test: add registration endpoint tests
+
+Commit Body
+
+Added failing integration tests for user registration following
+Test Driven Development.
+
+Used ChatGPT to generate the initial Jest and Supertest test cases.
+The tests were manually reviewed and refined.
+
+Co-authored-by: ChatGPT <AI@users.noreply.github.com>
+
+=====================================================
+
+STEP 2
+GREEN
+=====================================================
+
+Implement ONLY enough code to satisfy the tests.
+
+Use
+
+bcrypt
+
+Hash password.
+
+Follow layered architecture.
+
+Run tests until all pass.
+
+Automatically commit.
+
+Commit Title
+
+feat: implement user registration endpoint
+
+Commit Body
+
+Implemented the user registration endpoint including validation,
+password hashing, and persistence.
+
+Used ChatGPT to assist with controller and service scaffolding.
+The implementation and validation logic were reviewed manually.
+
+Co-authored-by: ChatGPT <AI@users.noreply.github.com>
+
+=====================================================
+
+STEP 3
+REFACTOR
+=====================================================
+
+Improve readability.
+
+Extract reusable validation.
+
+Improve error handling.
+
+Remove duplication.
+
+Run tests again.
+
+Automatically commit.
+
+Commit Title
+
+refactor: improve registration module
+
+Commit Body
+
+Refactored the registration module to improve readability,
+validation reuse, and maintainability while keeping all tests passing.
+
+Used ChatGPT to review refactoring opportunities.
+All changes were manually verified.
+
+Co-authored-by: ChatGPT <AI@users.noreply.github.com>
+
+=====================================================
+
+Documentation
+
+Append to README
+
+- Registration API
+- Validation Rules
+- How to run registration tests
+
+Append to PROMPTS.md
+
+Include
+
+Objective
+
+Exact AI prompt
+
+Summary of AI output
+
+Manual modifications
+
+=====================================================
+
+Return
+
+1. Files created
+
+2. Files modified
+
+3. Test results
+
+4. Folder structure
+
+5. API summary
+
+6. Confirmation that all three commits were created.
+
+DO NOT implement login.
+
+DO NOT implement JWT.
+
+DO NOT implement auth middleware.
+
+STOP after registration is complete.
+```
+
+### Summary of AI Output:
+*   Generated integration tests mapping register success, duplicate email validation, email formats validation, and required fields checks.
+*   Updated `README.md` and `PROMPTS.md` for Step 1.
+*   Executed RED test suite confirming validation failure.
+
+### Manual Modifications:
+*   Added Jest Timeout parameters to setup checks.
+
+

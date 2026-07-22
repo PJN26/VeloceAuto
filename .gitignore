@@ -34,3 +34,7 @@ lerna-debug.log*
 # OS metadata
 .DS_Store
 Thumbs.db
+
+# Coverage
+coverage/
+
