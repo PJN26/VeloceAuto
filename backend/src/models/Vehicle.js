@@ -1,0 +1,76 @@
+const mongoose = require('mongoose');
+
+const vehicleSchema = new mongoose.Schema(
+  {
+    make: {
+      type: String,
+      required: true,
+      trim: true,
+    },
+    model: {
+      type: String,
+      required: true,
+      trim: true,
+    },
+    year: {
+      type: Number,
+      required: true,
+      min: [1886, 'Year must be 1886 or later'],
+    },
+    vin: {
+      type: String,
+      required: true,
+      unique: true,
+      trim: true,
+    },
+    color: {
+      type: String,
+      trim: true,
+    },
+    price: {
+      type: Number,
+      required: true,
+      min: [0.01, 'Price must be positive'],
+    },
+    mileage: {
+      type: Number,
+      default: 0,
+      min: [0, 'Mileage cannot be negative'],
+    },
+    fuelType: {
+      type: String,
+      trim: true,
+    },
+    transmission: {
+      type: String,
+      trim: true,
+    },
+    bodyType: {
+      type: String,
+      trim: true,
+    },
+    status: {
+      type: String,
+      enum: ['available', 'reserved', 'sold'],
+      default: 'available',
+    },
+    description: {
+      type: String,
+      trim: true,
+    },
+    images: {
+      type: [String],
+      default: [],
+    },
+    createdBy: {
+      type: mongoose.Schema.Types.ObjectId,
+      ref: 'User',
+      required: true,
+    },
+  },
+  {
+    timestamps: true,
+  }
+);
+
+module.exports = mongoose.model('Vehicle', vehicleSchema);
