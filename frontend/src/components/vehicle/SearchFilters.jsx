@@ -45,7 +45,7 @@ function SearchFilters({ onFilterChange }) {
       initial={{ opacity: 0, y: 25 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.6, ease: 'easeOut' }}
-      className="bg-brand-surface/40 backdrop-blur-xl border border-brand-border/40 rounded-3xl p-6 sm:p-8 shadow-2xl relative z-20 -mt-16 mb-12"
+      className="bg-brand-surface/40 backdrop-blur-xl border border-brand-border/40 rounded-3xl p-6 sm:p-8 shadow-2xl relative z-20 mb-12"
     >
       <div className="flex items-center gap-2.5 mb-5">
         <div className="w-8 h-8 rounded-lg bg-brand-red/10 border border-brand-red/20 flex items-center justify-center text-brand-red">
