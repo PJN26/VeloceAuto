@@ -43,14 +43,16 @@ function DashboardPlaceholder() {
     setLoading(true);
     setError(null);
     try {
+      // Map and sanitize active filter query parameters
+      const { make, model, category, minPrice, maxPrice } = debouncedFilters;
       const params = {
         page,
         limit: 8,
-        make: debouncedFilters.make || undefined,
-        model: debouncedFilters.model || undefined,
-        category: debouncedFilters.category || undefined,
-        minPrice: debouncedFilters.minPrice,
-        maxPrice: debouncedFilters.maxPrice,
+        make: make || undefined,
+        model: model || undefined,
+        category: category || undefined,
+        minPrice,
+        maxPrice,
       };
 
       const response = await api.get('/vehicles/search', { params });
