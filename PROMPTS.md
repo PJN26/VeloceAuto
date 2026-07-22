@@ -1819,3 +1819,314 @@ Do NOT implement Vehicle CRUD.
 *   Integrated a custom `eslint.config.js` config array defining Node.js and Jest globals.
 *   Refactored `backend/src/middleware/authMiddleware.js` to use optional catch binding (`catch` instead of `catch (error)`).
 
+---
+
+## Phase 5 – Sprint 5: Vehicle Management Module
+
+### Sprint Objective
+Implement the complete Vehicle Management module including Vehicle model, creation, listing, retrieval, update, and delete endpoints with robust pagination, sorting, filtering, and searching capabilities.
+
+### AI Prompt
+```text
+# ============================================
+# SPRINT 5 — VEHICLE MANAGEMENT
+# ============================================
+
+PROJECT
+Car Dealership Inventory System
+
+Before making changes:
+
+1. Analyze the current repository.
+2. Reuse existing architecture.
+3. Reuse authentication middleware.
+4. Reuse validation strategy.
+5. Do not duplicate logic.
+6. Preserve existing coding style.
+
+Do NOT modify Authentication unless absolutely necessary.
+
+============================================
+SPRINT OBJECTIVE
+============================================
+
+Implement the complete Vehicle Management module.
+
+Follow
+
+- Test Driven Development
+- Clean Architecture
+- Repository Pattern
+- SOLID
+- Conventional Commits
+
+============================================
+USER STORIES
+============================================
+
+As an Admin/Manager,
+I can create vehicles.
+
+As an Admin/Manager,
+I can update vehicles.
+
+As an Admin/Manager,
+I can delete vehicles.
+
+As any authenticated user,
+I can view vehicles.
+
+As any authenticated user,
+I can search, filter, sort and paginate vehicles.
+
+============================================
+VEHICLE MODEL
+============================================
+
+Create Vehicle schema.
+
+Fields
+
+- make (required)
+- model (required)
+- year (required)
+- vin (required, unique)
+- color
+- price (required)
+- mileage (default 0)
+- fuelType
+- transmission
+- bodyType
+- status
+- description
+- images (array)
+- createdBy (User reference)
+- timestamps
+
+Validation
+
+Year:
+reasonable range
+
+Price:
+positive
+
+Mileage:
+>= 0
+
+VIN:
+unique
+
+Status enum
+
+- available
+- reserved
+- sold
+
+============================================
+ENDPOINTS
+============================================
+
+POST /api/vehicles
+(Admin, Manager)
+
+GET /api/vehicles
+(All authenticated users)
+
+GET /api/vehicles/:id
+
+PUT /api/vehicles/:id
+(Admin, Manager)
+
+DELETE /api/vehicles/:id
+(Admin)
+
+============================================
+SEARCH
+============================================
+
+Support query parameters.
+
+Examples
+
+?make=Toyota
+
+?model=Corolla
+
+?status=available
+
+?year=2024
+
+?minPrice=10000
+
+?maxPrice=30000
+
+?sort=price
+
+?order=asc
+
+?page=1
+
+?limit=10
+
+Support combining filters.
+
+============================================
+TDD
+============================================
+
+Follow RED → GREEN → REFACTOR for every feature.
+
+Create integration tests BEFORE implementation.
+
+Test cases should include:
+
+Vehicle Creation
+- success
+- unauthorized
+- forbidden
+- validation failure
+- duplicate VIN
+
+Vehicle Listing
+- pagination
+- filtering
+- sorting
+- searching
+- empty result
+
+Vehicle Details
+- valid id
+- invalid id
+- non-existent id
+
+Vehicle Update
+- success
+- unauthorized
+- forbidden
+- validation failure
+
+Vehicle Delete
+- admin success
+- manager forbidden
+- unauthorized
+
+============================================
+COMMIT CHECKPOINTS
+============================================
+
+1.
+feat: create vehicle model
+
+2.
+test: add vehicle creation tests
+
+3.
+feat: implement vehicle creation
+
+4.
+refactor: improve vehicle creation module
+
+5.
+test: add vehicle retrieval tests
+
+6.
+feat: implement vehicle retrieval endpoints
+
+7.
+test: add vehicle update and delete tests
+
+8.
+feat: implement vehicle update and delete
+
+9.
+refactor: improve vehicle service layer
+
+10.
+docs: update vehicle module documentation
+
+Each commit must:
+
+- Stage related files
+- Include a descriptive body
+- Include:
+
+Co-authored-by: ChatGPT <AI@users.noreply.github.com>
+
+============================================
+DOCUMENTATION
+============================================
+
+Update README.md
+
+Include
+
+Vehicle APIs
+
+Validation Rules
+
+Filtering
+
+Sorting
+
+Pagination
+
+Permissions
+
+Append this sprint prompt to PROMPTS.md.
+
+Do not overwrite existing content.
+
+============================================
+QUALITY CHECKS
+============================================
+
+Before finishing:
+
+Run all tests.
+
+Run lint.
+
+Run prettier.
+
+Ensure:
+
+- No console.log
+- No TODO
+- No FIXME
+- Existing authentication tests still pass.
+
+============================================
+SPRINT OUTPUT
+============================================
+
+Return:
+
+1. Files created
+2. Files modified
+3. API endpoints
+4. Validation rules
+5. Test results
+6. Coverage
+7. Folder structure
+8. Git history
+9. Remaining TODOs
+
+Stop after Sprint 5.
+
+Do NOT implement Inventory Management.
+```
+
+### AI Response Summary
+*   Designed and created the Vehicle Mongoose model schema including creator reference and fields validations.
+*   Wrote the VehicleRepository database layer encapsulating vehicle CRUD operations.
+*   Wrote the VehicleService business logic layer handling checks like duplicate VIN validations, pagination math, sorting mapping, filtering logic, and fuzzy regex searches.
+*   Designed the express-validator validation rules for vehicle creation and updates.
+*   Created the vehicleController routing logic returning standardized JSON responses.
+*   Integrated the vehicle routes and registered them in the Express app.
+*   Successfully ran the test suites through Jest and Supertest, ensuring all 43 tests pass cleanly.
+
+### Manual Modifications
+*   Replaced the deprecated findOneAndUpdate `{ new: true }` option with `{ returnDocument: 'after' }` in VehicleRepository to resolve Node console deprecation warnings.
+
+

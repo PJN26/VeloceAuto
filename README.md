@@ -235,8 +235,41 @@ The system persists user details and access control parameters inside the `users
 *   **manager**: Stock inventory administration access.
 *   **customer**: Catalog browsing and vehicle purchasing.
 
-### Running Sprint 4 Auth Tests:
-To run the authentication test suites:
+### Running Tests:
+To run all test suites:
 ```bash
 npm run test
 ```
+
+---
+
+## 10. Vehicle Management API Specification
+
+### Endpoint Catalog
+| Method | Endpoint | Auth Required | Access Level | Description |
+|---|---|---|---|---|
+| `POST` | `/api/vehicles` | Yes | Admin / Manager | Creates a new vehicle in the inventory catalog. |
+| `GET` | `/api/vehicles` | Yes | All Roles | Lists vehicles with pagination, sorting, filters, and fuzzy searching. |
+| `GET` | `/api/vehicles/:id` | Yes | All Roles | Retrieves detailed specifications of a single vehicle by its ID. |
+| `PUT` | `/api/vehicles/:id` | Yes | Admin / Manager | Modifies specific details of an existing vehicle catalog profile. |
+| `DELETE` | `/api/vehicles/:id` | Yes | Admin Only | Permanently deletes a vehicle profile from the catalog. |
+
+### Validation Rules
+*   `make`: Required non-empty string.
+*   `model`: Required non-empty string.
+*   `year`: Required integer between 1886 and 2100.
+*   `vin`: Required unique non-empty string.
+*   `price`: Required positive floating-point number.
+*   `mileage`: Optional non-negative integer (defaults to 0).
+*   `status`: Optional string enum `['available', 'reserved', 'sold']` (defaults to `'available'`).
+*   `images`: Optional array of image URL strings.
+
+### Query Parameters for GET /api/vehicles
+*   `make`: Filters by manufacturer (regex case-insensitive).
+*   `model`: Filters by model (regex case-insensitive).
+*   `status`: Filters by status enum.
+*   `year`: Filters by manufacturing year.
+*   `minPrice` / `maxPrice`: Restricts list to price range boundaries.
+*   `search`: Performs fuzzy, case-insensitive string matching across make, model, and description.
+*   `sort` / `order`: Sorts results (e.g. `?sort=price&order=asc`).
+*   `page` / `limit`: Pagination parameters.
