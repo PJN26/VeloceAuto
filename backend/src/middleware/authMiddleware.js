@@ -11,8 +11,8 @@ const authenticateUser = (req, res, next) => {
       success: false,
       error: {
         code: 'UNAUTHENTICATED',
-        message: 'Authentication token is missing or invalid.'
-      }
+        message: 'Authentication token is missing or invalid.',
+      },
     });
   }
 
@@ -22,13 +22,13 @@ const authenticateUser = (req, res, next) => {
     const decoded = jwt.verify(token, process.env.JWT_SECRET || 'fallback_secret');
     req.user = decoded;
     next();
-  } catch (error) {
+  } catch {
     return res.status(401).json({
       success: false,
       error: {
         code: 'UNAUTHENTICATED',
-        message: 'Authentication token is invalid or expired.'
-      }
+        message: 'Authentication token is invalid or expired.',
+      },
     });
   }
 };
@@ -44,8 +44,8 @@ const authorizeRoles = (...roles) => {
         success: false,
         error: {
           code: 'UNAUTHORIZED',
-          message: 'Access denied. You do not have the required permissions.'
-        }
+          message: 'Access denied. You do not have the required permissions.',
+        },
       });
     }
     next();
@@ -54,5 +54,5 @@ const authorizeRoles = (...roles) => {
 
 module.exports = {
   authenticateUser,
-  authorizeRoles
+  authorizeRoles,
 };

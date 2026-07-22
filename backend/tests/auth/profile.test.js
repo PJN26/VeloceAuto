@@ -12,7 +12,7 @@ describe('GET /api/auth/profile', () => {
     testUser = {
       name: 'Profile User',
       email: 'profile@example.com',
-      role: 'customer'
+      role: 'customer',
     };
 
     // Insert user to db
@@ -20,7 +20,7 @@ describe('GET /api/auth/profile', () => {
       ...testUser,
       password: 'hashedpasswordhash',
       createdAt: new Date(),
-      updatedAt: new Date()
+      updatedAt: new Date(),
     });
 
     // Create valid token
@@ -31,9 +31,7 @@ describe('GET /api/auth/profile', () => {
   });
 
   it('should return 200 OK and user profile data', async () => {
-    const res = await request(app)
-      .get('/api/auth/profile')
-      .set('Authorization', `Bearer ${token}`);
+    const res = await request(app).get('/api/auth/profile').set('Authorization', `Bearer ${token}`);
 
     expect(res.statusCode).toBe(200);
     expect(res.body.success).toBe(true);

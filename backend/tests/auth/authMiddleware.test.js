@@ -29,9 +29,7 @@ describe('Auth Middlewares', () => {
       const payload = { id: 'user123', email: 'user@example.com', role: 'customer' };
       const token = jwt.sign(payload, JWT_SECRET);
 
-      const res = await request(app)
-        .get('/protected')
-        .set('Authorization', `Bearer ${token}`);
+      const res = await request(app).get('/protected').set('Authorization', `Bearer ${token}`);
 
       expect(res.statusCode).toBe(200);
       expect(res.body.success).toBe(true);
@@ -49,9 +47,7 @@ describe('Auth Middlewares', () => {
     });
 
     it('should fail if token is not Bearer type', async () => {
-      const res = await request(app)
-        .get('/protected')
-        .set('Authorization', 'Basic credentials');
+      const res = await request(app).get('/protected').set('Authorization', 'Basic credentials');
 
       expect(res.statusCode).toBe(401);
       expect(res.body.success).toBe(false);
@@ -74,9 +70,7 @@ describe('Auth Middlewares', () => {
       const payload = { id: 'admin123', email: 'admin@example.com', role: 'admin' };
       const token = jwt.sign(payload, JWT_SECRET);
 
-      const res = await request(app)
-        .get('/admin')
-        .set('Authorization', `Bearer ${token}`);
+      const res = await request(app).get('/admin').set('Authorization', `Bearer ${token}`);
 
       expect(res.statusCode).toBe(200);
       expect(res.body.success).toBe(true);
@@ -86,9 +80,7 @@ describe('Auth Middlewares', () => {
       const payload = { id: 'manager123', email: 'mgr@example.com', role: 'manager' };
       const token = jwt.sign(payload, JWT_SECRET);
 
-      const res = await request(app)
-        .get('/staff')
-        .set('Authorization', `Bearer ${token}`);
+      const res = await request(app).get('/staff').set('Authorization', `Bearer ${token}`);
 
       expect(res.statusCode).toBe(200);
       expect(res.body.success).toBe(true);
@@ -98,9 +90,7 @@ describe('Auth Middlewares', () => {
       const payload = { id: 'user123', email: 'usr@example.com', role: 'customer' };
       const token = jwt.sign(payload, JWT_SECRET);
 
-      const res = await request(app)
-        .get('/admin')
-        .set('Authorization', `Bearer ${token}`);
+      const res = await request(app).get('/admin').set('Authorization', `Bearer ${token}`);
 
       expect(res.statusCode).toBe(403);
       expect(res.body.success).toBe(false);

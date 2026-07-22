@@ -21,7 +21,7 @@ class AuthService {
     const user = await userRepository.create({
       name,
       email,
-      password: passwordHash
+      password: passwordHash,
     });
 
     return this._serializeUser(user);

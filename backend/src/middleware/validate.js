@@ -12,11 +12,11 @@ const validate = (req, res, next) => {
       error: {
         code: 'VALIDATION_ERROR',
         message: 'One or more input fields failed validation rules.',
-        details: errors.array().map(err => ({
+        details: errors.array().map((err) => ({
           field: err.path || err.param,
-          issue: err.msg
-        }))
-      }
+          issue: err.msg,
+        })),
+      },
     });
   }
   next();

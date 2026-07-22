@@ -7,7 +7,7 @@ class AuthController {
       return res.status(201).json({
         success: true,
         message: 'User registered successfully',
-        data: { user }
+        data: { user },
       });
     } catch (error) {
       if (error.code === 'DUPLICATE_EMAIL') {
@@ -16,16 +16,16 @@ class AuthController {
           error: {
             code: 'VALIDATION_ERROR',
             message: 'One or more input fields failed validation rules.',
-            details: [{ field: 'email', issue: error.message }]
-          }
+            details: [{ field: 'email', issue: error.message }],
+          },
         });
       }
       return res.status(500).json({
         success: false,
         error: {
           code: 'INTERNAL_SERVER_ERROR',
-          message: 'An unexpected error occurred. Please try again later.'
-        }
+          message: 'An unexpected error occurred. Please try again later.',
+        },
       });
     }
   }
@@ -37,7 +37,7 @@ class AuthController {
       return res.status(200).json({
         success: true,
         message: 'Login successful',
-        data
+        data,
       });
     } catch (error) {
       if (error.code === 'UNAUTHENTICATED') {
@@ -45,16 +45,16 @@ class AuthController {
           success: false,
           error: {
             code: 'UNAUTHENTICATED',
-            message: error.message
-          }
+            message: error.message,
+          },
         });
       }
       return res.status(500).json({
         success: false,
         error: {
           code: 'INTERNAL_SERVER_ERROR',
-          message: 'An unexpected error occurred. Please try again later.'
-        }
+          message: 'An unexpected error occurred. Please try again later.',
+        },
       });
     }
   }
@@ -65,7 +65,7 @@ class AuthController {
       return res.status(200).json({
         success: true,
         message: 'User profile retrieved successfully',
-        data: { user }
+        data: { user },
       });
     } catch (error) {
       if (error.code === 'NOT_FOUND') {
@@ -73,16 +73,16 @@ class AuthController {
           success: false,
           error: {
             code: 'NOT_FOUND',
-            message: error.message
-          }
+            message: error.message,
+          },
         });
       }
       return res.status(500).json({
         success: false,
         error: {
           code: 'INTERNAL_SERVER_ERROR',
-          message: 'An unexpected error occurred. Please try again later.'
-        }
+          message: 'An unexpected error occurred. Please try again later.',
+        },
       });
     }
   }
