@@ -61,6 +61,7 @@ class VehicleService {
       order = 'desc',
       make,
       model,
+      category,
       status,
       year,
       minPrice,
@@ -75,6 +76,9 @@ class VehicleService {
     }
     if (model) {
       filters.model = { $regex: model, $options: 'i' };
+    }
+    if (category) {
+      filters.category = { $regex: category, $options: 'i' };
     }
     if (status) {
       filters.status = status;
@@ -94,11 +98,12 @@ class VehicleService {
       }
     }
 
-    // Search filter (fuzzy searching model, make, and description)
+    // Search filter (fuzzy searching model, make, category, and description)
     if (search) {
       filters.$or = [
         { make: { $regex: search, $options: 'i' } },
         { model: { $regex: search, $options: 'i' } },
+        { category: { $regex: search, $options: 'i' } },
         { description: { $regex: search, $options: 'i' } },
       ];
     }
@@ -138,6 +143,15 @@ class VehicleService {
         hasPrevPage,
       },
     };
+  }
+
+  /**
+   * Search vehicles with filters.
+   * @param {Object} queryParams - The query parameters.
+   * @returns {Promise<Object>} Object containing vehicles array and pagination metadata.
+   */
+  async searchVehicles(queryParams) {
+    return await this.queryVehicles(queryParams);
   }
 
   /**

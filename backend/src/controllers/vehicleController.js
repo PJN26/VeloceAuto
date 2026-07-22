@@ -40,6 +40,31 @@ class VehicleController {
   }
 
   /**
+   * Search vehicles with filters.
+   * @param {Object} req - Express request object.
+   * @param {Object} res - Express response object.
+   * @returns {Promise<Object>} JSON response containing search results.
+   */
+  async search(req, res) {
+    try {
+      const data = await vehicleService.searchVehicles(req.query);
+      return res.status(200).json({
+        success: true,
+        message: 'Search completed successfully',
+        data,
+      });
+    } catch {
+      return res.status(500).json({
+        success: false,
+        error: {
+          code: 'INTERNAL_SERVER_ERROR',
+          message: 'An unexpected error occurred. Please try again later.',
+        },
+      });
+    }
+  }
+
+  /**
    * Retrieve all vehicles with optional filters, pagination, and sorting.
    * @param {Object} req - Express request object.
    * @param {Object} res - Express response object.

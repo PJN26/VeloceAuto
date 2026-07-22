@@ -12,6 +12,10 @@ const vehicleSchema = new mongoose.Schema(
       required: true,
       trim: true,
     },
+    category: {
+      type: String,
+      trim: true,
+    },
     year: {
       type: Number,
       required: true,
