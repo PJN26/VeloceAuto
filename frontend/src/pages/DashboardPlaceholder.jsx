@@ -71,7 +71,8 @@ function DashboardPlaceholder() {
     fetchVehicles();
   }, [page, debouncedFilters]);
 
-  // Handle vehicle purchase action
+  // Handles vehicle purchase flow: triggers loading indicator, posts to backend,
+  // optimistically updates inventory UI, and handles session token conflicts or rollbacks.
   const handlePurchase = async (id) => {
     setPurchasingId(id);
     const toastId = toast.loading('Processing purchase transaction...');
