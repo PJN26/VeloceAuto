@@ -312,3 +312,307 @@ Return the answer as professional engineering documentation.
 
 No implementation code.
 ```
+
+## Phase 1 – Project Initialization
+
+You are a Senior Full Stack Software Engineer.
+
+We are building a production-ready Car Dealership Inventory System.
+
+IMPORTANT
+
+This project follows:
+
+- Test Driven Development (TDD)
+- Clean Architecture
+- SOLID Principles
+- REST API
+- Conventional Commits
+
+Tech Stack
+
+Backend
+
+- Node.js
+- Express.js (JavaScript only)
+- MongoDB
+- Mongoose
+
+Frontend
+
+- React
+- Vite
+- Tailwind CSS
+
+Testing
+
+- Jest
+- Supertest
+
+Authentication
+
+- JWT
+
+Validation
+
+- express-validator
+
+Formatting
+
+- ESLint
+- Prettier
+
+Environment
+
+- dotenv
+
+Package Manager
+
+- npm
+
+=====================================================
+
+TASK
+
+Initialize the complete project.
+
+Do NOT implement any application features.
+
+=====================================================
+
+Create the following structure.
+
+car-dealership-inventory/
+
+backend/
+
+frontend/
+
+README.md
+
+PROMPTS.md
+
+=====================================================
+
+BACKEND
+
+Initialize package.json
+
+Install
+
+Dependencies
+
+express
+
+mongoose
+
+dotenv
+
+cors
+
+helmet
+
+morgan
+
+jsonwebtoken
+
+bcrypt
+
+express-validator
+
+cookie-parser
+
+Development Dependencies
+
+nodemon
+
+eslint
+
+prettier
+
+jest
+
+supertest
+
+mongodb-memory-server
+
+cross-env
+
+Create npm scripts
+
+start
+
+dev
+
+test
+
+test:watch
+
+lint
+
+format
+
+Create
+
+backend/src
+
+backend/src/config
+
+backend/src/controllers
+
+backend/src/services
+
+backend/src/repositories
+
+backend/src/routes
+
+backend/src/models
+
+backend/src/middleware
+
+backend/src/utils
+
+backend/src/constants
+
+backend/src/errors
+
+backend/src/validators
+
+backend/tests
+
+backend/tests/helpers
+
+backend/tests/auth
+
+backend/tests/vehicles
+
+backend/tests/inventory
+
+Create empty files
+
+app.js
+
+server.js
+
+=====================================================
+
+FRONTEND
+
+Initialize using Vite React.
+
+Install
+
+react-router-dom
+
+axios
+
+@tanstack/react-query
+
+react-hook-form
+
+zod
+
+react-hot-toast
+
+tailwindcss
+
+Create folders
+
+components
+
+pages
+
+hooks
+
+context
+
+layouts
+
+services
+
+utils
+
+routes
+
+styles
+
+assets
+
+=====================================================
+
+Create
+
+.editorconfig
+
+.gitignore
+
+.env.example
+
+backend/.env.example
+
+frontend/.env.example
+
+=====================================================
+
+Configure
+
+ESLint
+
+Prettier
+
+Tailwind
+
+=====================================================
+
+Do not create any routes.
+
+Do not create authentication.
+
+Do not create models.
+
+Do not create controllers.
+
+Do not create APIs.
+
+Do not create React pages.
+
+Only initialize the project.
+
+=====================================================
+
+Update README.md with
+
+Project Overview
+
+Tech Stack
+
+Folder Structure
+
+Getting Started
+
+Development Process
+
+=====================================================
+
+Update PROMPTS.md
+
+Add today's initialization prompt.
+
+=====================================================
+
+Return
+
+1. Folder structure
+
+2. Installed packages
+
+3. Configuration summary
+
+4. npm scripts
+
+5. Files created
+
+6. Any manual commands I should run.
+
+Do not generate application logic.
+
