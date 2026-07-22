@@ -115,7 +115,7 @@ function DashboardPlaceholder() {
   return (
     <div className="w-full bg-brand-bg min-h-screen text-brand-text transition-colors duration-300">
       {/* Cinematic Hero Section */}
-      <div className="relative h-[85vh] w-full flex items-center justify-center overflow-hidden border-b border-brand-border/30 bg-zinc-950">
+      <div className="relative h-[88vh] w-full flex items-center justify-center overflow-hidden border-b border-brand-border/30 bg-zinc-950">
         {/* Dark overlay graphic of sports car */}
         <div
           className="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1617788138017-80ad40651399?w=1600&auto=format&fit=crop&q=80')] bg-cover bg-center"
