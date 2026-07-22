@@ -336,4 +336,146 @@ describe('Vehicle Management', () => {
       expect(res.body.data.pagination.totalResults).toBe(0);
     });
   });
+
+  describe('PUT /api/vehicles/:id', () => {
+    let vehicleId;
+    const testVehicle = {
+      make: 'Honda',
+      model: 'Accord',
+      year: 2021,
+      vin: 'VINUPDATE12345',
+      price: 22000,
+      mileage: 30000,
+      status: 'available',
+    };
+
+    beforeEach(async () => {
+      const res = await mongoose.connection.db.collection('vehicles').insertOne({
+        ...testVehicle,
+        createdBy: adminUser.id,
+        createdAt: new Date(),
+        updatedAt: new Date(),
+      });
+      vehicleId = res.insertedId;
+    });
+
+    it('should successfully update a vehicle as admin', async () => {
+      const res = await request(app)
+        .put(`/api/vehicles/${vehicleId}`)
+        .set('Authorization', `Bearer ${adminToken}`)
+        .send({
+          price: 21000,
+          color: 'Red',
+        });
+
+      expect(res.statusCode).toBe(200);
+      expect(res.body.success).toBe(true);
+      expect(res.body.data.vehicle.price).toBe(21000);
+      expect(res.body.data.vehicle.color).toBe('Red');
+    });
+
+    it('should successfully update a vehicle as manager', async () => {
+      const res = await request(app)
+        .put(`/api/vehicles/${vehicleId}`)
+        .set('Authorization', `Bearer ${managerToken}`)
+        .send({
+          price: 21500,
+        });
+
+      expect(res.statusCode).toBe(200);
+      expect(res.body.success).toBe(true);
+      expect(res.body.data.vehicle.price).toBe(21500);
+    });
+
+    it('should fail with 401 if unauthenticated', async () => {
+      const res = await request(app)
+        .put(`/api/vehicles/${vehicleId}`)
+        .send({ price: 21000 });
+
+      expect(res.statusCode).toBe(401);
+      expect(res.body.success).toBe(false);
+      expect(res.body.error.code).toBe('UNAUTHENTICATED');
+    });
+
+    it('should fail with 403 if user is customer', async () => {
+      const res = await request(app)
+        .put(`/api/vehicles/${vehicleId}`)
+        .set('Authorization', `Bearer ${customerToken}`)
+        .send({ price: 21000 });
+
+      expect(res.statusCode).toBe(403);
+      expect(res.body.success).toBe(false);
+      expect(res.body.error.code).toBe('UNAUTHORIZED');
+    });
+
+    it('should fail with 400 on validation failure', async () => {
+      const res = await request(app)
+        .put(`/api/vehicles/${vehicleId}`)
+        .set('Authorization', `Bearer ${adminToken}`)
+        .send({
+          year: 1700,
+          price: -50,
+        });
+
+      expect(res.statusCode).toBe(400);
+      expect(res.body.success).toBe(false);
+      expect(res.body.error.code).toBe('VALIDATION_ERROR');
+    });
+  });
+
+  describe('DELETE /api/vehicles/:id', () => {
+    let vehicleId;
+    const testVehicle = {
+      make: 'Nissan',
+      model: 'Altima',
+      year: 2020,
+      vin: 'VINDELETE12345',
+      price: 18000,
+      mileage: 40000,
+      status: 'available',
+    };
+
+    beforeEach(async () => {
+      const res = await mongoose.connection.db.collection('vehicles').insertOne({
+        ...testVehicle,
+        createdBy: adminUser.id,
+        createdAt: new Date(),
+        updatedAt: new Date(),
+      });
+      vehicleId = res.insertedId;
+    });
+
+    it('should successfully delete a vehicle as admin', async () => {
+      const res = await request(app)
+        .delete(`/api/vehicles/${vehicleId}`)
+        .set('Authorization', `Bearer ${adminToken}`);
+
+      expect(res.statusCode).toBe(200);
+      expect(res.body.success).toBe(true);
+      expect(res.body.data).toBeNull();
+
+      // Verify actually deleted
+      const check = await mongoose.connection.db.collection('vehicles').findOne({ _id: vehicleId });
+      expect(check).toBeNull();
+    });
+
+    it('should fail with 403 as manager', async () => {
+      const res = await request(app)
+        .delete(`/api/vehicles/${vehicleId}`)
+        .set('Authorization', `Bearer ${managerToken}`);
+
+      expect(res.statusCode).toBe(403);
+      expect(res.body.success).toBe(false);
+      expect(res.body.error.code).toBe('UNAUTHORIZED');
+    });
+
+    it('should fail with 401 if unauthenticated', async () => {
+      const res = await request(app)
+        .delete(`/api/vehicles/${vehicleId}`);
+
+      expect(res.statusCode).toBe(401);
+      expect(res.body.success).toBe(false);
+      expect(res.body.error.code).toBe('UNAUTHENTICATED');
+    });
+  });
 });
