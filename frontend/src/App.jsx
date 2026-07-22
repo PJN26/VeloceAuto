@@ -25,6 +25,7 @@ function App() {
           <Route path="/" element={<HomeRedirect />} />
           <Route path="/login" element={<Login />} />
           <Route path="/register" element={<Register />} />
+          <Route path="/registered" element={<Register />} />
 
           {/* Protected Customer/Manager/Admin Routes */}
           <Route element={<ProtectedRoute />}>
