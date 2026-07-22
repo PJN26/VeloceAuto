@@ -39,6 +39,9 @@ const createVehicleSchema = Joi.object({
   images: Joi.array().items(Joi.string()).optional().messages({
     'array.base': 'Images must be an array of strings',
   }),
+  image: Joi.string().allow('', null).optional().messages({
+    'string.base': 'Image must be a string',
+  }),
 }).unknown(true);
 
 const updateVehicleSchema = Joi.object({
@@ -74,6 +77,9 @@ const updateVehicleSchema = Joi.object({
   }),
   images: Joi.array().items(Joi.string()).optional().messages({
     'array.base': 'Images must be an array of strings',
+  }),
+  image: Joi.string().allow('', null).optional().messages({
+    'string.base': 'Image must be a string',
   }),
 }).unknown(true);
 

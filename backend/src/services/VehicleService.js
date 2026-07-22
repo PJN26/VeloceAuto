@@ -1,5 +1,6 @@
 const mongoose = require('mongoose');
 const vehicleRepository = require('../repositories/VehicleRepository');
+const { uploadToCloudinary } = require('../utils/cloudinary');
 
 class VehicleService {
   /**
@@ -8,7 +9,7 @@ class VehicleService {
    * @param {string} userId - The user ID of the creator.
    * @returns {Promise<Object>} The created vehicle document.
    */
-  async createVehicle(vehicleData, userId) {
+  async createVehicle(vehicleData, file, userId) {
     const { vin } = vehicleData;
 
     const existingVehicle = await vehicleRepository.findByVin(vin);
@@ -18,8 +19,15 @@ class VehicleService {
       throw error;
     }
 
+    let imageUrl = '';
+    if (file) {
+      const result = await uploadToCloudinary(file.buffer);
+      imageUrl = result.secure_url;
+    }
+
     const vehicle = await vehicleRepository.create({
       ...vehicleData,
+      image: imageUrl,
       createdBy: userId,
     });
 
@@ -160,7 +168,7 @@ class VehicleService {
    * @param {Object} updateData - The update payload.
    * @returns {Promise<Object>} The updated vehicle document.
    */
-  async updateVehicle(id, updateData) {
+  async updateVehicle(id, updateData, file) {
     await this.getVehicleById(id);
 
     if (updateData.vin) {
@@ -170,6 +178,11 @@ class VehicleService {
         error.code = 'DUPLICATE_VIN';
         throw error;
       }
+    }
+
+    if (file) {
+      const result = await uploadToCloudinary(file.buffer);
+      updateData.image = result.secure_url;
     }
 
     const updatedVehicle = await vehicleRepository.update(id, updateData);

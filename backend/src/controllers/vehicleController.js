@@ -12,7 +12,7 @@ class VehicleController {
    */
   async create(req, res) {
     try {
-      const vehicle = await vehicleService.createVehicle(req.body, req.user.id);
+      const vehicle = await vehicleService.createVehicle(req.body, req.file, req.user.id);
       return res.status(201).json({
         success: true,
         message: 'Vehicle created successfully',
@@ -140,7 +140,7 @@ class VehicleController {
    */
   async update(req, res) {
     try {
-      const vehicle = await vehicleService.updateVehicle(req.params.id, req.body);
+      const vehicle = await vehicleService.updateVehicle(req.params.id, req.body, req.file);
       return res.status(200).json({
         success: true,
         message: 'Vehicle updated successfully',

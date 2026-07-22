@@ -1,6 +1,11 @@
 const { MongoMemoryServer } = require('mongodb-memory-server');
 const mongoose = require('mongoose');
 
+// Mock Cloudinary uploads globally for testing
+jest.mock('../src/utils/cloudinary', () => ({
+  uploadToCloudinary: jest.fn(),
+}));
+
 // Set a longer timeout globally to allow mongodb-memory-server to boot/download on first run
 jest.setTimeout(60000);
 
@@ -20,6 +25,12 @@ beforeAll(async () => {
  */
 beforeEach(async () => {
   await clearAllCollections();
+  
+  // Set mock implementation for Cloudinary to survive resetMocks
+  const { uploadToCloudinary } = require('../src/utils/cloudinary');
+  uploadToCloudinary.mockResolvedValue({
+    secure_url: 'https://res.cloudinary.com/demo/image/upload/v1572212345/car.png',
+  });
 });
 
 /**

@@ -7,6 +7,7 @@ const {
 } = require('../validators/vehicleValidators');
 const validate = require('../middleware/validate');
 const { authenticateUser, authorizeRoles } = require('../middleware/authMiddleware');
+const uploadImage = require('../middleware/upload');
 
 const { idParamSchema, restockSchema } = require('../validators/inventoryValidators');
 
@@ -31,6 +32,7 @@ router.post(
   '/',
   authenticateUser,
   authorizeRoles('admin', 'manager'),
+  uploadImage,
   validate({ body: createVehicleSchema }),
   vehicleController.create
 );
@@ -50,6 +52,7 @@ router.put(
   '/:id',
   authenticateUser,
   authorizeRoles('admin', 'manager'),
+  uploadImage,
   validate({ body: updateVehicleSchema }),
   vehicleController.update
 );

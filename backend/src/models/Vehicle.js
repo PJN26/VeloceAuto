@@ -62,6 +62,11 @@ const vehicleSchema = new mongoose.Schema(
       type: String,
       trim: true,
     },
+    image: {
+      type: String,
+      default: '',
+      trim: true,
+    },
     images: {
       type: [String],
       default: [],
