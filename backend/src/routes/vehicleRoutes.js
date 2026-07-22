@@ -15,4 +15,16 @@ router.post(
   vehicleController.create
 );
 
+router.get(
+  '/',
+  authenticateUser,
+  vehicleController.list
+);
+
+router.get(
+  '/:id',
+  authenticateUser,
+  vehicleController.getById
+);
+
 module.exports = router;
