@@ -478,3 +478,59 @@ CLOUDINARY_API_SECRET=your_cloudinary_api_secret
    - Joi validation validates the request body.
    - The file buffer is streamed to Cloudinary using `cloudinary.uploader.upload_stream`.
    - The resulting secure url is saved in MongoDB under the `image` field.
+
+---
+
+## 23. App Screenshots (Placeholders)
+
+Below are the mock placements/preview frames for the key layouts of the Car Dealership Inventory System:
+
+*   **Login & Registration Interface**:
+    ```text
+    +-------------------------------------------------------+
+    |                     Login Portal                      |
+    |      [ Email Input ]                                  |
+    |      [ Password Input ]                               |
+    |      [ LOGIN BUTTON (indigo gradient) ]               |
+    +-------------------------------------------------------+
+    ```
+*   **Customer Vehicle Catalog**:
+    ```text
+    +-------------------------------------------------------+
+    |  Vehicle Catalog                      [Filter Make]   |
+    |                                                       |
+    |  +--------------------+    +--------------------+     |
+    |  | [Image Preview]    |    | [Image Preview]    |     |
+    |  | Toyota Corolla     |    | Honda Civic        |     |
+    |  | $25,000  [Purchase]|    | $22,000 [Sold Out] |     |
+    |  +--------------------+    +--------------------+     |
+    +-------------------------------------------------------+
+    ```
+*   **Admin Control Center Panel**:
+    ```text
+    +-------------------------------------------------------+
+    |  Admin Control Center             [ + Add Vehicle ]   |
+    |                                                       |
+    |  Make/Model      VIN            Price    Stock  Actions|
+    |  Toyota Corolla  123456789...  $25,000    1     Edit/Del|
+    +-------------------------------------------------------+
+    ```
+
+---
+
+## 24. AI Usage Disclosure
+
+During the engineering lifecycle of this project, we leveraged **ChatGPT / Gemini Advanced AI Coding Assistants** in a pair-programming setup. 
+*   **Design & Architecture**: Assisting in high-level folder routing mappings and clean architecture layers.
+*   **Test Driven Development**: Co-authoring RED integration test schemas in Supertest and mocking Cloudinary global modules.
+*   **Refactoring**: Standardizing validation error payloads and polishing frontend glassmorphic aesthetics.
+
+---
+
+## 25. Future Improvements
+
+To prepare the catalog application for high volume scale, we suggest:
+1.  **Distributed Transactions**: Implementing an Outbox or Saga pattern for inventory count updates and purchases.
+2.  **Redis Cache Integration**: Caching results of frequently queryable endpoints (e.g. `/api/vehicles/search` and GET `/api/vehicles`) to reduce MongoDB pipeline execution overhead.
+3.  **Image Optimization Pipeline**: Performing automated compression, cropping, and formatting transformations via Cloudinary transformations before serving to clients.
+4.  **Advanced Auditing Logs**: Tracking vehicle specification change logs and admin restock transactions in dedicated log databases.

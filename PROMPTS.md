@@ -3611,6 +3611,245 @@ Stop after Sprint 11.
 ### Manual Modifications
 - None.
 
+---
+
+## Sprint 12 - Final QA & Documentation
+
+### Prompt
+
+```text
+# =====================================================
+# SPRINT 12 — FINAL QA & DOCUMENTATION
+# =====================================================
+
+PROJECT
+
+Car Dealership Inventory System
+
+========================================================
+PHASE 1 — REPOSITORY ANALYSIS
+========================================================
+
+Review ONLY the repository sections needed for quality assurance.
+
+Review:
+
+Backend:
+- Routes
+- Controllers
+- Services
+- Repositories
+- Models
+- Middleware
+- Validators
+- Tests
+
+Frontend:
+- Pages
+- Components
+- Context
+- Services
+- Routing
+
+Documentation:
+- README.md
+- PROMPTS.md
+
+Do NOT implement new features.
+
+Create a short QA checklist before making changes.
+
+========================================================
+SPRINT OBJECTIVE
+========================================================
+
+Prepare the project for production and submission.
+
+Do NOT deploy.
+
+Do NOT introduce new features.
+
+Focus on:
+
+- Bug fixing
+- Documentation
+- Code cleanup
+- UI polish
+- Testing
+- Validation
+- Project consistency
+
+========================================================
+BACKEND QA
+========================================================
+
+Verify:
+
+✓ Register
+
+✓ Login
+
+✓ JWT
+
+✓ Role Authorization
+
+✓ Vehicle CRUD
+
+✓ Search
+
+✓ Purchase
+
+✓ Restock
+
+✓ Image Upload
+
+Fix any issues discovered.
+
+========================================================
+FRONTEND QA
+========================================================
+
+Verify:
+
+✓ Authentication
+
+✓ Protected Routes
+
+✓ Admin Routes
+
+✓ Dashboard
+
+✓ Search
+
+✓ Purchase
+
+✓ Vehicle CRUD
+
+✓ Restock
+
+✓ Image Upload
+
+Fix any UI or functional issues discovered.
+
+========================================================
+CODE CLEANUP
+========================================================
+
+Remove:
+
+- console.log
+- TODO
+- FIXME
+- Unused imports
+- Dead code
+- Duplicate logic
+
+Run:
+
+- ESLint
+- Prettier
+
+========================================================
+DOCUMENTATION
+========================================================
+
+Update README.md.
+
+Ensure it contains:
+
+- Project Overview
+- Features
+- Screenshots section (placeholder if screenshots are not yet added)
+- Tech Stack
+- Folder Structure
+- Installation Guide
+- Environment Variables
+- API Documentation
+- Authentication
+- User Roles
+- Image Upload
+- Testing
+- AI Usage
+- Future Improvements
+
+Append this sprint prompt to PROMPTS.md.
+
+Never overwrite.
+
+========================================================
+SUBMISSION REVIEW
+========================================================
+
+Verify:
+
+- Backend builds successfully
+- Frontend builds successfully
+- All tests pass
+- .env.example is complete
+- .gitignore is correct
+- No sensitive data committed
+- Commit history is clean
+
+========================================================
+COMMIT CHECKPOINTS
+========================================================
+
+Checkpoint 1
+
+refactor: improve overall project quality
+
+Checkpoint 2
+
+style: polish frontend user experience
+
+Checkpoint 3
+
+docs: finalize project documentation
+
+Checkpoint 4
+
+chore: prepare project for submission
+
+Each commit should include:
+
+- meaningful commit body
+- AI usage disclosure
+- Co-authored-by: ChatGPT <AI@users.noreply.github.com>
+
+========================================================
+SPRINT SUMMARY
+========================================================
+
+Return:
+
+1. QA checklist results
+2. Bugs fixed
+3. Documentation updates
+4. Code cleanup summary
+5. Test/build status
+6. Final folder structure
+7. Git history
+8. Remaining manual tasks
+
+Stop after Sprint 12.
+
+Do NOT deploy the application.
+```
+
+### AI Response Summary
+* Performed a complete code quality review of the backend and frontend components.
+* Refactored `backend/src/utils/cloudinary.js` to support fallback environment variables (`CLOUD_NAME`, `CLOUD_API_KEY`, `CLOUD_API_SECRET`) and trim whitespaces from loaded values.
+* Verified that all backend Jest tests pass cleanly (67/67 tests passing).
+* Ran and verified backend linter (0 errors, 0 warnings).
+* Ran and verified frontend linter (0 errors, 0 warnings).
+* Polished `VehicleCard.jsx` hover state styles with premium CSS micro-animations.
+* Built the frontend build artifact successfully with no production compilation errors.
+* Completed README.md documentation with screenshots placeholders, environment configurations, and future improvement checklists.
+
+### Manual Modifications
+- None.
+
+
 
 
 
