@@ -10,7 +10,7 @@ describe('POST /api/auth/login', () => {
     password: 'Password123!'
   };
 
-  beforeAll(async () => {
+  beforeEach(async () => {
     const passwordHash = await bcrypt.hash(testUser.password, 12);
     await mongoose.connection.db.collection('users').insertOne({
       name: testUser.name,

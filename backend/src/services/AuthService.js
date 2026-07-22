@@ -1,4 +1,5 @@
 const bcrypt = require('bcrypt');
+const jwt = require('jsonwebtoken');
 const userRepository = require('../repositories/UserRepository');
 
 class AuthService {
@@ -27,6 +28,36 @@ class AuthService {
     const userJson = user.toJSON();
     delete userJson.password;
     return userJson;
+  }
+
+  async loginUser(email, password) {
+    // Find user by email
+    const user = await userRepository.findByEmail(email);
+    if (!user) {
+      const error = new Error('Invalid email or password');
+      error.code = 'UNAUTHENTICATED';
+      throw error;
+    }
+
+    // Verify password
+    const isMatch = await bcrypt.compare(password, user.password);
+    if (!isMatch) {
+      const error = new Error('Invalid email or password');
+      error.code = 'UNAUTHENTICATED';
+      throw error;
+    }
+
+    // Generate JWT
+    const token = jwt.sign(
+      { id: user._id, email: user.email, role: user.role },
+      process.env.JWT_SECRET || 'fallback_secret',
+      { expiresIn: process.env.JWT_EXPIRY || '1h' }
+    );
+
+    const userJson = user.toJSON();
+    delete userJson.password;
+
+    return { token, user: userJson };
   }
 }
 

@@ -6,6 +6,12 @@ const registerRules = [
   body('password').isLength({ min: 8 }).withMessage('Password must be at least 8 characters long')
 ];
 
+const loginRules = [
+  body('email').trim().isEmail().withMessage('Email must be valid'),
+  body('password').notEmpty().withMessage('Password is required')
+];
+
 module.exports = {
-  registerRules
+  registerRules,
+  loginRules
 };

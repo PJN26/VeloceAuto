@@ -29,6 +29,35 @@ class AuthController {
       });
     }
   }
+
+  async login(req, res) {
+    try {
+      const { email, password } = req.body;
+      const data = await authService.loginUser(email, password);
+      return res.status(200).json({
+        success: true,
+        message: 'Login successful',
+        data
+      });
+    } catch (error) {
+      if (error.code === 'UNAUTHENTICATED') {
+        return res.status(401).json({
+          success: false,
+          error: {
+            code: 'UNAUTHENTICATED',
+            message: error.message
+          }
+        });
+      }
+      return res.status(500).json({
+        success: false,
+        error: {
+          code: 'INTERNAL_SERVER_ERROR',
+          message: 'An unexpected error occurred. Please try again later.'
+        }
+      });
+    }
+  }
 }
 
 module.exports = new AuthController();
