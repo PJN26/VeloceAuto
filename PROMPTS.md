@@ -4233,3 +4233,22 @@ Redesign UI/UX of Car Dealership Inventory System. Step 10: Final Polish.
 
 ### AI Usage Disclosure
 This redesign step was implemented using Gemini AI assistance.
+
+---
+
+## Redesign Phase - Step 11: Public Landing Page
+
+**Prompt**
+Redesign UI/UX of Car Dealership Inventory System. Step 11: Public Landing Page.
+
+### AI Response Summary
+- Created `LandingPage.jsx` as a new public entry page, mounting it on `/`.
+- Integrated the sports car Unsplash image in the landing page's full-screen Hero section.
+- Designed an interactive Search Preview Bar that maps filters (Make, Category) directly to `/dashboard`.
+- Programmed a 3-column Featured Vehicles showcase featuring luxury specs and smooth card hover lifts.
+- Configured a clean Why Choose Us highlights panel, custom brand logo display strip, call-to-action blocks, and a detailed footer.
+- Updated `Navbar.jsx` to declare an asynchronous scroll navigation system, supporting anchors (Home, About, Featured, Contact).
+- Verified build compilation stability, clean linter warnings, and regression-free backend Jest tests.
+
+### AI Usage Disclosure
+This redesign step was implemented using Gemini AI assistance.

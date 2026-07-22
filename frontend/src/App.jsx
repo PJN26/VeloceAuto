@@ -1,25 +1,15 @@
 import React from 'react';
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 import { Toaster } from 'react-hot-toast';
-import { AuthProvider, useAuth } from './context/AuthContext';
+import { AuthProvider } from './context/AuthContext';
 import { ThemeProvider } from './context/ThemeContext';
 import ProtectedRoute from './routes/ProtectedRoute';
 import Login from './pages/Login';
 import Register from './pages/Register';
 import DashboardPlaceholder from './pages/DashboardPlaceholder';
 import AdminDashboard from './pages/AdminDashboard';
+import LandingPage from './pages/LandingPage';
 
-function HomeRedirect() {
-  const { isAuthenticated, user } = useAuth();
-  if (isAuthenticated) {
-    return user?.role === 'admin' ? (
-      <Navigate to="/admin" replace />
-    ) : (
-      <Navigate to="/dashboard" replace />
-    );
-  }
-  return <Navigate to="/login" replace />;
-}
 
 function App() {
   return (
@@ -28,7 +18,7 @@ function App() {
         <BrowserRouter>
           <Routes>
             {/* Public Authentication Routes */}
-            <Route path="/" element={<HomeRedirect />} />
+            <Route path="/" element={<LandingPage />} />
             <Route path="/login" element={<Login />} />
             <Route path="/register" element={<Register />} />
 

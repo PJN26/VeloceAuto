@@ -23,6 +23,15 @@ function Navbar() {
     navigate('/login');
   };
 
+  const scrollToSection = (id) => {
+    const isLandingPage = window.location.pathname === '/';
+    if (isLandingPage) {
+      document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
+    } else {
+      navigate(`/#${id}`);
+    }
+  };
+
   return (
     <nav
       className={`sticky top-0 z-50 transition-all duration-300 bg-brand-surface/75 backdrop-blur-xl border-b border-brand-border/40 shadow-2xl ${
@@ -66,6 +75,34 @@ function Navbar() {
                 Admin Panel
               </Link>
             )}
+
+            {/* Desktop Navigation Links */}
+            <div className="hidden md:flex items-center gap-5 ml-4">
+              <button
+                onClick={() => scrollToSection('home')}
+                className="text-[10px] font-bold uppercase tracking-widest text-brand-text-muted hover:text-brand-text transition-colors cursor-pointer outline-none"
+              >
+                Home
+              </button>
+              <button
+                onClick={() => scrollToSection('about')}
+                className="text-[10px] font-bold uppercase tracking-widest text-brand-text-muted hover:text-brand-text transition-colors cursor-pointer outline-none"
+              >
+                About
+              </button>
+              <button
+                onClick={() => scrollToSection('featured')}
+                className="text-[10px] font-bold uppercase tracking-widest text-brand-text-muted hover:text-brand-text transition-colors cursor-pointer outline-none"
+              >
+                Featured
+              </button>
+              <button
+                onClick={() => scrollToSection('contact')}
+                className="text-[10px] font-bold uppercase tracking-widest text-brand-text-muted hover:text-brand-text transition-colors cursor-pointer outline-none"
+              >
+                Contact
+              </button>
+            </div>
           </div>
 
           <div className="flex items-center gap-4">
