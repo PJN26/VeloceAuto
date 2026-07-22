@@ -1446,6 +1446,17 @@ Do not start Vehicle CRUD.
 Stop after Sprint 4.
 ```
 
+### Summary of AI Output:
+*   Implemented user login functionality by verifying password hashes using `bcrypt` and generating signed JWT tokens containing user payload values.
+*   Wrote the global `authenticateUser` and curried `authorizeRoles(...roles)` Express middlewares inside `authMiddleware.js`.
+*   Created integration tests for `POST /api/auth/login`, middlewares, and the protected `GET /api/auth/profile` profile route.
+*   Verified that all 20 tests pass with high coverage metrics.
+
+### Manual Modifications:
+*   Structured separate integration test blocks for middleware rules and user profiles.
+*   Exposed a dedicated database find-by-id helper in `UserRepository.js` to decouple service calls.
+
+
 
 
 

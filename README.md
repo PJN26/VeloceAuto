@@ -211,3 +211,32 @@ The system persists user details and access control parameters inside the `users
 *   **password**: String, required, stored as a secure bcrypt hash string.
 *   **role**: String, enum values `['admin', 'manager', 'customer']`, default `'customer'`.
 *   **timestamps**: Auto-populates Mongoose `createdAt` and `updatedAt` fields.
+
+---
+
+## 9. Authentication APIs & JWT Flow
+
+### Endpoint Catalog
+| Method | Endpoint | Auth Required | Access Level | Description |
+|---|---|---|---|---|
+| `POST` | `/api/auth/register` | No | Public | Registers a new user. Default role: `customer`. |
+| `POST` | `/api/auth/login` | No | Public | Authenticates credentials and returns a JWT. |
+| `GET` | `/api/auth/profile` | Yes (Bearer Token) | Customer / Manager / Admin | Retrieves the profile payload of the current user. |
+
+### JWT Authentication Flow
+1. **Login**: Client submits credentials to `POST /api/auth/login`.
+2. **Token Handshake**: Server signs a JWT with user claims (`id`, `email`, `role`) and returns it in the response payload.
+3. **Storage**: Client stores the JWT (e.g., in localStorage or cookies).
+4. **Subsequent Queries**: Client includes the token in the `Authorization` header as `Bearer <token>` for protected requests.
+5. **Decryption**: Middleware `authenticateUser` parses and validates the token signature, attaching the payload contents to `req.user`.
+
+### User Role Access Levels
+*   **admin**: Complete catalog read/write, transaction controls, and profile audits.
+*   **manager**: Stock inventory administration access.
+*   **customer**: Catalog browsing and vehicle purchasing.
+
+### Running Sprint 4 Auth Tests:
+To run the authentication test suites:
+```bash
+npm run test
+```
