@@ -161,18 +161,7 @@ class VehicleService {
    * @returns {Promise<Object>} The updated vehicle document.
    */
   async updateVehicle(id, updateData) {
-    if (!mongoose.Types.ObjectId.isValid(id)) {
-      const error = new Error('Invalid vehicle ID format');
-      error.code = 'INVALID_ID_FORMAT';
-      throw error;
-    }
-
-    const vehicle = await vehicleRepository.findById(id);
-    if (!vehicle) {
-      const error = new Error('Vehicle not found');
-      error.code = 'NOT_FOUND';
-      throw error;
-    }
+    await this.getVehicleById(id);
 
     if (updateData.vin) {
       const existingVehicle = await vehicleRepository.findByVin(updateData.vin);
@@ -193,19 +182,7 @@ class VehicleService {
    * @returns {Promise<void>} Resolves when delete is complete.
    */
   async deleteVehicle(id) {
-    if (!mongoose.Types.ObjectId.isValid(id)) {
-      const error = new Error('Invalid vehicle ID format');
-      error.code = 'INVALID_ID_FORMAT';
-      throw error;
-    }
-
-    const vehicle = await vehicleRepository.findById(id);
-    if (!vehicle) {
-      const error = new Error('Vehicle not found');
-      error.code = 'NOT_FOUND';
-      throw error;
-    }
-
+    await this.getVehicleById(id);
     await vehicleRepository.delete(id);
   }
 
@@ -215,18 +192,7 @@ class VehicleService {
    * @returns {Promise<Object>} The updated vehicle document.
    */
   async purchaseVehicle(id) {
-    if (!mongoose.Types.ObjectId.isValid(id)) {
-      const error = new Error('Invalid vehicle ID format');
-      error.code = 'INVALID_ID_FORMAT';
-      throw error;
-    }
-
-    const vehicle = await vehicleRepository.findById(id);
-    if (!vehicle) {
-      const error = new Error('Vehicle not found');
-      error.code = 'NOT_FOUND';
-      throw error;
-    }
+    const vehicle = await this.getVehicleById(id);
 
     if (!vehicle.quantity || vehicle.quantity <= 0) {
       const error = new Error('Vehicle is out of stock.');
@@ -251,19 +217,7 @@ class VehicleService {
    * @returns {Promise<Object>} The updated vehicle document.
    */
   async restockVehicle(id, quantity) {
-    if (!mongoose.Types.ObjectId.isValid(id)) {
-      const error = new Error('Invalid vehicle ID format');
-      error.code = 'INVALID_ID_FORMAT';
-      throw error;
-    }
-
-    const vehicle = await vehicleRepository.findById(id);
-    if (!vehicle) {
-      const error = new Error('Vehicle not found');
-      error.code = 'NOT_FOUND';
-      throw error;
-    }
-
+    await this.getVehicleById(id);
     const updatedVehicle = await vehicleRepository.incrementQuantity(id, quantity);
     return updatedVehicle;
   }
