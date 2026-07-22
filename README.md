@@ -343,3 +343,50 @@ npm run test
       "quantity": 5
     }
     ```
+
+---
+
+## 13. Frontend Setup & Run Instructions
+
+### Initialization
+1. Navigate to the `frontend` directory:
+   ```bash
+   cd frontend
+   ```
+2. Create your `.env` configuration file:
+   ```bash
+   cp .env.example .env
+   ```
+   Ensure `VITE_API_URL` is set to point to the backend server (default: `http://localhost:5000/api`).
+3. Install the dependencies:
+   ```bash
+   npm install
+   ```
+4. Build or launch the development server:
+   * **Development**: `npm run dev`
+   * **Production Build**: `npm run build`
+   * **ESLint checks**: `npm run lint`
+
+---
+
+## 14. Frontend Route Structure
+
+The application routing is configured in [App.jsx](file:///e:/Placement/Incubyte_Project/car-dealership-inventory/frontend/src/App.jsx) using React Router DOM:
+* **`/` (Root)**: Automatically evaluates authentication state. If logged in, redirects to `/dashboard`, else redirects to `/login`.
+* **`/login` (Public)**: Interactive glassmorphic sign-in page with validations.
+* **`/register` (Public)**: Sign-up form with password matching validation rules.
+* **`/dashboard` (Protected)**: Dashboard displaying user profile information (Name, Email, Account ID, and Role permissions). Wrapped in [ProtectedRoute](file:///e:/Placement/Incubyte_Project/car-dealership-inventory/frontend/src/routes/ProtectedRoute.jsx) layout including the responsive [Navbar](file:///e:/Placement/Incubyte_Project/car-dealership-inventory/frontend/src/components/layout/Navbar.jsx) and [Footer](file:///e:/Placement/Incubyte_Project/car-dealership-inventory/frontend/src/components/layout/Footer.jsx).
+
+---
+
+## 15. Frontend Authentication & API Layer
+
+### Centralized Axios Client
+We configure an API helper instance in [api.js](file:///e:/Placement/Incubyte_Project/car-dealership-inventory/frontend/src/services/api.js):
+1. **Bearer Token Injection**: Intercepts requests to automatically attach `Authorization: Bearer <token>` header if a valid token is found in localStorage.
+2. **Session Expiry (401 Interceptor)**: Detects authentication failures, cleans the invalid session, and triggers a window event to log out the user and redirect to `/login`.
+
+### State Management via AuthContext
+Defined in [AuthContext.jsx](file:///e:/Placement/Incubyte_Project/car-dealership-inventory/frontend/src/context/AuthContext.jsx):
+1. **Auto-check**: On page load, if a token is present, verifies with `/api/auth/profile` to retrieve user information.
+2. **Global Access Hook**: Exposes login, registration, and logout handlers via the custom hook `useAuth()`.

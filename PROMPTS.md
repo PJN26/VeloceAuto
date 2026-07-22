@@ -2767,6 +2767,211 @@ Do NOT implement frontend.
 ### Manual Modifications
 - None.
 
+---
+
+## Phase 8 — Frontend Foundation & Authentication
+
+### Prompt
+
+```text
+# =====================================================
+# SPRINT 8 — FRONTEND FOUNDATION & AUTHENTICATION
+# =====================================================
+
+PROJECT
+
+Car Dealership Inventory System
+
+========================================================
+PHASE 1 — REPOSITORY ANALYSIS
+========================================================
+
+Review ONLY the frontend files required for this sprint.
+
+Read:
+
+- package.json
+- src/main.jsx
+- src/App.jsx
+- routing configuration
+- Tailwind configuration
+- existing components (if any)
+
+Do NOT analyze backend implementation except the authentication API contracts.
+
+Create a short implementation plan before writing code.
+
+========================================================
+SPRINT OBJECTIVE
+========================================================
+
+Build the frontend foundation and authentication flow.
+
+Implement ONLY:
+
+- React Router
+- Authentication Context
+- API service layer
+- Login page
+- Register page
+- Protected Route component
+- Logout functionality
+- Basic responsive layout
+
+Do NOT build vehicle dashboard yet.
+
+========================================================
+ROUTES
+========================================================
+
+/
+
+(login redirect if needed)
+
+/login
+
+/register
+
+/dashboard (protected placeholder)
+
+========================================================
+AUTHENTICATION
+========================================================
+
+Implement:
+
+- Login form
+- Register form
+- JWT storage
+- Authentication Context
+- Login
+- Logout
+- Protected Routes
+
+If authentication fails, show user-friendly error messages.
+
+========================================================
+API LAYER
+========================================================
+
+Create a reusable API client using Axios.
+
+Centralize:
+
+- Base URL
+- Authorization header
+- Error handling
+
+Avoid duplicating API logic.
+
+========================================================
+UI
+========================================================
+
+Use:
+
+- React
+- Tailwind CSS
+
+Requirements:
+
+- Responsive layout
+- Accessible forms
+- Loading indicators
+- Form validation
+- Clean component structure
+
+========================================================
+COMMIT CHECKPOINTS
+========================================================
+
+Checkpoint 1
+
+chore: setup frontend routing and project structure
+
+Checkpoint 2
+
+feat: implement authentication context
+
+Checkpoint 3
+
+feat: add login and registration pages
+
+Checkpoint 4
+
+feat: implement protected routes
+
+Checkpoint 5
+
+docs: update frontend authentication documentation
+
+Each commit should include:
+
+- meaningful commit body
+- AI usage disclosure
+- Co-authored-by: ChatGPT <AI@users.noreply.github.com>
+
+========================================================
+DOCUMENTATION
+========================================================
+
+Update README.md:
+
+- Frontend setup
+- Authentication flow
+- Route structure
+
+Append this sprint prompt to PROMPTS.md.
+
+Never overwrite existing content.
+
+========================================================
+QUALITY REVIEW
+========================================================
+
+Before finishing:
+
+- Run build
+- Run lint
+- Verify authentication flow
+- Verify protected routes
+- Remove console.log
+- Remove TODO/FIXME
+
+========================================================
+SPRINT SUMMARY
+========================================================
+
+Return:
+
+1. Repository analysis summary
+2. Files created
+3. Files modified
+4. Route structure
+5. Authentication flow
+6. Build status
+7. Folder structure
+8. Git history
+9. Remaining TODOs
+
+Stop after Sprint 8.
+
+Do NOT implement vehicle dashboard.
+```
+
+### AI Response Summary
+* Configured React Router DOM in `App.jsx` with root redirection, public auth routes, and toast alert integrations.
+* Setup flat ESLint configuration `eslint.config.js` compatible with ESLint v9, disabling React Compiler rules for Hook Form memoization checks.
+* Centralized API logic inside `api.js` Axios helper instance to automatically manage token injection and 401 unauthenticated session resets.
+* Authored `AuthContext` to hold state, handle initial profile fetches, coordinate login/registration endpoints, and coordinate session clearing.
+* Developed beautiful glassmorphic pages with React Hook Form validation for `Login`, `Register` and `DashboardPlaceholder`.
+* Configured `ProtectedRoute` routing layout to act as a barrier for dashboards.
+* Completed documentation updates in `README.md` and `PROMPTS.md`.
+
+### Manual Modifications
+- None.
+
+
 
 
 
