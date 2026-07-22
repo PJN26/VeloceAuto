@@ -1,0 +1,39 @@
+const Vehicle = require('../models/Vehicle');
+
+class VehicleRepository {
+  async create(vehicleData) {
+    const vehicle = new Vehicle(vehicleData);
+    return await vehicle.save();
+  }
+
+  async findByVin(vin) {
+    return await Vehicle.findOne({ vin });
+  }
+
+  async findById(id) {
+    return await Vehicle.findById(id).populate('createdBy', 'name email role');
+  }
+
+  async find(filters = {}, options = {}) {
+    const { skip = 0, limit = 10, sort = { createdAt: -1 } } = options;
+    return await Vehicle.find(filters)
+      .sort(sort)
+      .skip(skip)
+      .limit(limit)
+      .populate('createdBy', 'name email role');
+  }
+
+  async count(filters = {}) {
+    return await Vehicle.countDocuments(filters);
+  }
+
+  async update(id, updateData) {
+    return await Vehicle.findByIdAndUpdate(id, updateData, { new: true, runValidators: true }).populate('createdBy', 'name email role');
+  }
+
+  async delete(id) {
+    return await Vehicle.findByIdAndDelete(id);
+  }
+}
+
+module.exports = new VehicleRepository();
