@@ -1,79 +1,151 @@
 # Car Dealership Inventory System
 
-## Project Overview
+A production-ready, full-stack Car Dealership Inventory System built using the MERN stack following Test-Driven Development (TDD), SOLID principles, Clean Architecture, and RESTful API design.
 
-A full-stack Car Dealership Inventory System built using the MERN stack following Test-Driven Development (TDD), SOLID principles, Clean Architecture, and RESTful API design.
+---
 
-## Tech Stack
+## 1. Project Overview
+
+This application manages a vehicle catalog and user roles, facilitating vehicle searches, stock management, and purchases:
+*   **Authentication & Role-Based Access Control**: Secure login/registration with JWT separating Admin and Customer privileges.
+*   **Vehicle Catalog Management**: Full CRUD operations for Admins, and robust search and filter capabilities for all authenticated users.
+*   **Inventory Control**: Transacted purchase operations that decrement stock, and restocking utilities for Admins.
+
+---
+
+## 2. Tech Stack
 
 ### Backend
-- Node.js
-- Express.js
-- MongoDB
-- Mongoose
-- JWT
-- bcrypt
-- Jest
-- Supertest
+*   **Runtime**: Node.js
+*   **Web Framework**: Express.js
+*   **Database**: MongoDB with Mongoose ODM
+*   **Security & Auth**: JWT (jsonwebtoken), bcrypt, Helmet, CORS
+*   **Request Validation**: express-validator
+*   **Testing**: Jest, Supertest, mongodb-memory-server
 
 ### Frontend
-- React
-- Vite
-- Tailwind CSS
-- Axios
-- TanStack Query
-- React Router
+*   **Build Tool**: Vite
+*   **Library**: React
+*   **Styling**: Tailwind CSS v4
+*   **Routing**: React Router DOM
+*   **Data Fetching**: Axios & TanStack React Query
+*   **Form Management & Validation**: React Hook Form & Zod
+*   **Feedback**: React Hot Toast
 
-## Development Methodology
+---
 
-- Test Driven Development (TDD)
-- Clean Architecture
-- SOLID Principles
-- Repository Pattern
-- Conventional Commits
-
-## Project Status
-
-🚧 Planning Phase
-
-## Project Architecture
-
-The backend follows a layered architecture:
+## 3. Folder Structure
 
 ```
-Routes
-↓
-
-Controllers
-↓
-
-Services
-↓
-
-Repositories
-↓
-
-MongoDB
+car-dealership-inventory/
+├── backend/
+│   ├── src/
+│   │   ├── config/         # System & database configs
+│   │   ├── controllers/    # API controllers
+│   │   ├── middleware/     # Auth, logs, validation adapters
+│   │   ├── models/         # Mongoose schemas
+│   │   ├── repositories/   # Data access logic
+│   │   ├── routes/         # Express router endpoints
+│   │   ├── services/       # Domain business logic
+│   │   ├── validators/     # Input schema validations
+│   │   ├── utils/          # Helpers & standard objects
+│   │   ├── constants/      # App constants
+│   │   ├── errors/         # Custom AppError classes
+│   │   ├── app.js          # Express app settings
+│   │   └── server.js       # Express server launch
+│   ├── tests/
+│   │   ├── auth/           # Authentication tests
+│   │   ├── vehicles/       # Catalog search/CRUD tests
+│   │   ├── inventory/      # Stock control tests
+│   │   ├── helpers/        # Testing helper utilities
+│   │   └── setup.js        # Global Jest setup
+│   ├── package.json
+│   ├── jest.config.js
+│   └── .env.example
+├── frontend/
+│   ├── src/
+│   │   ├── assets/         # Images, fonts, media
+│   │   ├── components/     # UI presentation blocks (common, forms, vehicle, layout)
+│   │   ├── pages/          # Rendered route page screens
+│   │   ├── hooks/          # React custom hooks
+│   │   ├── services/       # Axios API client functions
+│   │   ├── context/        # React global state providers (Auth)
+│   │   ├── routes/         # Router declarations & guards
+│   │   ├── utils/          # Formatting/validation helpers
+│   │   ├── constants/      # App constant references
+│   │   ├── styles/         # CSS styles (global.css with tailwind)
+│   │   ├── App.jsx         # App router setup
+│   │   └── main.jsx        # DOM hook
+│   ├── package.json
+│   ├── vite.config.js
+│   ├── tailwind.config.js
+│   └── .env.example
+├── .gitignore              # Monorepo git ignores
+├── .editorconfig           # Code spacing definitions
+└── README.md
 ```
 
-Authentication is handled using JWT, and authorization is enforced through role-based middleware for Admin and Customer users.
+---
 
-## Development Process
+## 4. Getting Started
 
-This project is developed using Test-Driven Development (TDD).
+### Prerequisites
+*   Node.js (v18+)
+*   npm (v9+)
+*   MongoDB (local instance or MongoDB Atlas URI)
 
-Each feature follows:
+### Backend Initialization
+1.  Navigate to the backend directory:
+    ```bash
+    cd backend
+    ```
+2.  Copy the environment template and set your configuration variables:
+    ```bash
+    cp .env.example .env
+    ```
+3.  Install the dependencies:
+    ```bash
+    npm install
+    ```
+4.  Run the backend server in development mode:
+    ```bash
+    npm run dev
+    ```
 
-1. Write failing tests (Red)
-2. Implement the minimum code to pass (Green)
-3. Refactor while keeping tests passing (Refactor)
+### Frontend Initialization
+1.  Navigate to the frontend directory:
+    ```bash
+    cd ../frontend
+    ```
+2.  Copy the environment template:
+    ```bash
+    cp .env.example .env
+    ```
+3.  Install the dependencies:
+    ```bash
+    npm install
+    ```
+4.  Run the Vite development server:
+    ```bash
+    npm run dev
+    ```
 
-The backend follows a layered architecture:
+---
 
-Routes
-→ Controllers
-→ Services
-→ Repositories
-→ MongoDB
+## 5. Development Process
 
-Conventional Commits are used throughout the project to document the development process.
+This project strictly adheres to **Test-Driven Development (TDD)** and clean engineering cycles:
+
+### TDD Lifecycle:
+1.  **Red**: Write unit or integration tests mapping the inputs, status expectations, and output payloads before writing logic. Run test suite to verify failure.
+2.  **Green**: Write the minimal code required in the repository/service/controller to get the test to pass successfully.
+3.  **Refactor**: Clean, format, and optimize logic, verifying tests remain fully passing.
+
+### Git Commits:
+All commits follow the **Conventional Commits** specification:
+*   `feat: ...` for new features
+*   `fix: ...` for bug fixes
+*   `test: ...` for adding/updating tests
+*   `docs: ...` for documentation changes
+*   `refactor: ...` for structural edits without features
+*   `chore: ...` for package/config setups
