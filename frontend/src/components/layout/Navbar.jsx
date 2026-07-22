@@ -27,12 +27,12 @@ function Navbar() {
     <nav
       className={`sticky top-0 z-50 transition-all duration-300 ${
         scrolled
-          ? 'bg-brand-surface/75 backdrop-blur-xl border-b border-brand-border/40 shadow-2xl py-3'
-          : 'bg-transparent border-b border-transparent py-5'
+          ? 'bg-transparent border-b border-transparent py-1.5'
+          : 'bg-slate-900/90 dark:bg-[#0b1329]/95 backdrop-blur-md border-b border-slate-800/40 shadow-lg py-3'
       }`}
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between h-16">
+        <div className="flex items-center justify-between h-12">
           <div className="flex items-center gap-6">
             <Link to="/" className="flex items-center gap-2.5 group">
               <motion.div
