@@ -5,9 +5,19 @@ import toast from 'react-hot-toast';
 import { useAuth } from '../context/AuthContext';
 
 function Register() {
-  const { register: registerApi } = useAuth();
+  const { register: registerApi, isAuthenticated, user } = useAuth();
   const navigate = useNavigate();
   const [loading, setLoading] = useState(false);
+
+  React.useEffect(() => {
+    if (isAuthenticated && user) {
+      if (user.role === 'admin') {
+        navigate('/admin', { replace: true });
+      } else {
+        navigate('/dashboard', { replace: true });
+      }
+    }
+  }, [isAuthenticated, user, navigate]);
 
   const {
     register,
