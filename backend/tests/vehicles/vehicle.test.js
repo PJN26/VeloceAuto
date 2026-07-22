@@ -3,7 +3,7 @@ const app = require('../../src/app');
 const mongoose = require('mongoose');
 const jwt = require('jsonwebtoken');
 
-describe('Vehicle Management - Creation', () => {
+describe('Vehicle Management', () => {
   const JWT_SECRET = process.env.JWT_SECRET || 'fallback_secret';
   let adminToken;
   let managerToken;
@@ -158,6 +158,182 @@ describe('Vehicle Management - Creation', () => {
       expect(res.statusCode).toBe(400);
       expect(res.body.success).toBe(false);
       expect(res.body.error.code).toBe('VALIDATION_ERROR');
+    });
+  });
+
+  describe('GET /api/vehicles/:id', () => {
+    let vehicleId;
+    const testVehicle = {
+      make: 'Ford',
+      model: 'Mustang',
+      year: 2023,
+      vin: 'VIN12345RETRIEVAL',
+      price: 45000,
+      mileage: 100,
+      status: 'available',
+    };
+
+    beforeEach(async () => {
+      const res = await mongoose.connection.db.collection('vehicles').insertOne({
+        ...testVehicle,
+        createdBy: adminUser.id,
+        createdAt: new Date(),
+        updatedAt: new Date(),
+      });
+      vehicleId = res.insertedId;
+    });
+
+    it('should successfully get a vehicle by ID', async () => {
+      const res = await request(app)
+        .get(`/api/vehicles/${vehicleId}`)
+        .set('Authorization', `Bearer ${customerToken}`);
+
+      expect(res.statusCode).toBe(200);
+      expect(res.body.success).toBe(true);
+      expect(res.body.data.vehicle).toBeDefined();
+      expect(res.body.data.vehicle.make).toBe(testVehicle.make);
+      expect(res.body.data.vehicle.vin).toBe(testVehicle.vin);
+    });
+
+    it('should fail with 404 for a non-existent vehicle ID', async () => {
+      const nonExistentId = new mongoose.Types.ObjectId();
+      const res = await request(app)
+        .get(`/api/vehicles/${nonExistentId}`)
+        .set('Authorization', `Bearer ${customerToken}`);
+
+      expect(res.statusCode).toBe(404);
+      expect(res.body.success).toBe(false);
+      expect(res.body.error.code).toBe('RESOURCE_NOT_FOUND');
+    });
+
+    it('should fail with 400 for an invalid ID format', async () => {
+      const res = await request(app)
+        .get('/api/vehicles/invalid-id-format')
+        .set('Authorization', `Bearer ${customerToken}`);
+
+      expect(res.statusCode).toBe(400);
+      expect(res.body.success).toBe(false);
+      expect(res.body.error.code).toBe('VALIDATION_ERROR');
+    });
+  });
+
+  describe('GET /api/vehicles', () => {
+    beforeEach(async () => {
+      // Insert multiple vehicles for pagination, filtering, sorting, searching
+      await mongoose.connection.db.collection('vehicles').insertMany([
+        {
+          make: 'Toyota',
+          model: 'Corolla',
+          year: 2022,
+          vin: 'VINPAGINATION1',
+          price: 20000,
+          mileage: 15000,
+          status: 'available',
+          description: 'Reliable sedan',
+          createdBy: adminUser.id,
+          createdAt: new Date('2026-07-01'),
+          updatedAt: new Date(),
+        },
+        {
+          make: 'Honda',
+          model: 'Civic',
+          year: 2023,
+          vin: 'VINPAGINATION2',
+          price: 24000,
+          mileage: 5000,
+          status: 'reserved',
+          description: 'Sporty compact',
+          createdBy: adminUser.id,
+          createdAt: new Date('2026-07-02'),
+          updatedAt: new Date(),
+        },
+        {
+          make: 'Toyota',
+          model: 'Camry',
+          year: 2024,
+          vin: 'VINPAGINATION3',
+          price: 28000,
+          mileage: 200,
+          status: 'available',
+          description: 'Spacious midsize sedan',
+          createdBy: adminUser.id,
+          createdAt: new Date('2026-07-03'),
+          updatedAt: new Date(),
+        },
+      ]);
+    });
+
+    it('should support pagination (page and limit)', async () => {
+      const res = await request(app)
+        .get('/api/vehicles?page=1&limit=2')
+        .set('Authorization', `Bearer ${customerToken}`);
+
+      expect(res.statusCode).toBe(200);
+      expect(res.body.success).toBe(true);
+      expect(res.body.data.vehicles).toHaveLength(2);
+      expect(res.body.data.pagination).toEqual({
+        currentPage: 1,
+        limit: 2,
+        totalPages: 2,
+        totalResults: 3,
+        hasNextPage: true,
+        hasPrevPage: false,
+      });
+    });
+
+    it('should support filtering (make, year, status, price range)', async () => {
+      // Filter by make
+      const resMake = await request(app)
+        .get('/api/vehicles?make=Toyota')
+        .set('Authorization', `Bearer ${customerToken}`);
+      expect(resMake.body.data.vehicles).toHaveLength(2);
+      expect(resMake.body.data.vehicles.every(v => v.make === 'Toyota')).toBe(true);
+
+      // Filter by status
+      const resStatus = await request(app)
+        .get('/api/vehicles?status=reserved')
+        .set('Authorization', `Bearer ${customerToken}`);
+      expect(resStatus.body.data.vehicles).toHaveLength(1);
+      expect(resStatus.body.data.vehicles[0].model).toBe('Civic');
+
+      // Filter by price range
+      const resPrice = await request(app)
+        .get('/api/vehicles?minPrice=22000&maxPrice=26000')
+        .set('Authorization', `Bearer ${customerToken}`);
+      expect(resPrice.body.data.vehicles).toHaveLength(1);
+      expect(resPrice.body.data.vehicles[0].model).toBe('Civic');
+    });
+
+    it('should support sorting (price desc, price asc)', async () => {
+      const resDesc = await request(app)
+        .get('/api/vehicles?sort=price&order=desc')
+        .set('Authorization', `Bearer ${customerToken}`);
+      expect(resDesc.body.data.vehicles[0].price).toBe(28000);
+      expect(resDesc.body.data.vehicles[2].price).toBe(20000);
+
+      const resAsc = await request(app)
+        .get('/api/vehicles?sort=price&order=asc')
+        .set('Authorization', `Bearer ${customerToken}`);
+      expect(resAsc.body.data.vehicles[0].price).toBe(20000);
+      expect(resAsc.body.data.vehicles[2].price).toBe(28000);
+    });
+
+    it('should support fuzzy searching', async () => {
+      const resSearch = await request(app)
+        .get('/api/vehicles?search=sedan')
+        .set('Authorization', `Bearer ${customerToken}`);
+      expect(resSearch.body.data.vehicles).toHaveLength(2);
+    });
+
+    it('should return empty result when no vehicles match', async () => {
+      const res = await request(app)
+        .get('/api/vehicles?make=Ferrari')
+        .set('Authorization', `Bearer ${customerToken}`);
+
+      expect(res.statusCode).toBe(200);
+      expect(res.body.success).toBe(true);
+      expect(res.body.data.vehicles).toHaveLength(0);
+      expect(res.body.data.pagination.totalResults).toBe(0);
     });
   });
 });
