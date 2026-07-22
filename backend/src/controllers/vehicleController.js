@@ -53,7 +53,7 @@ class VehicleController {
         message: 'Vehicles retrieved successfully',
         data,
       });
-    } catch (error) {
+    } catch {
       return res.status(500).json({
         success: false,
         error: {
