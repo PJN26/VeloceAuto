@@ -6,6 +6,7 @@ import ProtectedRoute from './routes/ProtectedRoute';
 import Login from './pages/Login';
 import Register from './pages/Register';
 import DashboardPlaceholder from './pages/DashboardPlaceholder';
+import AdminDashboard from './pages/AdminDashboard';
 
 function HomeRedirect() {
   const { isAuthenticated } = useAuth();
@@ -22,9 +23,14 @@ function App() {
           <Route path="/login" element={<Login />} />
           <Route path="/register" element={<Register />} />
 
-          {/* Protected Routes */}
+          {/* Protected Customer/Manager/Admin Routes */}
           <Route element={<ProtectedRoute />}>
             <Route path="/dashboard" element={<DashboardPlaceholder />} />
+          </Route>
+
+          {/* Role-Protected Admin Routes */}
+          <Route element={<ProtectedRoute allowedRoles={['admin']} />}>
+            <Route path="/admin" element={<AdminDashboard />} />
           </Route>
 
           {/* Fallback to Root */}
