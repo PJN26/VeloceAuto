@@ -279,6 +279,50 @@ class VehicleController {
       });
     }
   }
+
+  /**
+   * Restock a vehicle by increasing quantity.
+   * @param {Object} req - Express request object.
+   * @param {Object} res - Express response object.
+   * @returns {Promise<Object>} JSON response containing success/error payload.
+   */
+  async restock(req, res) {
+    try {
+      const { quantity } = req.body;
+      const vehicle = await vehicleService.restockVehicle(req.params.id, quantity);
+      return res.status(200).json({
+        success: true,
+        message: 'Vehicle restocked successfully',
+        data: { vehicle },
+      });
+    } catch (error) {
+      if (error.code === 'INVALID_ID_FORMAT') {
+        return res.status(400).json({
+          success: false,
+          error: {
+            code: 'VALIDATION_ERROR',
+            message: error.message,
+          },
+        });
+      }
+      if (error.code === 'NOT_FOUND') {
+        return res.status(404).json({
+          success: false,
+          error: {
+            code: 'RESOURCE_NOT_FOUND',
+            message: error.message,
+          },
+        });
+      }
+      return res.status(500).json({
+        success: false,
+        error: {
+          code: 'INTERNAL_SERVER_ERROR',
+          message: 'An unexpected error occurred. Please try again later.',
+        },
+      });
+    }
+  }
 }
 
 module.exports = new VehicleController();

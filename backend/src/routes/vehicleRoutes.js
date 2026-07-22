@@ -10,6 +10,7 @@ const { authenticateUser, authorizeRoles } = require('../middleware/authMiddlewa
 
 const {
   purchaseRules,
+  restockRules,
 } = require('../validators/inventoryValidators');
 
 const router = express.Router();
@@ -20,6 +21,15 @@ router.post(
   purchaseRules,
   validate,
   vehicleController.purchase
+);
+
+router.post(
+  '/:id/restock',
+  authenticateUser,
+  authorizeRoles('admin'),
+  restockRules,
+  validate,
+  vehicleController.restock
 );
 
 router.post(

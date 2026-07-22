@@ -45,6 +45,17 @@ class VehicleRepository {
     ).populate('createdBy', 'name email role');
   }
 
+  async incrementQuantity(id, quantity) {
+    return await Vehicle.findByIdAndUpdate(
+      id,
+      { $inc: { quantity } },
+      {
+        returnDocument: 'after',
+        runValidators: true,
+      }
+    ).populate('createdBy', 'name email role');
+  }
+
   async delete(id) {
     return await Vehicle.findByIdAndDelete(id);
   }

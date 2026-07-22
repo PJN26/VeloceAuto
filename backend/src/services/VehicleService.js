@@ -243,6 +243,30 @@ class VehicleService {
 
     return updatedVehicle;
   }
+
+  /**
+   * Restocks a vehicle by ID.
+   * @param {string} id - The vehicle ID.
+   * @param {number} quantity - The quantity to add.
+   * @returns {Promise<Object>} The updated vehicle document.
+   */
+  async restockVehicle(id, quantity) {
+    if (!mongoose.Types.ObjectId.isValid(id)) {
+      const error = new Error('Invalid vehicle ID format');
+      error.code = 'INVALID_ID_FORMAT';
+      throw error;
+    }
+
+    const vehicle = await vehicleRepository.findById(id);
+    if (!vehicle) {
+      const error = new Error('Vehicle not found');
+      error.code = 'NOT_FOUND';
+      throw error;
+    }
+
+    const updatedVehicle = await vehicleRepository.incrementQuantity(id, quantity);
+    return updatedVehicle;
+  }
 }
 
 module.exports = new VehicleService();
