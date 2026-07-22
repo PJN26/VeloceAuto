@@ -19,9 +19,13 @@ function Login() {
     setLoading(true);
     const toastId = toast.loading('Authenticating credentials...');
     try {
-      await login(data.email, data.password);
+      const res = await login(data.email, data.password);
       toast.success('Welcome back!', { id: toastId });
-      navigate('/dashboard');
+      if (res.data.user.role === 'admin') {
+        navigate('/admin');
+      } else {
+        navigate('/dashboard');
+      }
     } catch (err) {
       const errorMsg = err.message || 'Invalid email or password.';
       toast.error(errorMsg, { id: toastId });

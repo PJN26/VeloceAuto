@@ -9,8 +9,11 @@ import DashboardPlaceholder from './pages/DashboardPlaceholder';
 import AdminDashboard from './pages/AdminDashboard';
 
 function HomeRedirect() {
-  const { isAuthenticated } = useAuth();
-  return isAuthenticated ? <Navigate to="/dashboard" replace /> : <Navigate to="/login" replace />;
+  const { isAuthenticated, user } = useAuth();
+  if (isAuthenticated) {
+    return user?.role === 'admin' ? <Navigate to="/admin" replace /> : <Navigate to="/dashboard" replace />;
+  }
+  return <Navigate to="/login" replace />;
 }
 
 function App() {

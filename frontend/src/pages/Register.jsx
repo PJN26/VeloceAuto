@@ -20,11 +20,15 @@ function Register() {
 
   const onSubmit = async (data) => {
     setLoading(true);
-    const toastId = toast.loading('Creating account...');
+    const toastId = toast.loading('Creating account and logging in...');
     try {
-      await registerApi(data.name, data.email, data.password);
-      toast.success('Registration successful! Please login.', { id: toastId });
-      navigate('/login');
+      const res = await registerApi(data.name, data.email, data.password);
+      toast.success('Registration successful! Welcoming you to your dashboard.', { id: toastId });
+      if (res.data.user.role === 'admin') {
+        navigate('/admin');
+      } else {
+        navigate('/dashboard');
+      }
     } catch (err) {
       // Parse details if exists
       let errorMsg = err.message || 'Registration failed.';

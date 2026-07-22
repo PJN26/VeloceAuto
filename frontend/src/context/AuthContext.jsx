@@ -66,6 +66,15 @@ export function AuthProvider({ children }) {
   const register = async (name, email, password) => {
     try {
       const response = await api.post('/auth/register', { name, email, password });
+      if (response.data?.success) {
+        // Automatically authenticate user after registration
+        const loginResponse = await api.post('/auth/login', { email, password });
+        const { token: receivedToken, user: receivedUser } = loginResponse.data.data;
+        localStorage.setItem('token', receivedToken);
+        setToken(receivedToken);
+        setUser(receivedUser);
+        return loginResponse.data;
+      }
       return response.data;
     } catch (error) {
       throw error.response?.data?.error || { message: 'Failed to connect to the server.' };
