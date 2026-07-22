@@ -10,7 +10,6 @@ import DashboardPlaceholder from './pages/DashboardPlaceholder';
 import AdminDashboard from './pages/AdminDashboard';
 import LandingPage from './pages/LandingPage';
 
-
 function App() {
   return (
     <ThemeProvider>

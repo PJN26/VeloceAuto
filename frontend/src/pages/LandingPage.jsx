@@ -73,7 +73,7 @@ function LandingPage() {
       {/* Hero Section */}
       <section
         id="home"
-        className="relative h-[95vh] w-full flex items-center justify-center overflow-hidden bg-zinc-950 border-b border-brand-border/20"
+        className="relative h-[95vh] w-full flex items-center justify-center pb-24 md:pb-32 overflow-hidden bg-zinc-950 border-b border-brand-border/20"
       >
         <div
           className="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1617788138017-80ad40651399?w=1600&auto=format&fit=crop&q=80')] bg-cover bg-center"
@@ -108,7 +108,9 @@ function LandingPage() {
             transition={{ duration: 0.8, delay: 0.2 }}
             className="max-w-xl text-zinc-300 text-sm md:text-base mb-10 font-light leading-relaxed"
           >
-            {"Experience bespoke luxury and motorsport-derived engineering. Curating the world's most exceptional supercars and hypercars."}
+            {
+              "Experience bespoke luxury and motorsport-derived engineering. Curating the world's most exceptional supercars and hypercars."
+            }
           </motion.p>
           <motion.div
             initial={{ opacity: 0, scale: 0.95 }}
@@ -307,7 +309,9 @@ function LandingPage() {
               </p>
               <div className="border-l-2 border-brand-red pl-5 py-2 mb-6">
                 <p className="text-xs italic text-brand-text-muted">
-                  {'"Every curve represents master craftsmanship; every ignition sparks pure performance engineering."'}
+                  {
+                    '"Every curve represents master craftsmanship; every ignition sparks pure performance engineering."'
+                  }
                 </p>
               </div>
               <Link
