@@ -1456,7 +1456,366 @@ Stop after Sprint 4.
 *   Structured separate integration test blocks for middleware rules and user profiles.
 *   Exposed a dedicated database find-by-id helper in `UserRepository.js` to decouple service calls.
 
+---
 
+## Phase 4 – Housekeeping & Sprint 4 Closure
 
+### Sprint Objective
+Ensure code compliance with linter and formatter, run all checks, and output the final Sprint 4 summary.
 
+### AI Prompt
+```text
+# ============================================
+# SYSTEM
+# ============================================
+
+You are a Senior Staff Software Engineer.
+
+You are responsible for Sprint 4 of a production-ready application.
+
+Project:
+Car Dealership Inventory System
+
+Read the existing repository before making changes.
+
+Reuse existing architecture.
+
+Never duplicate logic.
+
+Never rewrite working code.
+
+Only implement the work described in this sprint.
+
+Follow
+
+• Clean Architecture
+• SOLID
+• Repository Pattern
+• Test Driven Development
+• Conventional Commits
+
+Stack
+
+Backend
+
+Node.js
+Express
+MongoDB
+Mongoose
+
+Testing
+
+Jest
+Supertest
+mongodb-memory-server
+
+Authentication
+
+JWT
+bcrypt
+
+Validation
+
+express-validator
+
+============================================
+
+SPRINT GOAL
+
+Build the complete Authentication module.
+
+============================================
+
+FEATURES
+
+✔ User Model
+
+✔ Registration
+
+✔ Login
+
+✔ JWT Authentication
+
+✔ Authentication Middleware
+
+✔ Role Authorization Middleware
+
+✔ Protected Profile Endpoint
+
+============================================
+
+USER MODEL
+
+Create User schema.
+
+Fields
+
+name
+
+email
+
+password
+
+role
+
+timestamps
+
+Requirements
+
+email unique
+
+password hashed
+
+default role customer
+
+role enum
+
+admin
+
+manager
+
+customer
+
+============================================
+
+REGISTRATION
+
+Endpoint
+
+POST /api/auth/register
+
+Validation
+
+required fields
+
+valid email
+
+password minimum 8 chars
+
+hash password
+
+return proper status codes
+
+============================================
+
+LOGIN
+
+POST /api/auth/login
+
+Verify email
+
+Verify password
+
+Generate JWT
+
+Return
+
+token
+
+user
+
+============================================
+
+AUTHENTICATION
+
+Create middleware
+
+authenticateUser
+
+Requirements
+
+Bearer Token
+
+verify JWT
+
+attach user
+
+============================================
+
+AUTHORIZATION
+
+Create middleware
+
+authorizeRoles(...roles)
+
+============================================
+
+PROTECTED ROUTE
+
+GET /api/auth/profile
+
+Return authenticated user.
+
+============================================
+
+TEST DRIVEN DEVELOPMENT
+
+For EVERY feature
+
+RED
+
+Write failing tests first.
+
+Commit
+
+GREEN
+
+Implement minimum code.
+
+Commit
+
+REFACTOR
+
+Improve code.
+
+Commit
+
+Run all tests.
+
+============================================
+
+AUTOMATIC COMMITS
+
+Milestone 1
+
+feat: create user model
+
+Milestone 2
+
+test: add registration endpoint tests
+
+Milestone 3
+
+feat: implement user registration
+
+Milestone 4
+
+refactor: improve registration module
+
+Milestone 5
+
+test: add login endpoint tests
+
+Milestone 6
+
+feat: implement login endpoint
+
+Milestone 7
+
+refactor: improve authentication module
+
+Milestone 8
+
+feat: add authentication middleware
+
+Milestone 9
+
+feat: implement role authorization middleware
+
+Milestone 10
+
+feat: add authenticated profile endpoint
+
+Milestone 11
+
+docs: update authentication documentation
+
+Each commit must:
+
+1. Stage related files.
+2. Include the supplied commit title.
+3. Include a descriptive commit body explaining the change.
+4. Include:
+
+Co-authored-by: ChatGPT <AI@users.noreply.github.com>
+
+============================================
+
+DOCUMENTATION
+
+Update README.md
+
+Include
+
+Authentication APIs
+
+JWT Flow
+
+Role Based Access
+
+Running Tests
+
+Append to PROMPTS.md
+
+Do NOT overwrite.
+
+Append
+
+Sprint Objective
+
+Exact Prompt
+
+AI Response Summary
+
+Manual Changes
+
+============================================
+
+QUALITY CHECKS
+
+Before finishing
+
+Run
+
+npm test
+
+Run lint
+
+Run prettier
+
+Ensure
+
+No TODO
+
+No FIXME
+
+No console.log
+
+============================================
+
+SPRINT SUMMARY
+
+Return
+
+Files Created
+
+Files Modified
+
+Endpoints
+
+Test Results
+
+Coverage
+
+Folder Structure
+
+Git History
+
+Remaining TODOs
+
+Stop after Sprint 4.
+
+Do NOT implement Vehicle CRUD.
+```
+
+### AI Response Summary
+*   Configured ESLint Flat Config (`backend/eslint.config.js`) to support ESLint v10 without legacy configuration errors.
+*   Resolved linter issues by removing unused catch block error variable binding in `backend/src/middleware/authMiddleware.js`.
+*   Ran prettier code formatting across all backend source and test files to ensure structural style consistency.
+*   Ran tests with test coverage reporting to confirm all 20 test cases pass cleanly with ~93.3% statement coverage.
+*   Staged and committed changes conforming to Conventional Commits guidelines.
+
+### Manual Modifications
+*   Integrated a custom `eslint.config.js` config array defining Node.js and Jest globals.
+*   Refactored `backend/src/middleware/authMiddleware.js` to use optional catch binding (`catch` instead of `catch (error)`).
 
