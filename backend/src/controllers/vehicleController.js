@@ -1,6 +1,15 @@
 const vehicleService = require('../services/VehicleService');
 
+/**
+ * Controller to handle all vehicle-related HTTP requests.
+ */
 class VehicleController {
+  /**
+   * Create a new vehicle.
+   * @param {Object} req - Express request object.
+   * @param {Object} res - Express response object.
+   * @returns {Promise<Object>} JSON response containing success/error payload.
+   */
   async create(req, res) {
     try {
       const vehicle = await vehicleService.createVehicle(req.body, req.user.id);
