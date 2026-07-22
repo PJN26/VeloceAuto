@@ -50,17 +50,35 @@ function AdminDashboard() {
   }, [page]);
 
   // Handle addition/edition submission
-  const handleFormSubmit = async (data) => {
+  const handleFormSubmit = async (data, imageFile) => {
     setFormSubmitting(true);
     const toastId = toast.loading(
       editingVehicle ? 'Updating vehicle details...' : 'Creating new vehicle catalog profile...'
     );
     try {
+      const formData = new FormData();
+      
+      // Append fields to FormData, skipping non-spec attributes
+      Object.keys(data).forEach((key) => {
+        if (['_id', 'createdBy', 'createdAt', 'updatedAt', 'images', '__v'].includes(key)) {
+          return;
+        }
+        if (data[key] !== undefined && data[key] !== null) {
+          formData.append(key, data[key]);
+        }
+      });
+
+      if (imageFile) {
+        formData.append('image', imageFile);
+      }
+
       let response;
+      const headers = { 'Content-Type': 'multipart/form-data' };
+
       if (editingVehicle) {
-        response = await api.put(`/vehicles/${editingVehicle._id}`, data);
+        response = await api.put(`/vehicles/${editingVehicle._id}`, formData, { headers });
       } else {
-        response = await api.post('/vehicles', data);
+        response = await api.post('/vehicles', formData, { headers });
       }
 
       if (response.data?.success) {
