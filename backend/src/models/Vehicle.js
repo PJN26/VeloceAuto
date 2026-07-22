@@ -71,6 +71,11 @@ const vehicleSchema = new mongoose.Schema(
       ref: 'User',
       required: true,
     },
+    quantity: {
+      type: Number,
+      default: 0,
+      min: [0, 'Quantity cannot be negative'],
+    },
   },
   {
     timestamps: true,

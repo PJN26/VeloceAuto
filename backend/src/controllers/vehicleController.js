@@ -227,6 +227,58 @@ class VehicleController {
       });
     }
   }
+
+  /**
+   * Purchase a vehicle by decreasing quantity by exactly 1.
+   * @param {Object} req - Express request object.
+   * @param {Object} res - Express response object.
+   * @returns {Promise<Object>} JSON response containing success/error payload.
+   */
+  async purchase(req, res) {
+    try {
+      const vehicle = await vehicleService.purchaseVehicle(req.params.id);
+      return res.status(200).json({
+        success: true,
+        message: 'Vehicle purchased successfully',
+        data: { vehicle },
+      });
+    } catch (error) {
+      if (error.code === 'INVALID_ID_FORMAT') {
+        return res.status(400).json({
+          success: false,
+          error: {
+            code: 'VALIDATION_ERROR',
+            message: error.message,
+          },
+        });
+      }
+      if (error.code === 'NOT_FOUND') {
+        return res.status(404).json({
+          success: false,
+          error: {
+            code: 'RESOURCE_NOT_FOUND',
+            message: error.message,
+          },
+        });
+      }
+      if (error.code === 'OUT_OF_STOCK') {
+        return res.status(409).json({
+          success: false,
+          error: {
+            code: 'OUT_OF_STOCK',
+            message: error.message,
+          },
+        });
+      }
+      return res.status(500).json({
+        success: false,
+        error: {
+          code: 'INTERNAL_SERVER_ERROR',
+          message: 'An unexpected error occurred. Please try again later.',
+        },
+      });
+    }
+  }
 }
 
 module.exports = new VehicleController();

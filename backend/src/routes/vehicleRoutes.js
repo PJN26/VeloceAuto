@@ -1,10 +1,26 @@
 const express = require('express');
 const vehicleController = require('../controllers/vehicleController');
-const { createVehicleRules, updateVehicleRules, searchVehicleRules } = require('../validators/vehicleValidators');
+const {
+  createVehicleRules,
+  updateVehicleRules,
+  searchVehicleRules,
+} = require('../validators/vehicleValidators');
 const validate = require('../middleware/validate');
 const { authenticateUser, authorizeRoles } = require('../middleware/authMiddleware');
 
+const {
+  purchaseRules,
+} = require('../validators/inventoryValidators');
+
 const router = express.Router();
+
+router.post(
+  '/:id/purchase',
+  authenticateUser,
+  purchaseRules,
+  validate,
+  vehicleController.purchase
+);
 
 router.post(
   '/',
@@ -17,13 +33,7 @@ router.post(
 
 router.get('/', authenticateUser, vehicleController.list);
 
-router.get(
-  '/search',
-  authenticateUser,
-  searchVehicleRules,
-  validate,
-  vehicleController.search
-);
+router.get('/search', authenticateUser, searchVehicleRules, validate, vehicleController.search);
 
 router.get('/:id', authenticateUser, vehicleController.getById);
 

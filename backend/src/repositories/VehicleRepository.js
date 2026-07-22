@@ -28,7 +28,21 @@ class VehicleRepository {
   }
 
   async update(id, updateData) {
-    return await Vehicle.findByIdAndUpdate(id, updateData, { returnDocument: 'after', runValidators: true }).populate('createdBy', 'name email role');
+    return await Vehicle.findByIdAndUpdate(id, updateData, {
+      returnDocument: 'after',
+      runValidators: true,
+    }).populate('createdBy', 'name email role');
+  }
+
+  async decrementQuantity(id) {
+    return await Vehicle.findOneAndUpdate(
+      { _id: id, quantity: { $gt: 0 } },
+      { $inc: { quantity: -1 } },
+      {
+        returnDocument: 'after',
+        runValidators: true,
+      }
+    ).populate('createdBy', 'name email role');
   }
 
   async delete(id) {

@@ -208,6 +208,41 @@ class VehicleService {
 
     await vehicleRepository.delete(id);
   }
+
+  /**
+   * Purchases a vehicle by ID.
+   * @param {string} id - The vehicle ID.
+   * @returns {Promise<Object>} The updated vehicle document.
+   */
+  async purchaseVehicle(id) {
+    if (!mongoose.Types.ObjectId.isValid(id)) {
+      const error = new Error('Invalid vehicle ID format');
+      error.code = 'INVALID_ID_FORMAT';
+      throw error;
+    }
+
+    const vehicle = await vehicleRepository.findById(id);
+    if (!vehicle) {
+      const error = new Error('Vehicle not found');
+      error.code = 'NOT_FOUND';
+      throw error;
+    }
+
+    if (!vehicle.quantity || vehicle.quantity <= 0) {
+      const error = new Error('Vehicle is out of stock.');
+      error.code = 'OUT_OF_STOCK';
+      throw error;
+    }
+
+    const updatedVehicle = await vehicleRepository.decrementQuantity(id);
+    if (!updatedVehicle) {
+      const error = new Error('Vehicle is out of stock.');
+      error.code = 'OUT_OF_STOCK';
+      throw error;
+    }
+
+    return updatedVehicle;
+  }
 }
 
 module.exports = new VehicleService();
