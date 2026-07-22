@@ -2129,4 +2129,329 @@ Do NOT implement Inventory Management.
 ### Manual Modifications
 *   Replaced the deprecated findOneAndUpdate `{ new: true }` option with `{ returnDocument: 'after' }` in VehicleRepository to resolve Node console deprecation warnings.
 
+---
+
+## Phase 6 – Sprint 6: Vehicle Search Module
+
+### Sprint Objective
+Implement the `GET /api/vehicles/search` endpoint supporting filters (make, model, category, minPrice, maxPrice) and query validations (minPrice >= 0, maxPrice >= 0, minPrice <= maxPrice).
+
+### AI Prompt
+```text
+# =====================================================
+# SPRINT 6 — VEHICLE SEARCH
+# =====================================================
+
+PROJECT
+
+Car Dealership Inventory System
+
+========================================================
+
+PHASE 1 — REPOSITORY ANALYSIS
+
+========================================================
+
+Before implementing anything:
+
+1. Read the current repository.
+2. Review Vehicle Model.
+3. Review Vehicle Repository.
+4. Review Vehicle Service.
+5. Review Vehicle Controller.
+6. Review Vehicle Routes.
+7. Review Validators.
+8. Review Authentication Middleware.
+9. Review Existing Tests.
+
+Do NOT write code yet.
+
+Create a short implementation plan describing:
+
+- files to modify
+- reusable code
+- validation strategy
+
+Only after the plan begin implementation.
+
+========================================================
+
+SPRINT OBJECTIVE
+
+========================================================
+
+Implement
+
+GET /api/vehicles/search
+
+This endpoint is required by the assignment.
+
+Do NOT modify CRUD behaviour.
+
+========================================================
+
+SEARCH REQUIREMENTS
+
+========================================================
+
+Support these optional query parameters:
+
+make
+
+model
+
+category
+
+minPrice
+
+maxPrice
+
+Example requests
+
+GET /api/vehicles/search?make=Toyota
+
+GET /api/vehicles/search?model=City
+
+GET /api/vehicles/search?category=SUV
+
+GET /api/vehicles/search?minPrice=10000
+
+GET /api/vehicles/search?maxPrice=30000
+
+GET /api/vehicles/search?make=Toyota&category=SUV
+
+GET /api/vehicles/search?make=Toyota&minPrice=10000&maxPrice=30000
+
+Filters must work together.
+
+========================================================
+
+VALIDATION
+
+========================================================
+
+Validate:
+
+minPrice >= 0
+
+maxPrice >= 0
+
+minPrice <= maxPrice
+
+Reject invalid query values.
+
+Return proper HTTP status codes.
+
+========================================================
+
+IMPLEMENTATION
+
+========================================================
+
+Reuse the existing Repository layer.
+
+Do NOT duplicate query logic.
+
+Keep Controllers thin.
+
+Business logic belongs inside Services.
+
+Database logic belongs inside Repositories.
+
+========================================================
+
+TDD
+
+========================================================
+
+Follow
+
+RED
+
+↓
+
+GREEN
+
+↓
+
+REFACTOR
+
+Required Test Cases
+
+Search
+
+✓ by make
+
+✓ by model
+
+✓ by category
+
+✓ by price range
+
+✓ combined filters
+
+✓ no matching vehicles
+
+✓ invalid query parameters
+
+✓ unauthorized request
+
+Existing CRUD tests must continue passing.
+
+========================================================
+
+COMMIT CHECKPOINTS
+
+========================================================
+
+Checkpoint 1
+
+test: add vehicle search endpoint tests
+
+Body
+
+Added failing integration tests for vehicle search using Test Driven Development.
+
+Used ChatGPT to assist in generating the initial Jest and Supertest test cases.
+The test scenarios were reviewed and refined manually.
+
+Co-authored-by: ChatGPT <AI@users.noreply.github.com>
+
+--------------------------------------------------------
+
+Checkpoint 2
+
+feat: implement vehicle search endpoint
+
+Body
+
+Implemented the vehicle search endpoint with filtering by make, model,
+category, and price range using the existing repository architecture.
+
+Used ChatGPT to assist with repository query generation.
+The implementation was reviewed and validated manually.
+
+Co-authored-by: ChatGPT <AI@users.noreply.github.com>
+
+--------------------------------------------------------
+
+Checkpoint 3
+
+refactor: improve vehicle search module
+
+Body
+
+Refactored the search implementation to improve readability,
+remove duplication, and maintain clean architecture while preserving behavior.
+
+Used ChatGPT to review refactoring opportunities.
+All changes were manually verified.
+
+Co-authored-by: ChatGPT <AI@users.noreply.github.com>
+
+--------------------------------------------------------
+
+Checkpoint 4
+
+docs: update vehicle search documentation
+
+Body
+
+Updated README.md and PROMPTS.md to document the vehicle search endpoint,
+supported filters, validation rules, and AI-assisted development process.
+
+Used ChatGPT during development. Documentation was reviewed before committing.
+
+Co-authored-by: ChatGPT <AI@users.noreply.github.com>
+
+========================================================
+
+DOCUMENTATION
+
+========================================================
+
+Update README.md
+
+Add:
+
+Vehicle Search API
+
+Supported Query Parameters
+
+Validation Rules
+
+Example Requests
+
+Append this sprint prompt to PROMPTS.md.
+
+Never overwrite.
+
+========================================================
+
+QUALITY REVIEW
+
+========================================================
+
+Before finishing:
+
+Run all tests.
+
+Run lint.
+
+Run prettier.
+
+Verify:
+
+- Authentication tests pass.
+- Vehicle CRUD tests pass.
+- Search tests pass.
+- No TODO
+- No FIXME
+- No console.log
+
+========================================================
+
+SPRINT SUMMARY
+
+========================================================
+
+Return:
+
+1. Repository analysis summary
+
+2. Files created
+
+3. Files modified
+
+4. Search endpoint details
+
+5. Validation rules
+
+6. Test results
+
+7. Coverage
+
+8. Folder structure
+
+9. Git history
+
+10. Remaining TODOs
+
+Stop after Sprint 6.
+
+Do NOT implement Purchase or Restock.
+```
+
+### AI Response Summary
+*   Modified the Vehicle Mongoose model schema to include the optional trimmed `category` field.
+*   Updated `vehicleValidators.js` to accept `category` in creation/update rules and created query parameter validation rules for `minPrice` and `maxPrice` (including a custom range check).
+*   Updated `VehicleService.js` to support category filtering in `queryVehicles` and added `searchVehicles` wrapper to reuse listing query logic.
+*   Added `search` route handler in `vehicleController.js` and registered the new route in `vehicleRoutes.js`.
+*   Wrote integration test cases in `search.test.js` validating various search queries, validation failures, empty results, and unauthorized access.
+*   Ensured all 51 test cases pass with high coverage.
+
+### Manual Modifications
+- None.
+
+
 

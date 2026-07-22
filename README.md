@@ -273,3 +273,31 @@ npm run test
 *   `search`: Performs fuzzy, case-insensitive string matching across make, model, and description.
 *   `sort` / `order`: Sorts results (e.g. `?sort=price&order=asc`).
 *   `page` / `limit`: Pagination parameters.
+
+---
+
+## 11. Vehicle Search API Specification
+
+### Endpoint Catalog
+| Method | Endpoint | Auth Required | Access Level | Description |
+|---|---|---|---|---|
+| `GET` | `/api/vehicles/search` | Yes | All Roles | Searches vehicles catalog with filtering. |
+
+### Supported Query Parameters
+*   `make`: Filters by manufacturer (regex case-insensitive, optional).
+*   `model`: Filters by model (regex case-insensitive, optional).
+*   `category`: Filters by vehicle category (regex case-insensitive, optional).
+*   `minPrice`: Restricts list to prices >= minPrice (optional, float >= 0).
+*   `maxPrice`: Restricts list to prices <= maxPrice (optional, float >= 0).
+
+### Validation Rules
+*   `minPrice`: Must be greater than or equal to 0.
+*   `maxPrice`: Must be greater than or equal to 0.
+*   `maxPrice`: Must be greater than or equal to `minPrice` (when both are provided).
+
+### Example Requests
+*   `GET /api/vehicles/search?make=Toyota`
+*   `GET /api/vehicles/search?model=Civic`
+*   `GET /api/vehicles/search?category=SUV`
+*   `GET /api/vehicles/search?minPrice=15000&maxPrice=25000`
+*   `GET /api/vehicles/search?make=Toyota&category=Sedan&minPrice=10000&maxPrice=30000`
