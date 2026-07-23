@@ -14,10 +14,10 @@ Contains the accounts, credentials, and roles of the system users.
 | `_id` | `ObjectId` | Yes | Auto-generated | Primary Key | Standard MongoDB ObjectId format |
 | `name` | `String` | Yes | None | None | Min 2, max 50 characters, letters/spaces only, trimmed |
 | `email` | `String` | Yes | None | Unique (Ascending) | Trimmed, lowercase, RFC 5322 regex match |
-| `passwordHash` | `String` | Yes | None | None | Bcrypt hash, exact 60-character length string |
-| `role` | `String` | Yes | `"customer"` | None | Enum: `["customer", "admin"]` |
-| `createdAt` | `Date` | Yes | `Date.now` | None | Valid Date object |
-| `updatedAt` | `Date` | Yes | `Date.now` | None | Valid Date object |
+| `password` | `String` | Yes | None | None | Bcrypt hashed string |
+| `role` | `String` | Yes | `"customer"` | None | Enum: `["customer", "manager", "admin"]` |
+| `createdAt` | `Date` | Yes | Auto-generated | None | Valid Date object (handled via Schema timestamps) |
+| `updatedAt` | `Date` | Yes | Auto-generated | None | Valid Date object (handled via Schema timestamps) |
 
 ### Collection: `vehicles`
 Contains the details and inventory status of catalog items.
@@ -25,25 +25,25 @@ Contains the details and inventory status of catalog items.
 | Field | Data Type | Required | Default Value | Index | Validation Rules |
 | :--- | :--- | :---: | :--- | :--- | :--- |
 | `_id` | `ObjectId` | Yes | Auto-generated | Primary Key | Standard MongoDB ObjectId format |
-| `make` | `String` | Yes | None | Ascending | Min 1, max 50 characters, trimmed |
-| `model` | `String` | Yes | None | Ascending | Min 1, max 50 characters, trimmed |
-| `category` | `String` | Yes | None | Ascending | Min 1, max 50 characters, trimmed |
-| `price` | `Number` | Yes | None | Ascending | Decimal/Integer, positive, min value `0` |
-| `quantity` | `Number` | Yes | `0` | None | Unsigned Integer, min value `0` |
-| `createdAt` | `Date` | Yes | `Date.now` | None | Valid Date object |
-| `updatedAt` | `Date` | Yes | `Date.now` | None | Valid Date object |
-
-### Collection: `transactions` *(Required for auditing purchases)*
-Stores sales events for inventory tracking and customer receipts.
-
-| Field | Data Type | Required | Default Value | Index | Validation Rules |
-| :--- | :--- | :---: | :--- | :--- | :--- |
-| `_id` | `ObjectId` | Yes | Auto-generated | Primary Key | Standard MongoDB ObjectId format |
-| `userId` | `ObjectId` | Yes | None | Ascending | Valid reference to `users._id` |
-| `vehicleId` | `ObjectId` | Yes | None | Ascending | Valid reference to `vehicles._id` |
-| `quantity` | `Number` | Yes | None | None | Positive Integer, min value `1` |
-| `totalPrice` | `Number` | Yes | None | None | Decimal/Integer, positive, min value `0` |
-| `purchaseDate` | `Date` | Yes | `Date.now` | None | Valid Date object |
+| `make` | `String` | Yes | None | Ascending | Non-empty, trimmed |
+| `model` | `String` | Yes | None | Ascending | Non-empty, trimmed |
+| `category` | `String` | No | None | Ascending | Trimmed |
+| `year` | `Number` | Yes | None | None | Integer, minimum value `1886` |
+| `vin` | `String` | Yes | None | Unique | Unique identifier string, trimmed |
+| `color` | `String` | No | None | None | Trimmed |
+| `price` | `Number` | Yes | None | Ascending | Positive number, minimum `0.01` |
+| `mileage` | `Number` | No | `0` | None | Non-negative number |
+| `fuelType` | `String` | No | None | None | Trimmed |
+| `transmission`| `String` | No | None | None | Trimmed |
+| `bodyType` | `String` | No | None | None | Trimmed |
+| `status` | `String` | Yes | `"available"` | None | Enum: `["available", "reserved", "sold"]` |
+| `description` | `String` | No | None | None | Trimmed |
+| `image` | `String` | No | `""` | None | Trimmed |
+| `images` | `[String]`| No | `[]` | None | Array of image URLs |
+| `createdBy` | `ObjectId` | Yes | None | None | Valid reference to `users._id` |
+| `quantity` | `Number` | Yes | `0` | None | Integer, minimum value `0` |
+| `createdAt` | `Date` | Yes | Auto-generated | None | Valid Date object (handled via Schema timestamps) |
+| `updatedAt` | `Date` | Yes | Auto-generated | None | Valid Date object (handled via Schema timestamps) |
 
 ---
 
@@ -60,27 +60,18 @@ erDiagram
     }
     vehicles {
         ObjectId _id PK
+        string vin UK
         string make
         number price
         number quantity
-    }
-    transactions {
-        ObjectId _id PK
-        ObjectId userId FK
-        ObjectId vehicleId FK
-        number quantity
-        number totalPrice
+        ObjectId createdBy FK
     }
 
-    users ||--o{ transactions : "places"
-    vehicles ||--o{ transactions : "included_in"
+    users ||--o{ vehicles : "creates"
 ```
 
-*   **Many-to-Many Relationship**: A `user` can purchase multiple `vehicles`, and a single `vehicle` catalog definition can be bought by multiple `users`. This many-to-many relationship is resolved by the `transactions` collection, which serves as an associative entity.
-*   **Referential Constraints**: 
-    *   `transactions.userId` refers to `users._id`.
-    *   `transactions.vehicleId` refers to `vehicles._id`.
-    *   If a vehicle is deleted, either corresponding transactions are cascade deleted, or the system prevents deletion when active transactions exist (recommended for accounting audit trails).
+*   **Reference Relationship**: Each `vehicle` document contains a `createdBy` reference to the `users` collection, capturing which admin or manager registered the catalog profile.
+*   **Atomic Transactions**: Vehicle purchases are handled directly and atomically on the `vehicles` collection using `$inc` operations, ensuring concurrency safety without external history tables in this release.
 
 ---
 
@@ -88,10 +79,9 @@ erDiagram
 
 Mongoose schemas are engineered to encapsulate hooks, options, and methods to maintain clean architecture boundaries:
 
-### User Model Hooks & Transforms
-*   **Pre-Save Hash Hook**: A middleware checks if `password` is modified, then hashes it with `bcrypt` (12 salt rounds) before writing.
-*   **Authentication Helper Method**: Expose `userSchema.methods.comparePassword(candidatePassword)` returning a boolean promise.
-*   **JSON Transformer**: Configure schema options `toJSON: { transform: (doc, ret) => { delete ret.passwordHash; return ret; } }` to ensure sensitive credentials are never leaked.
+### User Model Serializer & Password Encryption
+*   **Password Hashing Hook**: The `AuthService` hashes the raw password with `bcrypt` (12 salt rounds) before creating the database record.
+*   **Serialization Helper Method**: Expose `_serializeUser(user)` inside `AuthService.js` that converts Mongoose document queries to JSON, deleting the sensitive `password` field before dispatching payloads to the client.
 
 ### Vehicle Model Design
 *   **Compound Text Index**: A compound index `{ make: "text", model: "text", category: "text" }` is created to support optimized full-text search capability.
@@ -101,11 +91,11 @@ Mongoose schemas are engineered to encapsulate hooks, options, and methods to ma
 
 ## 4. API Endpoints Contract
 
-All URLs are version-prefixed with `/api/v1`.
+All URLs are version-prefixed with `/api`.
 
 ### Authentication Endpoints
 
-#### 1. POST `/api/v1/auth/register`
+#### 1. POST `/api/auth/register`
 *   **Purpose**: Creates a guest user account as a customer.
 *   **Auth Required**: No (Public)
 *   **User Role**: Guest
@@ -135,7 +125,7 @@ All URLs are version-prefixed with `/api/v1`.
 *   **Error Responses**:
     *   `400 Bad Request` (Email already registered or validation rules failed)
 
-#### 2. POST `/api/v1/auth/login`
+#### 2. POST `/api/auth/login`
 *   **Purpose**: Authenticates a user and issues a stateless JWT.
 *   **Auth Required**: No (Public)
 *   **User Role**: Guest
@@ -166,11 +156,36 @@ All URLs are version-prefixed with `/api/v1`.
     *   `400 Bad Request` (Missing fields or malformed JSON)
     *   `401 Unauthorized` (Invalid email or password)
 
+#### 2.5. GET `/api/auth/profile`
+*   **Purpose**: Retrieves the authenticated user's profile details.
+*   **Auth Required**: Yes
+*   **User Role**: Any authenticated user (`customer`, `manager`, `admin`)
+*   **Request Body**: None (Uses Authorization header token)
+*   **Success Response** (HTTP `200 OK`):
+    ```json
+    {
+      "success": true,
+      "message": "User profile retrieved successfully",
+      "data": {
+        "user": {
+          "_id": "60d000000000000000000001",
+          "name": "John Doe",
+          "email": "john.doe@example.com",
+          "role": "customer",
+          "createdAt": "2026-07-22T13:30:00.000Z",
+          "updatedAt": "2026-07-22T13:30:00.000Z"
+        }
+      }
+    }
+    ```
+*   **Error Responses**:
+    *   `401 Unauthorized` (Token missing or invalid)
+
 ---
 
 ### Vehicles Endpoints
 
-#### 3. POST `/api/v1/vehicles`
+#### 3. POST `/api/vehicles`
 *   **Purpose**: Adds a new vehicle profile to the catalog.
 *   **Auth Required**: Yes
 *   **User Role**: `admin`
@@ -206,7 +221,7 @@ All URLs are version-prefixed with `/api/v1`.
     *   `401 Unauthorized` (Missing token)
     *   `403 Forbidden` (User role is `customer`)
 
-#### 4. GET `/api/v1/vehicles`
+#### 4. GET `/api/vehicles`
 *   **Purpose**: Retrieves a list of vehicles with filters and pagination.
 *   **Auth Required**: Yes
 *   **User Role**: `admin`, `customer`
@@ -245,7 +260,7 @@ All URLs are version-prefixed with `/api/v1`.
     }
     ```
 
-#### 5. GET `/api/v1/vehicles/search`
+#### 5. GET `/api/vehicles/search`
 *   **Purpose**: Performs full-text or prefix query matching on vehicle specifications.
 *   **Auth Required**: Yes
 *   **User Role**: `admin`, `customer`
@@ -281,7 +296,7 @@ All URLs are version-prefixed with `/api/v1`.
     }
     ```
 
-#### 6. PUT `/api/v1/vehicles/:id`
+#### 6. PUT `/api/vehicles/:id`
 *   **Purpose**: Modifies vehicle catalog item specifications.
 *   **Auth Required**: Yes
 *   **User Role**: `admin`
@@ -314,7 +329,7 @@ All URLs are version-prefixed with `/api/v1`.
     *   `400 Bad Request` (Invalid payload parameters)
     *   `404 Not Found` (Vehicle matches no active ID)
 
-#### 7. DELETE `/api/v1/vehicles/:id`
+#### 7. DELETE `/api/vehicles/:id`
 *   **Purpose**: Removes a vehicle catalog item permanently.
 *   **Auth Required**: Yes
 *   **User Role**: `admin`
@@ -335,7 +350,7 @@ All URLs are version-prefixed with `/api/v1`.
 
 ### Inventory Endpoints
 
-#### 8. POST `/api/v1/vehicles/:id/purchase`
+#### 8. POST `/api/vehicles/:id/purchase`
 *   **Purpose**: Processes a purchase of a vehicle, decreasing its stock and recording a transaction.
 *   **Auth Required**: Yes
 *   **User Role**: `customer`
@@ -369,7 +384,7 @@ All URLs are version-prefixed with `/api/v1`.
     *   `400 Bad Request` (Stock limit exceeded or invalid quantity values)
     *   `404 Not Found` (Vehicle matches no active ID)
 
-#### 9. POST `/api/v1/vehicles/:id/restock`
+#### 9. POST `/api/vehicles/:id/restock`
 *   **Purpose**: Adds stock capacity to a catalog vehicle profile.
 *   **Auth Required**: Yes
 *   **User Role**: `admin`
@@ -550,7 +565,7 @@ The pagination block includes flags:
 
 ## 9. Search Design
 
-The search feature is accessed via `GET /api/v1/vehicles/search?q={query}`.
+The search feature is accessed via `GET /api/vehicles/search?make=Toyota&category=SUV`.
 
 ### Text Search Mechanics
 *   **Search Target**: MongoDB Compound Text Index created on `{ make: "text", model: "text", category: "text" }`.
@@ -588,7 +603,7 @@ To ensure the backend application is secure and production-ready:
 
 ## 11. API Versioning Strategy
 
-*   **Strategy**: **URL Path Versioning** (`/api/v1/...`).
+*   **Strategy**: **Direct Resource Paths** (`/api/...`).
 *   **Justification**:
     *   **Transparency**: Provides immediate, visible API contract stability.
     *   **Caching**: Allows proxies and CDNs to cache versioned requests reliably.
@@ -600,7 +615,7 @@ To ensure the backend application is secure and production-ready:
 
 For high traffic and scale demands:
 
-1.  **Redis Cache Layer**: Implement Redis caching for read operations (`GET /api/v1/vehicles`) to reduce direct reads on MongoDB.
+1.  **Redis Cache Layer**: Implement Redis caching for read operations (`GET /api/vehicles`) to reduce direct reads on MongoDB.
 2.  **Database Replica Distribution**: Configure MongoDB with write queries targeted on Primary nodes, and query reads distributed across Secondary replication instances.
 3.  **Message Queue Transaction Processing**: Move purchase transactions processing to a queue framework (e.g., BullMQ) to handle heavy concurrency spikes during inventory flash sales.
 4.  **Microservices Decomposition**: Decouple the monolithic app into separate server modules: User/Authentication Service and Catalog/Inventory Transaction Service.

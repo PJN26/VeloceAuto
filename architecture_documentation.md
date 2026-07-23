@@ -146,23 +146,41 @@ car-dealership-inventory/
 ```mermaid
 classDiagram
     class Controller {
-        +register(req, res, next)
-        +login(req, res, next)
-        +purchase(req, res, next)
-        +addVehicle(req, res, next)
+        +register(req, res)
+        +login(req, res)
+        +getProfile(req, res)
+        +create(req, res)
+        +list(req, res)
+        +search(req, res)
+        +getById(req, res)
+        +update(req, res)
+        +delete(req, res)
+        +purchase(req, res)
+        +restock(req, res)
     }
     class Service {
         +registerUser(userData)
-        +authenticateUser(credentials)
-        +processPurchase(userId, vehicleId, qty)
-        +createVehicle(vehicleData)
+        +loginUser(email, password)
+        +getUserProfile(id)
+        +createVehicle(vehicleData, userId)
+        +getVehicleById(id)
+        +listVehicles(filters, options)
+        +updateVehicle(id, updateData, userId)
+        +purchaseVehicle(id)
+        +restockVehicle(id, quantity)
+        +deleteVehicle(id)
     }
     class Repository {
-        +createUser(userDoc)
+        +create(userDataOrVehicleData)
         +findByEmail(email)
-        +findVehicleById(id)
-        +updateVehicleStock(id, newQty, session)
-        +createTransaction(trxDoc, session)
+        +findByVin(vin)
+        +findById(id)
+        +find(filters, options)
+        +count(filters)
+        +update(id, updateData)
+        +decrementQuantity(id)
+        +incrementQuantity(id, quantity)
+        +delete(id)
     }
     class Database {
         +Mongoose.Schema
@@ -206,30 +224,25 @@ erDiagram
         ObjectId _id PK
         string name
         string email UK
-        string passwordHash
-        string role "admin | customer"
+        string password
+        string role "admin | manager | customer"
         date createdAt
+        date updatedAt
     }
     VEHICLES {
         ObjectId _id PK
+        string vin UK
         string make
         string model
         string category
         number price
         number quantity
+        ObjectId createdBy FK
         date createdAt
-    }
-    TRANSACTIONS {
-        ObjectId _id PK
-        ObjectId userId FK
-        ObjectId vehicleId FK
-        number quantity
-        number totalPrice
-        date purchaseDate
+        date updatedAt
     }
 
-    USERS ||--o{ TRANSACTIONS : "places"
-    VEHICLES ||--o{ TRANSACTIONS : "included_in"
+    USERS ||--o{ VEHICLES : "creates"
 ```
 
 ---
@@ -237,44 +250,43 @@ erDiagram
 ## 8. Collections Schema Specification
 
 ### 1. `users` Collection
-Contains user records, hashes, and classification roles.
+Contains user records, credentials, and authorization roles.
 ```javascript
 {
   _id: ObjectId,
   name: { type: String, required: true },
   email: { type: String, required: true, unique: true, index: true },
-  passwordHash: { type: String, required: true },
-  role: { type: String, enum: ['customer', 'admin'], default: 'customer' },
+  password: { type: String, required: true },
+  role: { type: String, enum: ['customer', 'manager', 'admin'], default: 'customer' },
   createdAt: Date,
   updatedAt: Date
 }
 ```
 
 ### 2. `vehicles` Collection
-Stores details and real-time inventory balances of cars.
+Stores full vehicle profiles, catalog parameters, and real-time inventory balances.
 ```javascript
 {
   _id: ObjectId,
-  make: { type: String, required: true, index: true },
-  model: { type: String, required: true, index: true },
-  category: { type: String, required: true, index: true },
-  price: { type: Number, required: true, min: 0, index: true },
-  quantity: { type: Number, required: true, min: 0 },
+  make: { type: String, required: true },
+  model: { type: String, required: true },
+  category: { type: String },
+  year: { type: Number, required: true },
+  vin: { type: String, required: true, unique: true },
+  color: { type: String },
+  price: { type: Number, required: true },
+  mileage: { type: Number, default: 0 },
+  fuelType: { type: String },
+  transmission: { type: String },
+  bodyType: { type: String },
+  status: { type: String, enum: ['available', 'reserved', 'sold'], default: 'available' },
+  description: { type: String },
+  image: { type: String, default: '' },
+  images: { type: [String], default: [] },
+  createdBy: { type: ObjectId, ref: 'User', required: true },
+  quantity: { type: Number, default: 0 },
   createdAt: Date,
   updatedAt: Date
-}
-```
-
-### 3. `transactions` Collection
-Maintains audit logs of customer purchases.
-```javascript
-{
-  _id: ObjectId,
-  userId: { type: ObjectId, ref: 'User', required: true, index: true },
-  vehicleId: { type: ObjectId, ref: 'Vehicle', required: true, index: true },
-  quantity: { type: Number, required: true, min: 1 },
-  totalPrice: { type: Number, required: true, min: 0 },
-  purchaseDate: { type: Date, default: Date.now }
 }
 ```
 
@@ -291,7 +303,7 @@ sequenceDiagram
     actor API as Express API
     actor DB as MongoDB
 
-    Client->>API: POST /api/v1/auth/login {email, password}
+    Client->>API: POST /api/auth/login {email, password}
     API->>DB: Query user by email
     DB-->>API: User Record with Password Hash
     API->>API: Verify Password (bcrypt.compare)
@@ -303,7 +315,7 @@ sequenceDiagram
     end
     
     note over Client, API: Subsequent Request to Protected API Route
-    Client->>API: GET /api/v1/vehicles (Header: Authorization: Bearer <token>)
+    Client->>API: GET /api/vehicles (Header: Authorization: Bearer <token>)
     API->>API: Verify JWT & extract payload
     alt Token expired / invalid
         API-->>Client: HTTP 401 (Unauthorized)
@@ -318,13 +330,14 @@ sequenceDiagram
 
 ## 10. API Endpoints Overview
 
-All URLs are prefixed with `/api/v1`. Payload and response payloads are standard JSON structures.
+All URLs are prefixed with `/api`. Payload and response payloads are standard JSON structures.
 
 ### Authentication Endpoints
 | HTTP Verb | Route | Auth Required | Request Body | Description |
 | :--- | :--- | :--- | :--- | :--- |
 | **POST** | `/auth/register` | Public | `{name, email, password}` | Registers a customer. Returns user object. |
 | **POST** | `/auth/login` | Public | `{email, password}` | Verifies credentials. Returns JWT & user profile. |
+| **GET** | `/auth/profile` | Yes | None | Retrieves the authenticated user's profile details. |
 
 ### Vehicle Catalog Endpoints
 | HTTP Verb | Route | Auth Required | Request Body / Query Params | Description |
@@ -338,8 +351,8 @@ All URLs are prefixed with `/api/v1`. Payload and response payloads are standard
 ### Inventory & Purchasing Endpoints
 | HTTP Verb | Route | Auth Required | Request Body | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| **POST** | `/inventory/purchase` | Customer | `{vehicleId, quantity}` | Purchases vehicle. Validates inventory, decreases stock, logs transaction. |
-| **POST** | `/inventory/restock` | Admin | `{vehicleId, quantity}` | Adds vehicle quantity to the inventory catalog. |
+| **POST** | `/vehicles/:id/purchase` | Customer | `{quantity}` | Purchases vehicle. Validates inventory, decreases stock, logs transaction. |
+| **POST** | `/vehicles/:id/restock` | Admin | `{quantity}` | Adds vehicle quantity to the inventory catalog. |
 
 ---
 
@@ -455,14 +468,14 @@ TDD Iteration Loop:
 ### Example TDD Setup: Testing Purchase Route
 ```javascript
 // Test Scenario written before implementation (Red Phase)
-describe('POST /api/v1/inventory/purchase', () => {
+describe('POST /api/vehicles/:id/purchase', () => {
   it('should decrease stock and create a transaction history item', async () => {
     const res = await request(app)
-      .post('/api/v1/inventory/purchase')
+      .post(`/api/vehicles/${testVehicle._id}/purchase`)
       .set('Authorization', `Bearer ${customerToken}`)
-      .send({ vehicleId: testVehicle._id, quantity: 1 });
+      .send({ quantity: 1 });
       
-    expect(res.statusCode).toBe(201);
+    expect(res.statusCode).toBe(200);
     expect(res.body.success).toBe(true);
     
     // Verify changes persisted
