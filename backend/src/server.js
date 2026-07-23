@@ -4,18 +4,11 @@ const connectDB = require('./config/db');
 
 const PORT = process.env.PORT || 5000;
 
-// Connect to database and start server (for local long-running environments)
-connectDB()
-  .then(() => {
-    app.listen(PORT, () => {
-      // eslint-disable-next-line no-console
-      console.log(`Server running on port ${PORT}`);
-    });
-  })
-  .catch((err) => {
+// Connect to MongoDB database
+connectDB().then(() => {
+  app.listen(PORT, () => {
     // eslint-disable-next-line no-console
-    console.error(`Failed to start server: ${err.message}`);
-    process.exit(1);
+    console.log(`Server running on port ${PORT}`);
   });
-
+});
 
