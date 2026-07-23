@@ -239,7 +239,7 @@ The system persists user details and access control parameters inside the `users
 *   **name**: String, required, trimmed.
 *   **email**: String, required, lowercase, trimmed, unique index enforced.
 *   **password**: String, required, stored as a secure bcrypt hash string.
-*   **role**: String, enum values `['admin', 'manager', 'customer']`, default `'customer'`.
+*   **role**: String, enum values `['admin', 'customer']`, default `'customer'`.
 *   **timestamps**: Auto-populates Mongoose `createdAt` and `updatedAt` fields.
 
 ---
@@ -251,7 +251,7 @@ The system persists user details and access control parameters inside the `users
 |---|---|---|---|---|
 | `POST` | `/api/auth/register` | No | Public | Registers a new user. Default role: `customer`. |
 | `POST` | `/api/auth/login` | No | Public | Authenticates credentials and returns a JWT. |
-| `GET` | `/api/auth/profile` | Yes (Bearer Token) | Customer / Manager / Admin | Retrieves the profile payload of the current user. |
+| `GET` | `/api/auth/profile` | Yes (Bearer Token) | Customer / Admin | Retrieves the profile payload of the current user. |
 
 ### JWT Authentication Flow
 1. **Login**: Client submits credentials to `POST /api/auth/login`.
@@ -262,7 +262,6 @@ The system persists user details and access control parameters inside the `users
 
 ### User Role Access Levels
 *   **admin**: Complete catalog read/write, transaction controls, and profile audits.
-*   **manager**: Stock inventory administration access.
 *   **customer**: Catalog browsing and vehicle purchasing.
 
 ### Running Tests:
@@ -278,10 +277,10 @@ npm run test
 ### Endpoint Catalog
 | Method | Endpoint | Auth Required | Access Level | Description |
 |---|---|---|---|---|
-| `POST` | `/api/vehicles` | Yes | Admin / Manager | Creates a new vehicle in the inventory catalog. |
+| `POST` | `/api/vehicles` | Yes | Admin | Creates a new vehicle in the inventory catalog. |
 | `GET` | `/api/vehicles` | Yes | All Roles | Lists vehicles with pagination, sorting, filters, and fuzzy searching. |
 | `GET` | `/api/vehicles/:id` | Yes | All Roles | Retrieves detailed specifications of a single vehicle by its ID. |
-| `PUT` | `/api/vehicles/:id` | Yes | Admin / Manager | Modifies specific details of an existing vehicle catalog profile. |
+| `PUT` | `/api/vehicles/:id` | Yes | Admin | Modifies specific details of an existing vehicle catalog profile. |
 | `DELETE` | `/api/vehicles/:id` | Yes | Admin Only | Permanently deletes a vehicle profile from the catalog. |
 
 ### Validation Rules
