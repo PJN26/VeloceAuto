@@ -9,6 +9,7 @@ import Register from './pages/Register';
 import DashboardPlaceholder from './pages/DashboardPlaceholder';
 import AdminDashboard from './pages/AdminDashboard';
 import LandingPage from './pages/LandingPage';
+import Profile from './pages/Profile';
 
 function App() {
   return (
@@ -24,6 +25,7 @@ function App() {
             {/* Protected Customer/Manager/Admin Routes */}
             <Route element={<ProtectedRoute />}>
               <Route path="/dashboard" element={<DashboardPlaceholder />} />
+              <Route path="/profile" element={<Profile />} />
             </Route>
 
             {/* Role-Protected Admin Routes */}

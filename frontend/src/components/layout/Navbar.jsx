@@ -146,12 +146,18 @@ function Navbar() {
 
             {isAuthenticated ? (
               <div className="flex items-center gap-6">
-                <div className="hidden md:flex flex-col items-end text-right">
-                  <span className="text-sm font-semibold text-brand-text">{user?.name}</span>
+                <Link
+                  to="/profile"
+                  className="hidden md:flex flex-col items-end text-right hover:opacity-80 transition-opacity cursor-pointer group"
+                >
+                  <span className="text-sm font-semibold text-brand-text group-hover:text-brand-red transition-colors">
+                    {user?.name}
+                  </span>
                   <span className="text-[10px] text-brand-red font-mono uppercase tracking-widest font-semibold">
                     {user?.role}
                   </span>
-                </div>
+                </Link>
+
                 <button
                   onClick={handleLogout}
                   className="relative group overflow-hidden px-4 py-2 rounded-xl bg-brand-card border border-brand-border/40 hover:border-brand-red/50 text-brand-text-muted hover:text-brand-text transition-all duration-300 cursor-pointer"
