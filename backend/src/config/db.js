@@ -1,18 +1,23 @@
-const mongoose = require('mongoose');
+const mongoose = require("mongoose");
 
-/**
- * Connect to the MongoDB database using URI from environment configuration.
- */
 const connectDB = async () => {
+  if (mongoose.connection.readyState !== 0) {
+    return;
+  }
+
   try {
-    const conn = await mongoose.connect(
-      process.env.MONGODB_URI || 'mongodb://localhost:27017/car-dealership'
+    await mongoose.connect(
+      process.env.MONGODB_URI || "mongodb://127.0.0.1:27017/car-dealership"
     );
-    // eslint-disable-next-line no-console
-    console.log(`MongoDB Connected: ${conn.connection.host}`);
+
+    console.log(`MongoDB Connected: ${mongoose.connection.host}`);
   } catch (error) {
-    // eslint-disable-next-line no-console
     console.error(`Database connection error: ${error.message}`);
+
+    if (process.env.NODE_ENV === "production") {
+      throw error;
+    }
+
     process.exit(1);
   }
 };
