@@ -2,6 +2,13 @@
 
 A production-ready, full-stack Car Dealership Inventory System built using the MERN stack following Test-Driven Development (TDD), SOLID principles, Clean Architecture, and RESTful API design.
 
+> [!IMPORTANT]
+> **Default Demo Credentials:**
+> - **Admin Account:** `admin@example.com` / `admin123`
+> - **Customer (User) Account:** `customer@example.com` / `customer123`
+> 
+> *Tip: You can use the quick **Admin Demo** and **User Demo** buttons on the login page to automatically fill in these credentials and log in instantly.*
+
 ---
 
 ## 1. Project Overview
@@ -129,6 +136,29 @@ car-dealership-inventory/
     ```bash
     npm run dev
     ```
+
+### Database Seeding Steps
+To populate the database with a default administrator account and sample luxury vehicles, run the following commands inside the `backend` directory:
+
+1. Seed the default admin user:
+   ```bash
+   npm run seed:admin
+   ```
+2. Seed the sample vehicle catalog:
+   ```bash
+   npm run seed:vehicles
+   ```
+
+### Default Demo Credentials & Quick Login
+Once the database has been seeded, you can sign in with either of the following default test accounts:
+- **Admin Role:**
+  - **Email:** `admin@example.com`
+  - **Password:** `admin123`
+- **Customer (User) Role:**
+  - **Email:** `customer@example.com`
+  - **Password:** `customer123`
+
+*Tip: Quick-login **Admin Demo** and **User Demo** buttons have been integrated directly onto the login screen to autofill these credentials automatically.*
 
 ---
 
@@ -506,28 +536,52 @@ Below are the mock placements/preview frames for the key layouts of the Car Deal
     |  +--------------------+    +--------------------+     |
     +-------------------------------------------------------+
     ```
-*   **Admin Control Center Panel**:
-    ```text
-    +-------------------------------------------------------+
-    |  Admin Control Center             [ + Add Vehicle ]   |
-    |                                                       |
-    |  Make/Model      VIN            Price    Stock  Actions|
-    |  Toyota Corolla  123456789...  $25,000    1     Edit/Del|
-    +-------------------------------------------------------+
-    ```
 
 ---
 
-## 24. AI Usage Disclosure
+## 24. My AI Usage
 
-During the engineering lifecycle of this project, we leveraged **ChatGPT / Gemini Advanced AI Coding Assistants** in a pair-programming setup. 
-*   **Design & Architecture**: Assisting in high-level folder routing mappings and clean architecture layers.
-*   **Test Driven Development**: Co-authoring RED integration test schemas in Supertest and mocking Cloudinary global modules.
-*   **Refactoring**: Standardizing validation error payloads and polishing frontend glassmorphic aesthetics.
+### AI Tools Utilized
+During the engineering lifecycle of this project, a combination of AI coding companions was leveraged:
+- **Gemini (Advanced Code Generation & Refinement)**: Served as the primary pair-programmer for architectural design, complex state management logic, Framer Motion animations optimization, React component scaffolding, and routing configuration.
+- **ChatGPT**: Used for initial technical design documentation, RESTful API contract specifications, and brainstorming validation rule schemas.
+
+### How AI Was Used (Prompt History Summary)
+As documented in the detailed prompt history ([PROMPTS.md](file:///e:/Placement/Incubyte_Project/car-dealership-inventory/PROMPTS.md)):
+1. **Architecture & Specification (Phase 0)**: I used Gemini and ChatGPT to brainstorm the MongoDB data schemas, collection validation rules, and the REST API contracts. This helped construct a SOLID-compliant, clean controller-service-repository structure.
+2. **TDD Infrastructure (Phase 1-2)**: I asked Copilot and Gemini to help configure Jest, Supertest, and a temporary `mongodb-memory-server` setup to establish isolated backend testing.
+3. **Co-Authoring Red-Green Tests (Phase 3-5)**: Following strict TDD guidelines, I utilized Gemini to generate Red testing frameworks for authentication registration/login payloads, vehicle inventory search queries, and atomic concurrency purchases. Once Red tests were run, Gemini helped generate compliant controllers, services, and repository layers to make the tests Green.
+4. **Scaffolding Frontend & UI Styling (Phase 6-13)**: I used Gemini to build the glassmorphism visual styling systems under Tailwind CSS v4, creating sticky headers, footers, and modal triggers.
+5. **Polishing Animations & Routes (Phase 13A)**: I asked Gemini to identify conflicts between Framer Motion's `whileHover` spring transformations and Tailwind's browser-level `transition-all` class. The resulting fix separated entrance animations into nested wrappers and snappier spring presets. I also had Gemini generate a responsive, role-authorized `/profile` page.
+
+### Reflection
+The collaboration with AI significantly elevated my engineering speed and codebase quality:
+- **Test-Driven Discipline**: Co-authoring Supertest schemas with AI made TDD extremely natural, ensuring that validation rules and database states were fully covered before the logic was written.
+- **Aesthetic Excellence**: Expressing complex CSS requirements (like glassmorphism, responsive sticky headers, and smooth springs) was simplified by AI translating descriptive prompts into modular theme configurations.
+- **Architectural Guardrails**: Pair-programming with a model configured as a "Senior Technical Lead" helped me enforce SOLID separation of concerns, ensuring controllers remained lightweight and repositories held all data access.
 
 ---
 
-## 25. Future Improvements
+## 25. Final Application In Action (Screenshots)
+
+### Landing Page & Features
+![Landing Page Hero](./images/landing_page_1.png)
+
+### Luxury Dynamic Catalog Index (Dark Mode)
+![User Dashboard](./images/user_dashboard.png)
+
+### Responsive Admin Control Center
+![Admin Dashboard](./images/admin_dashboard.png)
+
+### User Account Profile & Role Permissions
+![Account Profile Page](./images/admin_profile_page.png)
+
+### Light Mode Visualization Theme
+![Light Mode Catalog](./images/light_mode.png)
+
+---
+
+## 26. Future Improvements
 
 To prepare the catalog application for high volume scale, we suggest:
 1.  **Distributed Transactions**: Implementing an Outbox or Saga pattern for inventory count updates and purchases.
@@ -537,7 +591,7 @@ To prepare the catalog application for high volume scale, we suggest:
 
 ---
 
-## 26. Premium Brand Theme & Layout System (Sprint 13A)
+## 27. Premium Brand Theme & Layout System (Sprint 13A)
 
 A premium UI overhaul has been implemented using **Tailwind CSS v4** and **Framer Motion**, matching a luxury automotive brand identity.
 

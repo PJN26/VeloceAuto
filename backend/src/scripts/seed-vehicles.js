@@ -69,7 +69,7 @@ const dummyVehicles = [
     bodyType: 'Coupe',
     status: 'available',
     description: 'Supercharged 5.2L V8 engine producing 760 horsepower. A legendary modern muscle car with track handling packages.',
-    image: 'https://images.unsplash.com/photo-1611245801312-51a8a01450a8?w=800&auto=format&fit=crop',
+    image: 'https://hips.hearstapps.com/hmg-prod/images/2026-mustang-fx-package-08-6843458fa0215.jpg?crop=0.681xw:0.575xh;0.140xw,0.275xh&resize=1200:*',
     quantity: 2,
   },
   {
