@@ -8,8 +8,8 @@ function VehicleCard({ vehicle, onPurchase, isPurchasing }) {
   return (
     <motion.div
       whileHover={{ y: -6 }}
-      transition={{ type: 'spring', stiffness: 300, damping: 20 }}
-      className="group bg-brand-card/40 backdrop-blur-md border border-brand-border/40 hover:border-brand-red/45 rounded-3xl overflow-hidden shadow-xl hover:shadow-brand-red/5 transition-all duration-300 flex flex-col justify-between h-[400px]"
+      transition={{ type: 'spring', stiffness: 400, damping: 25 }}
+      className="group bg-brand-card/40 backdrop-blur-md border border-brand-border/40 hover:border-brand-red/45 rounded-3xl overflow-hidden shadow-xl hover:shadow-brand-red/5 transition-colors transition-shadow duration-300 flex flex-col justify-between h-[400px]"
     >
       {/* Premium Visual Header */}
       <div className="relative h-44 bg-gradient-to-tr from-zinc-950 to-brand-border/30 flex items-center justify-center border-b border-brand-border/30 overflow-hidden">

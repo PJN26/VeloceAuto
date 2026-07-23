@@ -218,71 +218,75 @@ function LandingPage() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.5, delay: idx * 0.1 }}
-              whileHover={{ y: -6 }}
-              className="bg-brand-card/40 border border-brand-border/40 rounded-3xl overflow-hidden flex flex-col justify-between shadow-2xl transition-all duration-300"
             >
-              <div>
-                {/* Image Wrap */}
-                <div className="relative aspect-[16/10] overflow-hidden group">
-                  <img
-                    src={car.image}
-                    alt={car.name}
-                    className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-brand-card via-transparent to-transparent opacity-80"></div>
-                  <span className="absolute top-4 left-4 bg-brand-bg/85 border border-brand-border/40 backdrop-blur-md px-3 py-1 rounded-full text-[9px] font-bold text-brand-text uppercase tracking-widest shadow-sm">
-                    {car.category}
-                  </span>
-                  <div className="absolute bottom-4 right-4 text-right">
-                    <span className="block text-[10px] text-brand-text-muted uppercase tracking-widest">
-                      Base Price
+              <motion.div
+                whileHover={{ y: -6 }}
+                transition={{ type: 'spring', stiffness: 400, damping: 25 }}
+                className="bg-brand-card/40 border border-brand-border/40 rounded-3xl overflow-hidden flex flex-col justify-between shadow-2xl transition-colors transition-shadow duration-300 h-full"
+              >
+                <div>
+                  {/* Image Wrap */}
+                  <div className="relative aspect-[16/10] overflow-hidden group">
+                    <img
+                      src={car.image}
+                      alt={car.name}
+                      className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-brand-card via-transparent to-transparent opacity-80"></div>
+                    <span className="absolute top-4 left-4 bg-brand-bg/85 border border-brand-border/40 backdrop-blur-md px-3 py-1 rounded-full text-[9px] font-bold text-brand-text uppercase tracking-widest shadow-sm">
+                      {car.category}
                     </span>
-                    <span className="text-lg font-black text-white">${car.price}</span>
+                    <div className="absolute bottom-4 right-4 text-right">
+                      <span className="block text-[10px] text-brand-text-muted uppercase tracking-widest">
+                        Base Price
+                      </span>
+                      <span className="text-lg font-black text-white">${car.price}</span>
+                    </div>
+                  </div>
+
+                  {/* Details Content */}
+                  <div className="p-6">
+                    <h3 className="text-lg font-black uppercase text-brand-text tracking-tight mb-4">
+                      {car.name}
+                    </h3>
+                    <div className="grid grid-cols-3 gap-3 border-t border-brand-border/30 pt-4 text-center">
+                      <div>
+                        <span className="block text-[8px] text-brand-text-muted uppercase tracking-wider font-medium">
+                          Power
+                        </span>
+                        <span className="text-[11px] font-bold text-brand-text mt-0.5 block">
+                          {car.specs.power}
+                        </span>
+                      </div>
+                      <div>
+                        <span className="block text-[8px] text-brand-text-muted uppercase tracking-wider font-medium">
+                          0-60 mph
+                        </span>
+                        <span className="text-[11px] font-bold text-brand-text mt-0.5 block">
+                          {car.specs.acceleration}
+                        </span>
+                      </div>
+                      <div>
+                        <span className="block text-[8px] text-brand-text-muted uppercase tracking-wider font-medium">
+                          V-Max
+                        </span>
+                        <span className="text-[11px] font-bold text-brand-text mt-0.5 block">
+                          {car.specs.topSpeed}
+                        </span>
+                      </div>
+                    </div>
                   </div>
                 </div>
 
-                {/* Details Content */}
-                <div className="p-6">
-                  <h3 className="text-lg font-black uppercase text-brand-text tracking-tight mb-4">
-                    {car.name}
-                  </h3>
-                  <div className="grid grid-cols-3 gap-3 border-t border-brand-border/30 pt-4 text-center">
-                    <div>
-                      <span className="block text-[8px] text-brand-text-muted uppercase tracking-wider font-medium">
-                        Power
-                      </span>
-                      <span className="text-[11px] font-bold text-brand-text mt-0.5 block">
-                        {car.specs.power}
-                      </span>
-                    </div>
-                    <div>
-                      <span className="block text-[8px] text-brand-text-muted uppercase tracking-wider font-medium">
-                        0-60 mph
-                      </span>
-                      <span className="text-[11px] font-bold text-brand-text mt-0.5 block">
-                        {car.specs.acceleration}
-                      </span>
-                    </div>
-                    <div>
-                      <span className="block text-[8px] text-brand-text-muted uppercase tracking-wider font-medium">
-                        V-Max
-                      </span>
-                      <span className="text-[11px] font-bold text-brand-text mt-0.5 block">
-                        {car.specs.topSpeed}
-                      </span>
-                    </div>
-                  </div>
+                <div className="p-6 pt-0">
+                  <Link
+                    to="/dashboard"
+                    className="w-full py-3 bg-brand-surface border border-brand-border/60 hover:border-brand-red/50 hover:bg-brand-surface/80 rounded-xl text-[10px] font-bold uppercase tracking-widest text-brand-text-muted hover:text-brand-text transition-all duration-300 flex items-center justify-center gap-1.5 cursor-pointer shadow-sm"
+                  >
+                    View Catalog Profile
+                  </Link>
                 </div>
-              </div>
-
-              <div className="p-6 pt-0">
-                <Link
-                  to="/dashboard"
-                  className="w-full py-3 bg-brand-surface border border-brand-border/60 hover:border-brand-red/50 hover:bg-brand-surface/80 rounded-xl text-[10px] font-bold uppercase tracking-widest text-brand-text-muted hover:text-brand-text transition-all duration-300 flex items-center justify-center gap-1.5 cursor-pointer shadow-sm"
-                >
-                  View Catalog Profile
-                </Link>
-              </div>
+              </motion.div>
             </motion.div>
           ))}
         </div>
