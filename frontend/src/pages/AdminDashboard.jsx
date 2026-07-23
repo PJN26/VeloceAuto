@@ -27,8 +27,8 @@ function AdminDashboard() {
   const [restockSubmitting, setRestockSubmitting] = useState(false);
 
   // Fetch full inventory catalog
-  const fetchInventory = async () => {
-    setLoading(true);
+  const fetchInventory = async (showSkeleton = true) => {
+    if (showSkeleton) setLoading(true);
     setError(null);
     try {
       const response = await api.get('/vehicles', { params: { page, limit: 10 } });
@@ -41,12 +41,21 @@ function AdminDashboard() {
     } catch (err) {
       setError(err.message || 'Error occurred while loading data.');
     } finally {
-      setLoading(false);
+      if (showSkeleton) setLoading(false);
     }
   };
 
   useEffect(() => {
-    fetchInventory();
+    // Fetch immediately on mount/page change
+    fetchInventory(true);
+
+    // Set up periodic polling (silent background refetch)
+    const interval = setInterval(() => {
+      fetchInventory(false);
+    }, 10000); // Polling every 10 seconds
+
+    // Clean up interval on unmount
+    return () => clearInterval(interval);
   }, [page]);
 
   // Handle addition/edition submission

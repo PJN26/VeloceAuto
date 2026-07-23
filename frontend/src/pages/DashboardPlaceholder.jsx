@@ -40,8 +40,8 @@ function DashboardPlaceholder() {
   }, [filters]);
 
   // Fetch vehicles when page or debounced filters change
-  const fetchVehicles = async () => {
-    setLoading(true);
+  const fetchVehicles = async (showSkeleton = true) => {
+    if (showSkeleton) setLoading(true);
     setError(null);
     try {
       // Map and sanitize active filter query parameters
@@ -66,12 +66,21 @@ function DashboardPlaceholder() {
     } catch (err) {
       setError(err.message || 'An error occurred while fetching vehicles.');
     } finally {
-      setLoading(false);
+      if (showSkeleton) setLoading(false);
     }
   };
 
   useEffect(() => {
-    fetchVehicles();
+    // Fetch immediately on mount/page change
+    fetchVehicles(true);
+
+    // Set up periodic polling (silent background refetch)
+    const interval = setInterval(() => {
+      fetchVehicles(false);
+    }, 10000); // Polling every 10 seconds
+
+    // Clean up interval on unmount
+    return () => clearInterval(interval);
   }, [page, debouncedFilters]);
 
   // Handles vehicle purchase flow: triggers loading indicator, posts to backend,
