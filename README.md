@@ -2,6 +2,8 @@
 
 A production-ready, full-stack Car Dealership Inventory System built using the MERN stack following Test-Driven Development (TDD), SOLID principles, Clean Architecture, and RESTful API design.
 
+Live deployed URL --> https://veloce-auto.vercel.app/
+
 > [!IMPORTANT]
 > **Default Demo Credentials:**
 > - **Admin Account:** `admin@example.com` / `admin123`
