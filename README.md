@@ -29,7 +29,7 @@ This application manages a vehicle catalog and user roles, facilitating vehicle 
 *   **Web Framework**: Express.js
 *   **Database**: MongoDB with Mongoose ODM
 *   **Security & Auth**: JWT (jsonwebtoken), bcrypt, Helmet, CORS
-*   **Request Validation**: express-validator
+*   **Request Validation**: Joi
 *   **Testing**: Jest, Supertest, mongodb-memory-server
 
 ### Frontend
