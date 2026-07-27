@@ -2,10 +2,10 @@ const request = require('supertest');
 const app = require('../../src/app');
 const mongoose = require('mongoose');
 const jwt = require('jsonwebtoken');
+require('../../src/models/Dealership');
 
 describe('Nearby Recommendations API', () => {
   const JWT_SECRET = process.env.JWT_SECRET || 'fallback_secret';
-  let adminToken;
   let customerToken;
   let adminUser;
   let customerUser;
@@ -32,7 +32,6 @@ describe('Nearby Recommendations API', () => {
       updatedAt: new Date(),
     });
     adminUser = { id: adminRes.insertedId, email: 'admin@example.com', role: 'admin' };
-    adminToken = jwt.sign(adminUser, JWT_SECRET);
 
     const customerRes = await mongoose.connection.db.collection('users').insertOne({
       name: 'Customer User',

@@ -646,3 +646,44 @@ Following Clean Architecture and SOLID design patterns:
 4. **Service Layer**: `backend/src/services/DealershipService.js` handles business coordination and schema validation validation.
 5. **Relationship Hooking**: `vehicleValidators.js` validates optional dealership fields, and `VehicleRepository.js` populates the dealership reference in query operations.
 
+---
+
+## 29. Feature Expansion 1: Nearby Recommendation API (Sprint 15)
+
+To handle out-of-stock scenarios gracefully, Sprint 15 introduces a Nearby Recommendation Engine. When a customer attempts to purchase a vehicle that is currently sold out, the API calculates alternative suggestions at nearby dealership showrooms.
+
+### API Specification
+#### Endpoint: `GET /api/vehicles/:id/nearby`
+- **Purpose**: Retrieves same and similar vehicle recommendations at alternate dealership sites, sorted by geographic distance ascending.
+- **Auth Required**: Yes (Bearer Token)
+- **Response Format**:
+```json
+{
+  "success": true,
+  "message": "Recommendations retrieved successfully",
+  "data": {
+    "sameCars": [
+      {
+        "vehicle": { ... },
+        "dealership": { ... },
+        "distance": 11.23
+      }
+    ],
+    "similarCars": [
+      {
+        "vehicle": { ... },
+        "dealership": { ... },
+        "distance": 58.45
+      }
+    ]
+  }
+}
+```
+
+### Recommendation Rules
+1. **Target Evaluation**: If the requested vehicle is in stock (`quantity > 0`), the engine immediately returns empty lists without performing database calculations.
+2. **Same Cars**: Same make, same model, different dealership, and `quantity > 0`.
+3. **Similar Cars**: Same category (e.g. SUV, Sedan), different dealership, `quantity > 0`, price within `±20%` of the target vehicle's price, and excluding vehicles already recommended in `sameCars`.
+4. **Geographic Proximity Sorting**: Proximity sorting uses the **Haversine Formula** to compute the great-circle distance (in kilometers) between dealership latitude and longitude coordinates. Alternatives are sorted from closest to farthest.
+
+

@@ -329,3 +329,380 @@ Return:
 9. Git History
 
 Stop after Sprint 14.
+
+---
+
+# =====================================================
+# FEATURE EXPANSION 1
+# SPRINT 15 — NEARBY RECOMMENDATION ENGINE
+# =====================================================
+
+PROJECT
+
+VeloceAuto - Car Dealership Inventory System
+
+========================================================
+BACKGROUND
+========================================================
+
+Sprint 14 introduced dealership support.
+
+Vehicles are now associated with dealerships.
+
+The next feature is to recommend nearby dealerships whenever a vehicle is out of stock.
+
+This sprint implements ONLY the backend recommendation engine.
+
+Do NOT implement frontend UI in this sprint.
+
+========================================================
+OBJECTIVE
+========================================================
+
+Implement the Nearby Recommendation API described in the feature specification.
+
+The API should return:
+
+1. Same vehicle recommendations.
+
+2. Similar vehicle recommendations.
+
+Each recommendation must include dealership information.
+
+========================================================
+FEATURE REQUIREMENTS
+========================================================
+
+The endpoint should only return recommendations when the requested vehicle is OUT OF STOCK.
+
+If the vehicle quantity is greater than zero:
+
+Return an empty recommendation list.
+
+Do not calculate recommendations unnecessarily.
+
+========================================================
+API
+========================================================
+
+Create
+
+GET /api/vehicles/:id/nearby
+
+Response should follow existing API response conventions.
+
+========================================================
+RECOMMENDATION RULES
+========================================================
+
+Step 1
+
+Load requested vehicle.
+
+If vehicle not found:
+
+Return existing Not Found response.
+
+--------------------------------------------------------
+
+Step 2
+
+If
+
+quantity > 0
+
+Return
+
+sameCars = []
+
+similarCars = []
+
+--------------------------------------------------------
+
+Step 3
+
+Find SAME vehicles.
+
+Requirements:
+
+- Same make
+- Same model
+- Different dealership
+- quantity > 0
+
+--------------------------------------------------------
+
+Step 4
+
+Find SIMILAR vehicles.
+
+Requirements:
+
+- Same category
+- Different dealership
+- quantity > 0
+- Price within a reasonable configurable range (for example ±20%)
+
+Do not duplicate vehicles already returned in sameCars.
+
+--------------------------------------------------------
+
+Step 5
+
+Sort recommendations.
+
+Closer dealerships should appear before farther dealerships.
+
+Use dealership latitude and longitude.
+
+Implement reusable distance calculation logic.
+
+========================================================
+RESPONSE FORMAT
+========================================================
+
+Return
+
+{
+
+sameCars: [
+
+{
+
+vehicle
+
+dealership
+
+distance
+
+}
+
+],
+
+similarCars: [
+
+{
+
+vehicle
+
+dealership
+
+distance
+
+}
+
+]
+
+}
+
+Populate dealership information.
+
+Do not expose unnecessary database fields.
+
+========================================================
+SERVICE LAYER
+========================================================
+
+Business logic belongs in VehicleService.
+
+Extract reusable helpers when appropriate.
+
+Distance calculation should NOT be inside controllers.
+
+========================================================
+REPOSITORY LAYER
+========================================================
+
+Extend existing repositories.
+
+Avoid duplicated queries.
+
+Repository methods should be reusable.
+
+========================================================
+CONTROLLERS
+========================================================
+
+Controllers should only:
+
+Validate request.
+
+Call service.
+
+Return response.
+
+========================================================
+TESTING (TDD)
+========================================================
+
+Write tests FIRST.
+
+Required tests:
+
+✓ vehicle not found
+
+✓ vehicle in stock returns empty recommendations
+
+✓ same vehicle recommendations
+
+✓ similar vehicle recommendations
+
+✓ same vehicles returned before similar vehicles
+
+✓ excludes current dealership
+
+✓ excludes out-of-stock vehicles
+
+✓ includes dealership information
+
+✓ recommendations sorted by distance
+
+✓ empty response when no alternatives exist
+
+All previous tests must continue passing.
+
+========================================================
+BACKWARD COMPATIBILITY
+========================================================
+
+Do NOT modify:
+
+Authentication
+
+Purchase
+
+Restock
+
+Vehicle CRUD
+
+Vehicle Search
+
+Image Upload
+
+Frontend
+
+Existing API responses
+
+========================================================
+CODE QUALITY
+========================================================
+
+Reuse existing architecture.
+
+Avoid duplicated filtering logic.
+
+Keep services focused.
+
+Extract helper utilities where appropriate.
+
+========================================================
+GIT CHECKPOINTS
+========================================================
+
+Checkpoint 1
+
+test: add nearby recommendation API tests
+
+--------------------------------------------------------
+
+Checkpoint 2
+
+feat: implement nearby recommendation endpoint
+
+--------------------------------------------------------
+
+Checkpoint 3
+
+feat: implement recommendation engine and distance calculation
+
+--------------------------------------------------------
+
+Checkpoint 4
+
+refactor: improve recommendation service and repository
+
+--------------------------------------------------------
+
+Checkpoint 5
+
+docs: document nearby recommendation API
+
+Each commit must include:
+
+- Meaningful commit body
+- AI usage disclosure
+- Co-authored-by: ChatGPT <AI@users.noreply.github.com>
+
+========================================================
+DOCUMENTATION
+========================================================
+
+Update README.md
+
+Add:
+
+Nearby Recommendation API
+
+Recommendation Rules
+
+Distance Sorting
+
+Append this sprint prompt to:
+
+PROMPTS.md
+
+Append this sprint prompt to:
+
+newFeaturePrompts.md
+
+Never overwrite either file.
+
+========================================================
+QUALITY REVIEW
+========================================================
+
+Before completing:
+
+Run tests
+
+Run lint
+
+Verify all previous APIs
+
+Verify purchase
+
+Verify search
+
+Verify restock
+
+Verify image upload
+
+Verify dealership relationships
+
+Remove:
+
+console.log
+
+TODO
+
+FIXME
+
+========================================================
+SPRINT SUMMARY
+========================================================
+
+Return:
+
+1. API Added
+2. Recommendation Rules Implemented
+3. Repository Changes
+4. Service Changes
+5. Distance Calculation
+6. Tests Added
+7. Backward Compatibility Verification
+8. Files Modified
+9. Build Status
+10. Git History
+
+Stop after Sprint 15.
+
