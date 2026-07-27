@@ -4,6 +4,7 @@ import { motion } from 'framer-motion';
 import api from '../services/api';
 import SearchFilters from '../components/vehicle/SearchFilters';
 import VehicleCard from '../components/vehicle/VehicleCard';
+import VehicleDetailsModal from '../components/vehicle/VehicleDetailsModal';
 
 function DashboardPlaceholder() {
   const [vehicles, setVehicles] = useState([]);
@@ -26,6 +27,7 @@ function DashboardPlaceholder() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
   const [purchasingId, setPurchasingId] = useState(null);
+  const [selectedVehicle, setSelectedVehicle] = useState(null);
 
   // Debounce filter inputs to avoid excessive API requests
   useEffect(() => {
@@ -99,6 +101,12 @@ function DashboardPlaceholder() {
             v._id === id ? { ...v, quantity: Math.max(0, v.quantity - 1) } : v
           )
         );
+        setSelectedVehicle((prev) => {
+          if (prev && prev._id === id) {
+            return { ...prev, quantity: Math.max(0, prev.quantity - 1) };
+          }
+          return prev;
+        });
 
         // Refresh full state in background to pull any changes
         fetchVehicles();
@@ -298,6 +306,7 @@ function DashboardPlaceholder() {
                   vehicle={vehicle}
                   onPurchase={handlePurchase}
                   isPurchasing={purchasingId === vehicle._id}
+                  onSelect={() => setSelectedVehicle(vehicle)}
                 />
               ))}
             </motion.div>
@@ -327,6 +336,12 @@ function DashboardPlaceholder() {
           </div>
         )}
       </div>
+      <VehicleDetailsModal
+        vehicle={selectedVehicle}
+        onClose={() => setSelectedVehicle(null)}
+        onPurchase={handlePurchase}
+        isPurchasing={purchasingId === selectedVehicle?._id}
+      />
     </div>
   );
 }

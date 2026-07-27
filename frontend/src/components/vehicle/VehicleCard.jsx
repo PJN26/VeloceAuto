@@ -1,7 +1,7 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 
-function VehicleCard({ vehicle, onPurchase, isPurchasing }) {
+function VehicleCard({ vehicle, onPurchase, isPurchasing, onSelect }) {
   const { _id, make, model, category, price, quantity, year, image } = vehicle;
   const isOutOfStock = quantity === 0;
 
@@ -9,7 +9,8 @@ function VehicleCard({ vehicle, onPurchase, isPurchasing }) {
     <motion.div
       whileHover={{ y: -6 }}
       transition={{ type: 'spring', stiffness: 400, damping: 25 }}
-      className="group bg-brand-card/40 backdrop-blur-md border border-brand-border/40 hover:border-brand-red/45 rounded-3xl overflow-hidden shadow-xl hover:shadow-brand-red/5 transition-colors transition-shadow duration-300 flex flex-col justify-between h-[400px]"
+      onClick={onSelect}
+      className="group bg-brand-card/40 backdrop-blur-md border border-brand-border/40 hover:border-brand-red/45 rounded-3xl overflow-hidden shadow-xl hover:shadow-brand-red/5 transition-colors transition-shadow duration-300 flex flex-col justify-between h-[400px] cursor-pointer"
     >
       {/* Premium Visual Header */}
       <div className="relative h-44 bg-gradient-to-tr from-zinc-950 to-brand-border/30 flex items-center justify-center border-b border-brand-border/30 overflow-hidden">
@@ -82,7 +83,10 @@ function VehicleCard({ vehicle, onPurchase, isPurchasing }) {
 
           <motion.button
             whileTap={{ scale: 0.96 }}
-            onClick={() => onPurchase(_id)}
+            onClick={(e) => {
+              e.stopPropagation();
+              onPurchase(_id);
+            }}
             disabled={isOutOfStock || isPurchasing}
             className={`px-4 py-2.5 rounded-xl text-[10px] font-bold tracking-widest uppercase transition-all duration-300 flex items-center justify-center gap-1.5 cursor-pointer ${
               isOutOfStock
