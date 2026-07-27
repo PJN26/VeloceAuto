@@ -67,9 +67,9 @@ const seedVehicles = async () => {
 
     // Seeding vehicles
     const dummyVehicles = [
-      // ----------------------------------------------------
-      // TARGET OUT-OF-STOCK VEHICLE 1: Porsche 911 GT3 RS
-      // ----------------------------------------------------
+      // ====================================================
+      // 1. Porsche 911 GT3 RS (Sports Car, $223,800)
+      // ====================================================
       {
         make: 'Porsche',
         model: '911 GT3 RS',
@@ -85,11 +85,10 @@ const seedVehicles = async () => {
         status: 'available',
         description: 'Track-focused aerodynamic performance sportscar. 4.0L naturally-aspirated flat-six engine revving to 9,000 rpm.',
         image: 'https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=800&auto=format&fit=crop',
-        quantity: 0, // SOLD OUT!
+        quantity: 0, // Out of stock
         createdBy: admin._id,
         dealership: seededDealerships[0]._id, // Detroit
       },
-      // Alternate Same Vehicle 1: Dearborn (Close)
       {
         make: 'Porsche',
         model: '911 GT3 RS',
@@ -105,31 +104,10 @@ const seedVehicles = async () => {
         status: 'available',
         description: 'Track-focused aerodynamic performance sportscar. Located at Dearborn outlet.',
         image: 'https://images.unsplash.com/photo-1614162692292-7ac56d7f7f1e?w=800&auto=format&fit=crop',
-        quantity: 2, // In stock
+        quantity: 2,
         createdBy: admin._id,
         dealership: seededDealerships[1]._id, // Dearborn
       },
-      // Alternate Same Vehicle 2: Ann Arbor (Far)
-      {
-        make: 'Porsche',
-        model: '911 GT3 RS',
-        category: 'Sports Car',
-        year: 2023,
-        vin: 'WP0GT3RS911FAR0002',
-        color: 'Guards Red',
-        price: 221000,
-        mileage: 430,
-        fuelType: 'Gasoline',
-        transmission: 'PDK Automatic',
-        bodyType: 'Coupe',
-        status: 'available',
-        description: 'Track-focused aerodynamic performance sportscar. Located at Ann Arbor outlet.',
-        image: 'https://images.unsplash.com/photo-1614162692292-7ac56d7f7f1e?w=800&auto=format&fit=crop',
-        quantity: 1, // In stock
-        createdBy: admin._id,
-        dealership: seededDealerships[2]._id, // Ann Arbor
-      },
-      // Similar Vehicle 1: Audi R8 V10 (Dearborn - Close)
       {
         make: 'Audi',
         model: 'R8 V10 Performance',
@@ -137,7 +115,7 @@ const seedVehicles = async () => {
         year: 2022,
         vin: 'WAU8V10AUDIR80001',
         color: 'Kemora Gray',
-        price: 196000, // within ±20% of 223800
+        price: 196000, // within ±20%
         mileage: 2500,
         fuelType: 'Gasoline',
         transmission: 'S-tronic Automatic',
@@ -149,30 +127,10 @@ const seedVehicles = async () => {
         createdBy: admin._id,
         dealership: seededDealerships[1]._id, // Dearborn
       },
-      // Similar Vehicle 2: Aston Martin Vantage (Ann Arbor - Far)
-      {
-        make: 'Aston Martin',
-        model: 'Vantage F1 Edition',
-        category: 'Sports Car',
-        year: 2023,
-        vin: 'SCFVTG2023F1EDITION',
-        color: 'Aston Martin Racing Green',
-        price: 182000, // within ±20% of 223800
-        mileage: 800,
-        fuelType: 'Gasoline',
-        transmission: 'Automatic',
-        bodyType: 'Coupe',
-        status: 'available',
-        description: 'A track-biased variant of the British sportscar celebrating Aston Martin\'s return to Formula 1.',
-        image: 'https://images.unsplash.com/photo-1606016159991-dfe4f2746ad5?w=800&auto=format&fit=crop',
-        quantity: 1,
-        createdBy: admin._id,
-        dealership: seededDealerships[2]._id, // Ann Arbor
-      },
 
-      // ----------------------------------------------------
-      // TARGET OUT-OF-STOCK VEHICLE 2: Land Rover Range Rover
-      // ----------------------------------------------------
+      // ====================================================
+      // 2. Land Rover Range Rover Sport (SUV, $105,000)
+      // ====================================================
       {
         make: 'Land Rover',
         model: 'Range Rover Sport',
@@ -188,11 +146,10 @@ const seedVehicles = async () => {
         status: 'available',
         description: 'Dynamic luxury SUV with premium leather seats, Meridian surround sound, and adaptive off-road air suspension.',
         image: 'https://images.unsplash.com/photo-1508974239320-0a029497e820?w=800&auto=format&fit=crop',
-        quantity: 0, // SOLD OUT!
+        quantity: 0, // Out of stock
         createdBy: admin._id,
         dealership: seededDealerships[0]._id, // Detroit
       },
-      // Same Vehicle alternate: Dearborn (Close)
       {
         make: 'Land Rover',
         model: 'Range Rover Sport',
@@ -212,7 +169,6 @@ const seedVehicles = async () => {
         createdBy: admin._id,
         dealership: seededDealerships[1]._id, // Dearborn
       },
-      // Similar Vehicle: Audi Q8 SUV (Dearborn - Close)
       {
         make: 'Audi',
         model: 'Q8 S-line',
@@ -220,7 +176,7 @@ const seedVehicles = async () => {
         year: 2023,
         vin: 'WAUQ8SUV2023SLINE',
         color: 'Glacier White',
-        price: 94000, // within ±20% of 105000
+        price: 94000, // within ±20%
         mileage: 1200,
         fuelType: 'Gasoline',
         transmission: 'Automatic',
@@ -233,9 +189,9 @@ const seedVehicles = async () => {
         dealership: seededDealerships[1]._id, // Dearborn
       },
 
-      // ----------------------------------------------------
-      // IN-STOCK VEHICLE: Tesla Model S Plaid (Downtown Showroom)
-      // ----------------------------------------------------
+      // ====================================================
+      // 3. Tesla Model S Plaid (Sedan, $89,990)
+      // ====================================================
       {
         make: 'Tesla',
         model: 'Model S Plaid',
@@ -251,9 +207,169 @@ const seedVehicles = async () => {
         status: 'available',
         description: 'Ultra-high performance electric sedan with tri-motor AWD, generating 1,020 horsepower. 0-60 mph in 1.99s.',
         image: 'https://images.unsplash.com/photo-1617788138017-80ad40651399?w=800&auto=format&fit=crop',
-        quantity: 3, // In stock, no recommendation section will display
+        quantity: 3, // In stock
         createdBy: admin._id,
         dealership: seededDealerships[0]._id, // Detroit
+      },
+      {
+        make: 'Tesla',
+        model: 'Model S Plaid',
+        category: 'Sedan',
+        year: 2024,
+        vin: 'TSLASPLAID2024CLOSE',
+        color: 'Red Multi-Coat',
+        price: 91000,
+        mileage: 200,
+        fuelType: 'Electric',
+        transmission: 'Automatic',
+        bodyType: 'Sedan',
+        status: 'available',
+        description: 'Tesla Model S Plaid at Dearborn dealership.',
+        image: 'https://images.unsplash.com/photo-1617788138017-80ad40651399?w=800&auto=format&fit=crop',
+        quantity: 1,
+        createdBy: admin._id,
+        dealership: seededDealerships[1]._id, // Dearborn
+      },
+      {
+        make: 'Lucid',
+        model: 'Air Touring',
+        category: 'Sedan',
+        year: 2023,
+        vin: 'LUCIDAIRTOURING001',
+        color: 'Stellar White',
+        price: 82000, // within ±20%
+        mileage: 400,
+        fuelType: 'Electric',
+        transmission: 'Automatic',
+        bodyType: 'Sedan',
+        status: 'available',
+        description: 'Sleek luxury EV sedan with incredible legroom, high range and premium glass canopy interior.',
+        image: 'https://images.unsplash.com/photo-1619767886558-efdc259cde1a?w=800&auto=format&fit=crop',
+        quantity: 2,
+        createdBy: admin._id,
+        dealership: seededDealerships[2]._id, // Ann Arbor
+      },
+
+      // ====================================================
+      // 4. Ford Mustang Shelby GT500 (Muscle Car, $79,400)
+      // ====================================================
+      {
+        make: 'Ford',
+        model: 'Mustang Shelby GT500',
+        category: 'Muscle Car',
+        year: 2022,
+        vin: '1FAShelbyGT500M22',
+        color: 'Rapid Red',
+        price: 79400,
+        mileage: 1800,
+        fuelType: 'Gasoline',
+        transmission: 'Dual-Clutch Automatic',
+        bodyType: 'Coupe',
+        status: 'available',
+        description: 'Supercharged 5.2L V8 engine producing 760 horsepower. A legendary modern muscle car with track handling packages.',
+        image: 'https://hips.hearstapps.com/hmg-prod/images/2026-mustang-fx-package-08-6843458fa0215.jpg?crop=0.681xw:0.575xh;0.140xw,0.275xh&resize=1200:*',
+        quantity: 1, // In stock (1 purchase away from recommendation)
+        createdBy: admin._id,
+        dealership: seededDealerships[0]._id, // Detroit
+      },
+      {
+        make: 'Ford',
+        model: 'Mustang Shelby GT500',
+        category: 'Muscle Car',
+        year: 2022,
+        vin: '1FAShelbyGT500M22CLOSE',
+        color: 'Shadow Black',
+        price: 81000,
+        mileage: 950,
+        fuelType: 'Gasoline',
+        transmission: 'Dual-Clutch Automatic',
+        bodyType: 'Coupe',
+        status: 'available',
+        description: 'Shelby GT500 at Dearborn dealership.',
+        image: 'https://hips.hearstapps.com/hmg-prod/images/2026-mustang-fx-package-08-6843458fa0215.jpg?crop=0.681xw:0.575xh;0.140xw,0.275xh&resize=1200:*',
+        quantity: 2,
+        createdBy: admin._id,
+        dealership: seededDealerships[1]._id, // Dearborn
+      },
+      {
+        make: 'Dodge',
+        model: 'Challenger SRT Hellcat',
+        category: 'Muscle Car',
+        year: 2023,
+        vin: '2C3CDZF9DODGEHCAT1',
+        color: 'Plum Crazy',
+        price: 74000, // within ±20%
+        mileage: 50,
+        fuelType: 'Gasoline',
+        transmission: 'Automatic',
+        bodyType: 'Coupe',
+        status: 'available',
+        description: 'Supercharged 6.2L HEMI V8 engine pushing out 717 horsepower. Ultimate straight-line speed champion.',
+        image: 'https://images.unsplash.com/photo-1612461771146-59918663ccb0?w=800&auto=format&fit=crop',
+        quantity: 1,
+        createdBy: admin._id,
+        dealership: seededDealerships[2]._id, // Ann Arbor
+      },
+
+      // ====================================================
+      // 5. BMW M4 Competition (Coupe, $86,300)
+      // ====================================================
+      {
+        make: 'BMW',
+        model: 'M4 Competition',
+        category: 'Coupe',
+        year: 2024,
+        vin: 'WBA53AZ024BMWM4CP',
+        color: 'Isle of Man Green',
+        price: 86300,
+        mileage: 50,
+        fuelType: 'Gasoline',
+        transmission: '8-Speed Automatic',
+        bodyType: 'Coupe',
+        status: 'available',
+        description: 'Twin-turbo inline-six engine producing 503 horsepower. High performance luxury coupe with M xDrive AWD.',
+        image: 'https://images.unsplash.com/photo-1617814076367-b759c7d7e738?w=800&auto=format&fit=crop',
+        quantity: 0, // Out of stock
+        createdBy: admin._id,
+        dealership: seededDealerships[0]._id, // Detroit
+      },
+      {
+        make: 'BMW',
+        model: 'M4 Competition',
+        category: 'Coupe',
+        year: 2024,
+        vin: 'WBA53AZ024BMWM4CPCLOSE',
+        color: 'Alpine White',
+        price: 87500,
+        mileage: 10,
+        fuelType: 'Gasoline',
+        transmission: '8-Speed Automatic',
+        bodyType: 'Coupe',
+        status: 'available',
+        description: 'BMW M4 Competition at Dearborn dealership.',
+        image: 'https://images.unsplash.com/photo-1617814076367-b759c7d7e738?w=800&auto=format&fit=crop',
+        quantity: 2,
+        createdBy: admin._id,
+        dealership: seededDealerships[1]._id, // Dearborn
+      },
+      {
+        make: 'Mercedes-Benz',
+        model: 'AMG C63 S Coupe',
+        category: 'Coupe',
+        year: 2023,
+        vin: '55AMGCOUPEMERC63SC',
+        color: 'Graphite Grey Magno',
+        price: 81000, // within ±20%
+        mileage: 3000,
+        fuelType: 'Gasoline',
+        transmission: '9-speed Automatic',
+        bodyType: 'Coupe',
+        status: 'available',
+        description: 'Handcrafted AMG 4.0L V8 Biturbo engine delivering 503 hp. Elegant styling and aggressive muscle sound.',
+        image: 'https://images.unsplash.com/photo-1618843479313-40f8afb4b4d8?w=800&auto=format&fit=crop',
+        quantity: 3,
+        createdBy: admin._id,
+        dealership: seededDealerships[2]._id, // Ann Arbor
       },
     ];
 
