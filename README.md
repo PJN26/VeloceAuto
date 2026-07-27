@@ -686,4 +686,21 @@ To handle out-of-stock scenarios gracefully, Sprint 15 introduces a Nearby Recom
 3. **Similar Cars**: Same category (e.g. SUV, Sedan), different dealership, `quantity > 0`, price within `±20%` of the target vehicle's price, and excluding vehicles already recommended in `sameCars`.
 4. **Geographic Proximity Sorting**: Proximity sorting uses the **Haversine Formula** to compute the great-circle distance (in kilometers) between dealership latitude and longitude coordinates. Alternatives are sorted from closest to farthest.
 
+---
+
+## 30. Feature Expansion 1: Nearby Dealership Experience (Sprint 16)
+
+Sprint 16 integrates the nearby dealership recommendations directly into the client user experience. If a vehicle is sold out (`quantity === 0`), shoppers are presented with nearby options to prevent dead ends in the purchasing funnel.
+
+### UI Integration & Components
+1. **Details Modal Overlay** (`VehicleDetailsModal.jsx`): Shows comprehensive specs sheet (transmission, VIN, mileage, fuel type, etc.) and embeds the `NearbyRecommendations` sub-view.
+2. **Nearby Recommendations View** (`NearbyRecommendations.jsx`):
+   - Only initiates queries when the viewed car has `quantity === 0`.
+   - Organizes suggestions into two distinct sections: **Same Vehicle Available Nearby** and **Similar Vehicles You May Like**.
+   - **Loading State**: Displays placeholder loading card skeletons to prevent content shifting.
+   - **Empty State**: Renders a friendly illustration panel and message if no nearby options are returned.
+   - **Error State**: Gracefully displays a fallback message in case of fetch issues without affecting page stability.
+   - **Theme & Styles**: Supports responsive grids and automatic Dark/Light mode theme syncing using CSS design variables.
+
+
 

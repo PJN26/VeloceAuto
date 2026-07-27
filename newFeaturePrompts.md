@@ -706,3 +706,408 @@ Return:
 
 Stop after Sprint 15.
 
+---
+
+# =====================================================
+# FEATURE EXPANSION 1
+# SPRINT 16 — NEARBY DEALERSHIP EXPERIENCE
+# =====================================================
+
+PROJECT
+
+VeloceAuto - Car Dealership Inventory System
+
+========================================================
+BACKGROUND
+========================================================
+
+Sprint 15 implemented the backend recommendation engine.
+
+Vehicles now support nearby recommendations through:
+
+GET /api/vehicles/:id/nearby
+
+This sprint integrates the frontend experience described in the feature specification.
+
+No backend recommendation logic should be modified unless necessary to fix defects.
+
+========================================================
+OBJECTIVE
+========================================================
+
+When a shopper views an OUT OF STOCK vehicle, present nearby dealerships that have the same vehicle or a similar vehicle available.
+
+The UI should help the shopper continue their journey instead of reaching a dead end.
+
+========================================================
+FEATURE REQUIREMENTS
+========================================================
+
+Display recommendations ONLY when
+
+vehicle.quantity === 0
+
+If the vehicle is available
+
+Do NOT display the recommendation section.
+
+========================================================
+API INTEGRATION
+========================================================
+
+Consume
+
+GET /api/vehicles/:id/nearby
+
+Handle:
+
+- Loading
+- Success
+- Empty response
+- Error state
+
+Reuse the existing API service architecture.
+
+========================================================
+UI SECTION
+========================================================
+
+Create a new section titled:
+
+Available Nearby
+
+Place it directly below the vehicle details or purchase area.
+
+Maintain the existing design system.
+
+Support both Dark Mode and Light Mode.
+
+========================================================
+DISPLAY ORDER
+========================================================
+
+Display:
+
+1.
+
+Same Vehicle
+
+(first)
+
+2.
+
+Similar Vehicles
+
+(second)
+
+Separate them visually.
+
+Suggested headings:
+
+Same Vehicle Available Nearby
+
+Similar Vehicles You May Like
+
+Do NOT mix the two groups together.
+
+========================================================
+RECOMMENDATION CARD
+========================================================
+
+Each recommendation should display:
+
+Vehicle
+
+- Image
+- Make
+- Model
+- Category
+- Price
+
+Dealership
+
+- Name
+- Address
+- City
+- Phone
+
+Distance
+
+Distance
+
+Display:
+
+X km away
+
+Use the distance returned by the backend.
+
+Do NOT recalculate distance in the frontend.
+
+========================================================
+EMPTY STATE
+========================================================
+
+If no recommendations exist
+
+Display a friendly message.
+
+Example:
+
+No nearby dealerships currently have this vehicle or a similar one in stock.
+
+Use an attractive empty-state illustration or icon if appropriate.
+
+========================================================
+LOADING STATE
+========================================================
+
+While fetching recommendations
+
+Display skeleton loaders.
+
+Do not leave blank space.
+
+========================================================
+ERROR STATE
+========================================================
+
+If the request fails
+
+Display a friendly message.
+
+Do not break the page.
+
+========================================================
+RESPONSIVENESS
+========================================================
+
+Desktop
+
+Two-column recommendation cards where appropriate.
+
+Tablet
+
+Adaptive layout.
+
+Mobile
+
+Single-column cards.
+
+No horizontal scrolling.
+
+========================================================
+DESIGN
+========================================================
+
+Follow the existing premium dealership design.
+
+Reuse:
+
+Buttons
+
+Cards
+
+Typography
+
+Spacing
+
+Animations
+
+Dark/Light Theme
+
+Use subtle Framer Motion animations.
+
+Examples:
+
+Fade In
+
+Slide Up
+
+Hover Elevation
+
+========================================================
+ACCESSIBILITY
+========================================================
+
+Maintain:
+
+ARIA labels
+
+Keyboard navigation
+
+Focus indicators
+
+Semantic HTML
+
+Color contrast
+
+========================================================
+TESTING
+========================================================
+
+Add frontend tests where applicable.
+
+Verify:
+
+✓ recommendations shown only for out-of-stock vehicles
+
+✓ same vehicles appear first
+
+✓ similar vehicles appear second
+
+✓ loading state
+
+✓ empty state
+
+✓ error state
+
+✓ responsive rendering
+
+All existing frontend tests must continue passing.
+
+========================================================
+BACKWARD COMPATIBILITY
+========================================================
+
+Do NOT modify:
+
+Authentication
+
+Purchase Flow
+
+Search
+
+Dashboard
+
+Admin Features
+
+Image Upload
+
+Backend Recommendation Logic
+
+========================================================
+CODE QUALITY
+========================================================
+
+Reuse existing components.
+
+Extract reusable recommendation components where appropriate.
+
+Avoid duplicated UI.
+
+========================================================
+GIT CHECKPOINTS
+========================================================
+
+Checkpoint 1
+
+test: add nearby recommendation frontend tests
+
+--------------------------------------------------------
+
+Checkpoint 2
+
+feat: integrate nearby recommendation API
+
+--------------------------------------------------------
+
+Checkpoint 3
+
+feat: implement recommendation cards and states
+
+--------------------------------------------------------
+
+Checkpoint 4
+
+refactor: improve recommendation UI components
+
+--------------------------------------------------------
+
+Checkpoint 5
+
+docs: document nearby dealership feature
+
+Each commit must include:
+
+- Meaningful commit body
+- AI usage disclosure
+- Co-authored-by: ChatGPT <AI@users.noreply.github.com>
+
+========================================================
+DOCUMENTATION
+========================================================
+
+Update README.md
+
+Add:
+
+Nearby Dealership Experience
+
+Recommendation UI
+
+Loading / Empty / Error States
+
+Append this sprint prompt to:
+
+PROMPTS.md
+
+Append this sprint prompt to:
+
+newFeaturePrompts.md
+
+Never overwrite either file.
+
+========================================================
+QUALITY REVIEW
+========================================================
+
+Before completing:
+
+Run tests
+
+Run lint
+
+Verify recommendation flow
+
+Verify existing purchase flow
+
+Verify vehicle search
+
+Verify admin features
+
+Verify image upload
+
+Verify responsiveness
+
+Verify dark mode
+
+Verify light mode
+
+Remove:
+
+console.log
+
+TODO
+
+FIXME
+
+========================================================
+SPRINT SUMMARY
+========================================================
+
+Return:
+
+1. Frontend Changes
+2. API Integration
+3. Recommendation Components
+4. Loading / Empty / Error States
+5. Tests Added
+6. Responsive Improvements
+7. Accessibility Improvements
+8. Build Status
+9. Files Modified
+10. Git History
+
+Stop after Sprint 16.
+
+
