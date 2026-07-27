@@ -1,6 +1,7 @@
 const mongoose = require('mongoose');
 const vehicleRepository = require('../repositories/VehicleRepository');
 const { uploadToCloudinary } = require('../utils/cloudinary');
+const { calculateHaversineDistance } = require('../utils/geo');
 
 class VehicleService {
   /**
@@ -237,6 +238,110 @@ class VehicleService {
     await this.getVehicleById(id);
     const updatedVehicle = await vehicleRepository.incrementQuantity(id, quantity);
     return updatedVehicle;
+  }
+
+  /**
+   * Get nearby recommendations for an out-of-stock vehicle.
+   * @param {string} id - The vehicle ID.
+   * @returns {Promise<Object>} Recommendations payload.
+   */
+  async getNearbyRecommendations(id) {
+    const vehicle = await this.getVehicleById(id);
+
+    if (vehicle.quantity > 0) {
+      return {
+        sameCars: [],
+        similarCars: [],
+      };
+    }
+
+    const currentDealershipId = vehicle.dealership ? vehicle.dealership._id.toString() : null;
+
+    const sameFilters = {
+      make: vehicle.make,
+      model: vehicle.model,
+      quantity: { $gt: 0 },
+    };
+    if (currentDealershipId) {
+      sameFilters.dealership = { $ne: vehicle.dealership._id };
+    }
+    const sameCandidates = await vehicleRepository.find(sameFilters, { limit: 100 });
+
+    const minPrice = vehicle.price * 0.8;
+    const maxPrice = vehicle.price * 1.2;
+    const similarFilters = {
+      category: vehicle.category,
+      quantity: { $gt: 0 },
+      price: { $gte: minPrice, $lte: maxPrice },
+    };
+    if (currentDealershipId) {
+      similarFilters.dealership = { $ne: vehicle.dealership._id };
+    }
+    const similarCandidates = await vehicleRepository.find(similarFilters, { limit: 100 });
+
+    const sameIds = new Set(sameCandidates.map((c) => c._id.toString()));
+    const filteredSimilarCandidates = similarCandidates.filter((c) => !sameIds.has(c._id.toString()));
+
+    const formatRecommendation = (recVehicle) => {
+      let distance = 0;
+      if (vehicle.dealership && recVehicle.dealership) {
+        distance = calculateHaversineDistance(
+          vehicle.dealership.latitude,
+          vehicle.dealership.longitude,
+          recVehicle.dealership.latitude,
+          recVehicle.dealership.longitude
+        );
+      }
+      return {
+        vehicle: {
+          _id: recVehicle._id,
+          make: recVehicle.make,
+          model: recVehicle.model,
+          category: recVehicle.category,
+          year: recVehicle.year,
+          vin: recVehicle.vin,
+          color: recVehicle.color,
+          price: recVehicle.price,
+          mileage: recVehicle.mileage,
+          fuelType: recVehicle.fuelType,
+          transmission: recVehicle.transmission,
+          bodyType: recVehicle.bodyType,
+          status: recVehicle.status,
+          description: recVehicle.description,
+          image: recVehicle.image,
+          images: recVehicle.images,
+          quantity: recVehicle.quantity,
+          createdAt: recVehicle.createdAt,
+          updatedAt: recVehicle.updatedAt,
+        },
+        dealership: recVehicle.dealership
+          ? {
+              _id: recVehicle.dealership._id,
+              name: recVehicle.dealership.name,
+              address: recVehicle.dealership.address,
+              city: recVehicle.dealership.city,
+              state: recVehicle.dealership.state,
+              country: recVehicle.dealership.country,
+              phone: recVehicle.dealership.phone,
+              email: recVehicle.dealership.email,
+              latitude: recVehicle.dealership.latitude,
+              longitude: recVehicle.dealership.longitude,
+            }
+          : null,
+        distance,
+      };
+    };
+
+    const sameCars = sameCandidates.map(formatRecommendation);
+    const similarCars = filteredSimilarCandidates.map(formatRecommendation);
+
+    sameCars.sort((a, b) => a.distance - b.distance);
+    similarCars.sort((a, b) => a.distance - b.distance);
+
+    return {
+      sameCars,
+      similarCars,
+    };
   }
 }
 

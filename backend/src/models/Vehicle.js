@@ -1,4 +1,5 @@
 const mongoose = require('mongoose');
+require('./Dealership');
 
 const vehicleSchema = new mongoose.Schema(
   {
