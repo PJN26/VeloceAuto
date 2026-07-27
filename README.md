@@ -609,3 +609,40 @@ A premium UI overhaul has been implemented using **Tailwind CSS v4** and **Frame
 2. **Dynamic Hero Banner**: Interactive automotive landing graphic with overlay typography, animated call-to-actions, and scroll-to-catalog transitions.
 3. **Structured Footer**: A comprehensive four-column brand index showing corporate details, support hour tables, and legal/privacy routes.
 4. **Framer Motion Transitions**: Smooth entry fade-ins and scale animations applied on page layouts and vehicle catalogs.
+
+---
+
+## 28. Feature Expansion 1: Dealership Foundation (Sprint 14)
+
+This sprint expands the VeloceAuto backend architecture to support multiple dealership locations, serving as the basis for future nearby vehicle recommendation logic.
+
+### Database Relationship
+A new one-to-many relationship links `Dealership` and `Vehicle` models.
+- **Dealership Model**: Stores metadata including `name`, `address`, `city`, `state`, `country`, `phone`, optional `email`, `latitude`, and `longitude`.
+- **Vehicle Model**: Features an optional `dealership` field referencing the `Dealership` collection.
+
+```text
++--------------+               +---------------+
+|  Dealership  | 1 --------- * |    Vehicle    |
++--------------+               +---------------+
+| _id          |               | _id           |
+| name         |               | make          |
+| address      |               | model         |
+| city         |               | year          |
+| state        |               | price         |
+| country      |               | quantity      |
+| phone        |               | dealership    | (Optional ObjectId ref)
+| email        |               +---------------+
+| latitude     |
+| longitude    |
++--------------+
+```
+
+### Architecture Changes
+Following Clean Architecture and SOLID design patterns:
+1. **Model Layer**: `backend/src/models/Dealership.js` maps the MongoDB collection.
+2. **Validator Layer**: `backend/src/validators/dealershipValidators.js` uses Joi to validate dealership attributes (ensuring latitude is inside `[-90, 90]` and longitude is inside `[-180, 180]`).
+3. **Repository Layer**: `backend/src/repositories/DealershipRepository.js` abstracts direct database queries.
+4. **Service Layer**: `backend/src/services/DealershipService.js` handles business coordination and schema validation validation.
+5. **Relationship Hooking**: `vehicleValidators.js` validates optional dealership fields, and `VehicleRepository.js` populates the dealership reference in query operations.
+
