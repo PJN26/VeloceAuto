@@ -93,17 +93,15 @@ describe('NearbyRecommendations Component', () => {
     expect(screen.getByText('Similar Vehicles You May Like')).toBeInTheDocument();
 
     // Verify same vehicle fields are populated
-    expect(screen.getByText('Ford')).toBeInTheDocument();
-    expect(screen.getByText('Explorer')).toBeInTheDocument();
+    expect(screen.getByText(/Ford\s+Explorer/i)).toBeInTheDocument();
     expect(screen.getByText('Ford Dearborn')).toBeInTheDocument();
-    expect(screen.getByText('Dearborn')).toBeInTheDocument();
+    expect(screen.getByText(/📍.*Dearborn/i)).toBeInTheDocument();
     expect(screen.getByText('11.2 km away')).toBeInTheDocument();
 
     // Verify similar vehicle fields are populated
-    expect(screen.getByText('Jeep')).toBeInTheDocument();
-    expect(screen.getByText('Grand Cherokee')).toBeInTheDocument();
+    expect(screen.getByText(/Jeep\s+Grand\s+Cherokee/i)).toBeInTheDocument();
     expect(screen.getByText('Jeep Detroit')).toBeInTheDocument();
-    expect(screen.getByText('Detroit')).toBeInTheDocument();
+    expect(screen.getByText(/📍.*Detroit/i)).toBeInTheDocument();
     expect(screen.getByText('24.5 km away')).toBeInTheDocument();
   });
 
