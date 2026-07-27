@@ -48,6 +48,13 @@ router.get(
 
 router.get('/:id', authenticateUser, vehicleController.getById);
 
+router.get(
+  '/:id/nearby',
+  authenticateUser,
+  validate({ params: idParamSchema }),
+  vehicleController.getNearbyRecommendations
+);
+
 router.put(
   '/:id',
   authenticateUser,
