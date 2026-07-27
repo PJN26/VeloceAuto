@@ -305,7 +305,7 @@ const seedVehicles = async () => {
         bodyType: 'Coupe',
         status: 'available',
         description: 'Supercharged 6.2L HEMI V8 engine pushing out 717 horsepower. Ultimate straight-line speed champion.',
-        image: 'https://images.unsplash.com/photo-1612461771146-59918663ccb0?w=800&auto=format&fit=crop',
+        image: 'https://hips.hearstapps.com/hmg-prod/images/2019-dodge-challenger-srt-hellcat-redeye-comparison-104-1581425446.jpg?crop=0.658xw:0.555xh;0.0896xw,0.293xh&resize=1200:*',
         quantity: 1,
         createdBy: admin._id,
         dealership: seededDealerships[2]._id, // Ann Arbor

@@ -1,8 +1,40 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import NearbyRecommendations from './NearbyRecommendations';
+import api from '../../services/api';
 
 function VehicleDetailsModal({ vehicle, onClose, onPurchase, isPurchasing }) {
+  const isOutOfStock = vehicle ? vehicle.quantity === 0 : false;
+  const [hasNearbyStores, setHasNearbyStores] = useState(false);
+
+  useEffect(() => {
+    if (!vehicle || !isOutOfStock) {
+      setHasNearbyStores(false);
+      return;
+    }
+    let isMounted = true;
+    api.get(`/vehicles/${vehicle._id}/nearby`)
+      .then((response) => {
+        if (isMounted && response.data?.success) {
+          const { sameCars = [], similarCars = [] } = response.data.data;
+          if (sameCars.length > 0 || similarCars.length > 0) {
+            setHasNearbyStores(true);
+          }
+        }
+      })
+      .catch(() => {});
+    return () => {
+      isMounted = false;
+    };
+  }, [vehicle, isOutOfStock]);
+
+  const scrollToRecommendations = () => {
+    const element = document.getElementById('available-nearby');
+    if (element) {
+      element.scrollIntoView({ behavior: 'smooth' });
+    }
+  };
+
   if (!vehicle) return null;
 
   const {
@@ -22,8 +54,6 @@ function VehicleDetailsModal({ vehicle, onClose, onPurchase, isPurchasing }) {
     bodyType,
     description,
   } = vehicle;
-
-  const isOutOfStock = quantity === 0;
 
   return (
     <AnimatePresence>
@@ -171,11 +201,19 @@ function VehicleDetailsModal({ vehicle, onClose, onPurchase, isPurchasing }) {
               <div className="mt-8 border-t border-brand-border/30 pt-6">
                 <motion.button
                   whileTap={{ scale: 0.98 }}
-                  onClick={() => onPurchase(_id)}
-                  disabled={isOutOfStock || isPurchasing}
+                  onClick={() => {
+                    if (isOutOfStock && hasNearbyStores) {
+                      scrollToRecommendations();
+                    } else {
+                      onPurchase(_id);
+                    }
+                  }}
+                  disabled={(isOutOfStock && !hasNearbyStores) || isPurchasing}
                   className={`w-full py-4 rounded-xl text-xs font-bold tracking-widest uppercase transition-all duration-300 flex items-center justify-center gap-2 cursor-pointer ${
                     isOutOfStock
-                      ? 'bg-brand-card border border-brand-border/60 text-brand-text-muted/40 cursor-not-allowed'
+                      ? hasNearbyStores
+                        ? 'bg-brand-red text-white hover:bg-red-600 shadow-xl shadow-brand-red/10 hover:shadow-brand-red/30'
+                        : 'bg-brand-card border border-brand-border/60 text-brand-text-muted/40 cursor-not-allowed'
                       : 'bg-brand-red text-white hover:bg-red-600 shadow-xl shadow-brand-red/10 hover:shadow-brand-red/30'
                   }`}
                 >
@@ -203,7 +241,7 @@ function VehicleDetailsModal({ vehicle, onClose, onPurchase, isPurchasing }) {
                       Processing Purchase...
                     </>
                   ) : isOutOfStock ? (
-                    'Sold Out'
+                    hasNearbyStores ? 'View Nearby Availability stores' : 'Sold Out'
                   ) : (
                     <>
                       <svg
@@ -228,7 +266,9 @@ function VehicleDetailsModal({ vehicle, onClose, onPurchase, isPurchasing }) {
           </div>
 
           {/* Embedded Available Nearby recommendations below details / purchase area */}
-          <NearbyRecommendations vehicleId={_id} vehicleQuantity={quantity} />
+          <div id="available-nearby">
+            <NearbyRecommendations vehicleId={_id} vehicleQuantity={quantity} />
+          </div>
         </motion.div>
       </div>
     </AnimatePresence>

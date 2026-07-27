@@ -1,9 +1,34 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
+import api from '../../services/api';
 
 function VehicleCard({ vehicle, onPurchase, isPurchasing, onSelect }) {
   const { _id, make, model, category, price, quantity, year, image } = vehicle;
   const isOutOfStock = quantity === 0;
+  const [hasNearbyStores, setHasNearbyStores] = useState(false);
+
+  useEffect(() => {
+    if (!isOutOfStock) {
+      setHasNearbyStores(false);
+      return;
+    }
+    let isMounted = true;
+    api.get(`/vehicles/${_id}/nearby`)
+      .then((response) => {
+        if (isMounted && response.data?.success) {
+          const { sameCars = [], similarCars = [] } = response.data.data;
+          if (sameCars.length > 0 || similarCars.length > 0) {
+            setHasNearbyStores(true);
+          }
+        }
+      })
+      .catch(() => {
+        // Silently fail
+      });
+    return () => {
+      isMounted = false;
+    };
+  }, [_id, isOutOfStock]);
 
   return (
     <motion.div
@@ -85,12 +110,18 @@ function VehicleCard({ vehicle, onPurchase, isPurchasing, onSelect }) {
             whileTap={{ scale: 0.96 }}
             onClick={(e) => {
               e.stopPropagation();
-              onPurchase(_id);
+              if (isOutOfStock && hasNearbyStores) {
+                onSelect();
+              } else {
+                onPurchase(_id);
+              }
             }}
-            disabled={isOutOfStock || isPurchasing}
+            disabled={(isOutOfStock && !hasNearbyStores) || isPurchasing}
             className={`px-4 py-2.5 rounded-xl text-[10px] font-bold tracking-widest uppercase transition-all duration-300 flex items-center justify-center gap-1.5 cursor-pointer ${
               isOutOfStock
-                ? 'bg-brand-surface border border-brand-border/40 text-brand-text-muted/40 cursor-not-allowed'
+                ? hasNearbyStores
+                  ? 'bg-brand-red text-white hover:bg-red-600 shadow-lg shadow-brand-red/15 hover:shadow-brand-red/35'
+                  : 'bg-brand-surface border border-brand-border/40 text-brand-text-muted/40 cursor-not-allowed'
                 : 'bg-brand-red text-white hover:bg-red-600 shadow-lg shadow-brand-red/15 hover:shadow-brand-red/35'
             }`}
           >
@@ -118,7 +149,7 @@ function VehicleCard({ vehicle, onPurchase, isPurchasing, onSelect }) {
                 Processing
               </>
             ) : isOutOfStock ? (
-              'Sold Out'
+              hasNearbyStores ? 'View Nearby Availability stores' : 'Sold Out'
             ) : (
               <>
                 <svg
