@@ -81,6 +81,10 @@ const vehicleSchema = new mongoose.Schema(
       default: 0,
       min: [0, 'Quantity cannot be negative'],
     },
+    dealership: {
+      type: mongoose.Schema.Types.ObjectId,
+      ref: 'Dealership',
+    },
   },
   {
     timestamps: true,
