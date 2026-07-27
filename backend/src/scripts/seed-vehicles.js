@@ -1,5 +1,6 @@
 const User = require('../models/User');
 const Vehicle = require('../models/Vehicle');
+const Dealership = require('../models/Dealership');
 const connectDB = require('../config/db');
 require('dotenv').config();
 
@@ -101,19 +102,56 @@ const seedVehicles = async () => {
       process.exit(1);
     }
 
+    // Clear existing dealerships
+    await Dealership.deleteMany({});
+    // eslint-disable-next-line no-console
+    console.log('Cleared existing dealerships.');
+
+    // Seed dummy dealerships
+    const dummyDealerships = [
+      {
+        name: 'Veloce Downtown Showroom',
+        address: '100 Speed Blvd',
+        city: 'Detroit',
+        state: 'MI',
+        country: 'USA',
+        phone: '313-555-0100',
+        email: 'downtown@veloce.com',
+        latitude: 42.3314,
+        longitude: -83.0458,
+      },
+      {
+        name: 'Veloce Westside Outlet',
+        address: '500 Galleria Parkway',
+        city: 'Detroit',
+        state: 'MI',
+        country: 'USA',
+        phone: '313-555-0200',
+        email: 'westside@veloce.com',
+        latitude: 42.3456,
+        longitude: -83.1234,
+      },
+    ];
+
+    const seededDealerships = await Dealership.insertMany(dummyDealerships);
+    // eslint-disable-next-line no-console
+    console.log('Seeded 2 dummy dealerships successfully!');
+
     // Clear existing vehicles to prevent duplication
     await Vehicle.deleteMany({});
     // eslint-disable-next-line no-console
     console.log('Cleared existing vehicles.');
 
-    const vehiclesToInsert = dummyVehicles.map(v => ({
+    const vehiclesToInsert = dummyVehicles.map((v, index) => ({
       ...v,
       createdBy: admin._id,
+      // Assign first 3 vehicles to Downtown, others to Westside
+      dealership: index < 3 ? seededDealerships[0]._id : seededDealerships[1]._id,
     }));
 
     await Vehicle.insertMany(vehiclesToInsert);
     // eslint-disable-next-line no-console
-    console.log('Seeded 5 dummy vehicles with high-quality images successfully!');
+    console.log('Seeded 5 dummy vehicles linked to dealerships successfully!');
     process.exit(0);
   } catch (error) {
     // eslint-disable-next-line no-console

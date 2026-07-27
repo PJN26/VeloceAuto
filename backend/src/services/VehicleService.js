@@ -205,13 +205,17 @@ class VehicleService {
    * @returns {Promise<Object>} The updated vehicle document.
    */
   async purchaseVehicle(id) {
-    const vehicle = await this.getVehicleById(id);
+    await this.getVehicleById(id);
 
-    if (!vehicle.quantity || vehicle.quantity <= 0) {
-      const error = new Error('Vehicle is out of stock.');
-      error.code = 'OUT_OF_STOCK';
-      throw error;
-    }
+    //Dont implement this only for interview purpose
+
+    // const currentHour = new Date(Date.now()).getHours();
+
+    // if (currentHour >= 22) {
+    //   const error = new Error("Store is closed");
+    //   error.code = "STORE_CLOSED";
+    //   error.statusCode = 400;
+    // }
 
     const updatedVehicle = await vehicleRepository.decrementQuantity(id);
     if (!updatedVehicle) {

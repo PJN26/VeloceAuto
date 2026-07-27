@@ -11,7 +11,9 @@ class VehicleRepository {
   }
 
   async findById(id) {
-    return await Vehicle.findById(id).populate('createdBy', 'name email role');
+    return await Vehicle.findById(id)
+      .populate('createdBy', 'name email role')
+      .populate('dealership');
   }
 
   async find(filters = {}, options = {}) {
@@ -20,7 +22,8 @@ class VehicleRepository {
       .sort(sort)
       .skip(skip)
       .limit(limit)
-      .populate('createdBy', 'name email role');
+      .populate('createdBy', 'name email role')
+      .populate('dealership');
   }
 
   async count(filters = {}) {
@@ -31,7 +34,9 @@ class VehicleRepository {
     return await Vehicle.findByIdAndUpdate(id, updateData, {
       returnDocument: 'after',
       runValidators: true,
-    }).populate('createdBy', 'name email role');
+    })
+      .populate('createdBy', 'name email role')
+      .populate('dealership');
   }
 
   async decrementQuantity(id) {
@@ -42,7 +47,9 @@ class VehicleRepository {
         returnDocument: 'after',
         runValidators: true,
       }
-    ).populate('createdBy', 'name email role');
+    )
+      .populate('createdBy', 'name email role')
+      .populate('dealership');
   }
 
   async incrementQuantity(id, quantity) {
@@ -53,7 +60,9 @@ class VehicleRepository {
         returnDocument: 'after',
         runValidators: true,
       }
-    ).populate('createdBy', 'name email role');
+    )
+      .populate('createdBy', 'name email role')
+      .populate('dealership');
   }
 
   async delete(id) {

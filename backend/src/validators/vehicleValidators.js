@@ -42,6 +42,9 @@ const createVehicleSchema = Joi.object({
   image: Joi.string().allow('', null).optional().messages({
     'string.base': 'Image must be a string',
   }),
+  dealership: Joi.string().regex(/^[0-9a-fA-F]{24}$/).optional().messages({
+    'string.pattern.base': 'Invalid dealership ID format',
+  }),
 }).unknown(true);
 
 const updateVehicleSchema = Joi.object({
@@ -80,6 +83,9 @@ const updateVehicleSchema = Joi.object({
   }),
   image: Joi.string().allow('', null).optional().messages({
     'string.base': 'Image must be a string',
+  }),
+  dealership: Joi.string().regex(/^[0-9a-fA-F]{24}$/).optional().messages({
+    'string.pattern.base': 'Invalid dealership ID format',
   }),
 }).unknown(true);
 
