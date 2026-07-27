@@ -68,6 +68,30 @@ class VehicleRepository {
   async delete(id) {
     return await Vehicle.findByIdAndDelete(id);
   }
+
+  async findSameVehicles(make, model, currentDealershipId) {
+    const filters = {
+      make,
+      model,
+      quantity: { $gt: 0 },
+    };
+    if (currentDealershipId) {
+      filters.dealership = { $ne: currentDealershipId };
+    }
+    return await this.find(filters, { limit: 100 });
+  }
+
+  async findSimilarVehicles(category, minPrice, maxPrice, currentDealershipId) {
+    const filters = {
+      category,
+      quantity: { $gt: 0 },
+      price: { $gte: minPrice, $lte: maxPrice },
+    };
+    if (currentDealershipId) {
+      filters.dealership = { $ne: currentDealershipId };
+    }
+    return await this.find(filters, { limit: 100 });
+  }
 }
 
 module.exports = new VehicleRepository();

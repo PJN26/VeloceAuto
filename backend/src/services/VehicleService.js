@@ -257,27 +257,20 @@ class VehicleService {
 
     const currentDealershipId = vehicle.dealership ? vehicle.dealership._id.toString() : null;
 
-    const sameFilters = {
-      make: vehicle.make,
-      model: vehicle.model,
-      quantity: { $gt: 0 },
-    };
-    if (currentDealershipId) {
-      sameFilters.dealership = { $ne: vehicle.dealership._id };
-    }
-    const sameCandidates = await vehicleRepository.find(sameFilters, { limit: 100 });
+    const sameCandidates = await vehicleRepository.findSameVehicles(
+      vehicle.make,
+      vehicle.model,
+      currentDealershipId ? vehicle.dealership._id : null
+    );
 
     const minPrice = vehicle.price * 0.8;
     const maxPrice = vehicle.price * 1.2;
-    const similarFilters = {
-      category: vehicle.category,
-      quantity: { $gt: 0 },
-      price: { $gte: minPrice, $lte: maxPrice },
-    };
-    if (currentDealershipId) {
-      similarFilters.dealership = { $ne: vehicle.dealership._id };
-    }
-    const similarCandidates = await vehicleRepository.find(similarFilters, { limit: 100 });
+    const similarCandidates = await vehicleRepository.findSimilarVehicles(
+      vehicle.category,
+      minPrice,
+      maxPrice,
+      currentDealershipId ? vehicle.dealership._id : null
+    );
 
     const sameIds = new Set(sameCandidates.map((c) => c._id.toString()));
     const filteredSimilarCandidates = similarCandidates.filter((c) => !sameIds.has(c._id.toString()));
