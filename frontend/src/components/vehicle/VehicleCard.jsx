@@ -70,11 +70,10 @@ function VehicleCard({ vehicle, onPurchase, isPurchasing, onSelect }) {
 
         {/* Decorative stock status badge */}
         <span
-          className={`absolute top-4 right-4 px-2.5 py-0.5 rounded-lg text-[9px] font-bold tracking-widest uppercase border z-10 backdrop-blur-md ${
-            isOutOfStock
-              ? 'bg-red-500/10 text-red-500 border-red-500/20'
-              : 'bg-emerald-500/10 text-emerald-500 border-emerald-500/20'
-          }`}
+          className={`absolute top-4 right-4 px-2.5 py-0.5 rounded-lg text-[9px] font-bold tracking-widest uppercase border z-10 backdrop-blur-md ${isOutOfStock
+            ? 'bg-red-500/10 text-red-500 border-red-500/20'
+            : 'bg-emerald-500/10 text-emerald-500 border-emerald-500/20'
+            }`}
         >
           {isOutOfStock ? 'Sold Out' : `${quantity} Available`}
         </span>
@@ -117,13 +116,12 @@ function VehicleCard({ vehicle, onPurchase, isPurchasing, onSelect }) {
               }
             }}
             disabled={(isOutOfStock && !hasNearbyStores) || isPurchasing}
-            className={`px-4 py-2.5 rounded-xl text-[10px] font-bold tracking-widest uppercase transition-all duration-300 flex items-center justify-center gap-1.5 cursor-pointer ${
-              isOutOfStock
-                ? hasNearbyStores
-                  ? 'bg-brand-red text-white hover:bg-red-600 shadow-lg shadow-brand-red/15 hover:shadow-brand-red/35'
-                  : 'bg-brand-surface border border-brand-border/40 text-brand-text-muted/40 cursor-not-allowed'
-                : 'bg-brand-red text-white hover:bg-red-600 shadow-lg shadow-brand-red/15 hover:shadow-brand-red/35'
-            }`}
+            className={`px-4 py-2.5 rounded-xl text-[10px] font-bold tracking-widest uppercase transition-all duration-300 flex items-center justify-center gap-1.5 cursor-pointer ${isOutOfStock
+              ? hasNearbyStores
+                ? 'bg-brand-red text-white hover:bg-red-600 shadow-lg shadow-brand-red/15 hover:shadow-brand-red/35'
+                : 'bg-brand-surface border border-brand-border/40 text-brand-text-muted/40 cursor-not-allowed'
+              : 'bg-brand-red text-white hover:bg-red-600 shadow-lg shadow-brand-red/15 hover:shadow-brand-red/35'
+              }`}
           >
             {isPurchasing ? (
               <>
@@ -149,7 +147,7 @@ function VehicleCard({ vehicle, onPurchase, isPurchasing, onSelect }) {
                 Processing
               </>
             ) : isOutOfStock ? (
-              hasNearbyStores ? 'View Nearby Availability stores' : 'Sold Out'
+              hasNearbyStores ? 'View Nearby' : 'Sold Out'
             ) : (
               <>
                 <svg

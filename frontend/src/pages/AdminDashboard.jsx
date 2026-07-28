@@ -67,9 +67,9 @@ function AdminDashboard() {
     try {
       const formData = new FormData();
 
-      // Append fields to FormData, skipping non-spec attributes
+      // Append fields to FormData, skipping non-spec attributes and dealership fields (enforced by backend)
       Object.keys(data).forEach((key) => {
-        if (['_id', 'createdBy', 'createdAt', 'updatedAt', 'images', '__v'].includes(key)) {
+        if (['_id', 'createdBy', 'createdAt', 'updatedAt', 'images', '__v', 'dealership', 'dealershipId'].includes(key)) {
           return;
         }
         if (data[key] !== undefined && data[key] !== null) {
