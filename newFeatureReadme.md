@@ -400,8 +400,18 @@ A new collection `dealerships` was created to manage physical locations:
 | **Sprint 17**| Automatic Showroom Mapping | Completed | Moved dealership assignment to the backend to assign new vehicles to the creator admin's showroom automatically. |
 | **Sprint 18**| Public Showroom Access | Completed | Made the showroom catalog public while protecting purchase actions and preserving user context on login redirection. |
 
+# Summary of Recommendation Match Conditions
+
+For quick reference, the matching rules used to populate out-of-stock suggestions are summarized below:
+
+| Recommendation Group | Matching Criteria | Dealership Condition | Price Bound | Inventory Status | Distance / Sort Ordering |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Same Cars** | Same `make` and `model` | Different dealership branch | N/A | In stock (`quantity > 0`) | Calculated using the **Haversine Formula** (sorted ascending, closest first) |
+| **Similar Cars** | Same vehicle `category` (excluding items in *Same Cars*) | Different dealership branch | Within `±20%` of target price | In stock (`quantity > 0`) | Calculated using the **Haversine Formula** (sorted ascending, closest first) |
+
 ---
 
 # Conclusion
 
 The enhancements introduced in **Feature Expansion 1** scale the single-showroom catalog of VeloceAuto into a secure, multi-showroom platform. By implementing geographic suggestions for sold-out cars, securing dealership assignments, and providing public showroom access with state-preserving checks, the platform optimizes the user experience while maintaining security and backward compatibility.
+
