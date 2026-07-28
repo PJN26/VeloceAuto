@@ -60,6 +60,12 @@ const seedVehicles = async () => {
     // eslint-disable-next-line no-console
     console.log('Seeded 3 dummy dealerships successfully!');
 
+    // Link the admin user to the first dealership (Downtown Detroit)
+    admin.dealershipId = seededDealerships[0]._id;
+    await admin.save();
+    // eslint-disable-next-line no-console
+    console.log('Assigned seeded dealership to admin user successfully!');
+
     // 2. Clear existing vehicles
     await Vehicle.deleteMany({});
     // eslint-disable-next-line no-console
