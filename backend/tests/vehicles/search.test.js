@@ -148,11 +148,11 @@ describe('GET /api/vehicles/search', () => {
     expect(res2.body.error.code).toBe('VALIDATION_ERROR');
   });
 
-  it('should fail with 401 when request is unauthorized', async () => {
+  it('should search successfully when request is unauthenticated', async () => {
     const res = await request(app).get('/api/vehicles/search?make=Toyota');
 
-    expect(res.statusCode).toBe(401);
-    expect(res.body.success).toBe(false);
-    expect(res.body.error.code).toBe('UNAUTHENTICATED');
+    expect(res.statusCode).toBe(200);
+    expect(res.body.success).toBe(true);
+    expect(res.body.data.vehicles).toBeDefined();
   });
 });

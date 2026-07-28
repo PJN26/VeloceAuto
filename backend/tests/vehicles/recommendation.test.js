@@ -270,10 +270,12 @@ describe('Nearby Recommendations API', () => {
   });
 
   describe('GET /api/vehicles/:id/nearby', () => {
-    it('should return 401 Unauthorized if request is missing authorization header', async () => {
+    it('should successfully return nearby recommendations even if unauthenticated', async () => {
       const res = await request(app).get(`/api/vehicles/${targetVehicleId}/nearby`);
-      expect(res.statusCode).toBe(401);
-      expect(res.body.success).toBe(false);
+      expect(res.statusCode).toBe(200);
+      expect(res.body.success).toBe(true);
+      expect(res.body.data.sameCars).toBeDefined();
+      expect(res.body.data.similarCars).toBeDefined();
     });
 
     it('should return 404 Resource Not Found if vehicle is not found', async () => {
