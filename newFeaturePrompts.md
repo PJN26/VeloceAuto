@@ -1110,4 +1110,50 @@ Return:
 
 Stop after Sprint 16.
 
+---
 
+# =====================================================
+# FEATURE EXPANSION 1
+# SPRINT 17 — AUTOMATIC DEALERSHIP ASSIGNMENT
+# =====================================================
+
+PROJECT
+
+VeloceAuto - Car Dealership Inventory System
+
+========================================================
+BACKGROUND
+========================================================
+
+Vehicles currently support dealership ownership.
+
+When creating a vehicle, dealership ownership should NOT be supplied by the frontend.
+
+Instead, the backend must automatically assign the vehicle to the authenticated inventory admin's dealership.
+
+This improves security by preventing dealership spoofing and simplifies the vehicle creation flow.
+
+========================================================
+OBJECTIVE
+========================================================
+
+Modify the vehicle creation flow so that every new vehicle is automatically assigned to the logged-in admin's dealership.
+
+The frontend must never send or select a dealership when creating a vehicle.
+
+========================================================
+FEATURE REQUIREMENTS
+========================================================
+
+1. Automatically assign the authenticated user's dealership to the vehicle.
+2. Ignore any client-provided `dealership` or `dealershipId` inside the request body.
+3. Reject vehicle creation if the authenticated user has no associated dealership mapping.
+
+========================================================
+GIT CHECKPOINTS
+========================================================
+
+Checkpoint 1: test: add automatic dealership assignment tests
+Checkpoint 2: feat: automatically assign dealership during vehicle creation
+Checkpoint 3: refactor: remove dealership input from vehicle creation flow
+Checkpoint 4: docs: document automatic dealership assignment

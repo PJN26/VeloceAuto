@@ -702,5 +702,19 @@ Sprint 16 integrates the nearby dealership recommendations directly into the cli
    - **Error State**: Gracefully displays a fallback message in case of fetch issues without affecting page stability.
    - **Theme & Styles**: Supports responsive grids and automatic Dark/Light mode theme syncing using CSS design variables.
 
+---
+
+## 31. Feature Expansion 1: Automatic Dealership Assignment (Sprint 17)
+
+Sprint 17 enhances database integrity, simplifies the UI creation flows, and improves catalog security by assigning newly created vehicles to the authenticated admin's dealership automatically.
+
+### Key Changes
+1. **User Schema Association**: Connected each admin/manager account with their physical showroom using a `dealershipId` ObjectId reference field pointing to the `Dealership` collection.
+2. **Backend Secure Assignment**: When a new vehicle is registered, the API controller queries the administrator's account profile to retrieve `dealershipId` and maps the new vehicle to it.
+3. **Spoofing Prevention**: Client requests attempting to send custom `dealership` or `dealershipId` parameters inside request bodies are ignored.
+4. **Validation Safeguards**: Checks if the admin account is associated with a showroom before executing the creation logic. If the dealership mapping is missing, rejects the request with a `400 Bad Request` validation error.
+5. **Form Cleanup**: Removed dealership selection fields from the frontend creation form modal and explicitly filtered out dealership parameters during submission payload assembly.
+
+
 
 

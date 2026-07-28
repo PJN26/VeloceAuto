@@ -5410,5 +5410,23 @@ Stop after Sprint 16.
 ### AI Usage Disclosure
 This sprint was implemented using Gemini AI assistance.
 
+---
 
+## Feature Expansion 1 - Sprint 17: Automatic Dealership Assignment
 
+### Objectives
+Modify the vehicle creation flow so that every new vehicle is automatically assigned to the logged-in admin's dealership. The frontend must never send or select a dealership when creating a vehicle.
+
+### Prompts
+1. Design database model updates to support mapping user accounts to dealerships using `dealershipId`.
+2. Update create vehicle route and repository methods on the backend to dynamically retrieve the creator admin's `dealershipId` and link the new vehicle to it.
+3. Exclude any client-supplied `dealership` or `dealershipId` attributes from incoming requests to prevent spoofing.
+4. Refactor the frontend vehicle creation form to remove all dealership inputs and drop selection fields.
+
+### AI Response Summary
+- Added `dealershipId` reference to the `User` schema.
+- Updated `VehicleService.js` to look up the creator admin and automatically assign `vehicle.dealership = admin.dealershipId`, throwing `NO_ASSOCIATED_DEALERSHIP` if the admin lacks an associated dealership mapping.
+- Handled `NO_ASSOCIATED_DEALERSHIP` inside `vehicleController.js` to return `400 Bad Request` validation error.
+- Updated `AdminDashboard.jsx` form submission handler to filter out `dealership` and `dealershipId` inputs from the client payload.
+- Added comprehensive integration tests in `tests/vehicles/assignment.test.js` validating all requirements.
+- Updated existing test suites to associate mock admin users with dealerships.
