@@ -88,32 +88,7 @@ function DashboardPlaceholder() {
     return () => clearInterval(interval);
   }, [page, debouncedFilters]);
 
-  // Handle restoration of vehicle details & purchase context after login redirect
-  useEffect(() => {
-    if (location.state?.selectVehicleId) {
-      const vehicleId = location.state.selectVehicleId;
-      const autoPurchase = location.state.autoPurchase;
 
-      const fetchAndSelect = async () => {
-        try {
-          const response = await api.get(`/vehicles/${vehicleId}`);
-          if (response.data?.success) {
-            const vehicle = response.data.data.vehicle;
-            setSelectedVehicle(vehicle);
-            if (autoPurchase && vehicle.quantity > 0) {
-              handlePurchase(vehicleId);
-            }
-          }
-        } catch (err) {
-          console.error('Failed to retrieve redirect vehicle context:', err);
-        }
-      };
-
-      fetchAndSelect();
-      // Clear location state to prevent repeat triggers on reload
-      navigate(location.pathname, { replace: true, state: {} });
-    }
-  }, [location.state, navigate, location.pathname]);
 
   // Handles vehicle purchase flow: triggers loading indicator, posts to backend,
   // optimistically updates inventory UI, and handles session token conflicts or rollbacks.
@@ -153,6 +128,33 @@ function DashboardPlaceholder() {
       setPurchasingId(null);
     }
   };
+
+  // Handle restoration of vehicle details & purchase context after login redirect
+  useEffect(() => {
+    if (location.state?.selectVehicleId) {
+      const vehicleId = location.state.selectVehicleId;
+      const autoPurchase = location.state.autoPurchase;
+
+      const fetchAndSelect = async () => {
+        try {
+          const response = await api.get(`/vehicles/${vehicleId}`);
+          if (response.data?.success) {
+            const vehicle = response.data.data.vehicle;
+            setSelectedVehicle(vehicle);
+            if (autoPurchase && vehicle.quantity > 0) {
+              handlePurchase(vehicleId);
+            }
+          }
+        } catch (err) {
+          console.error('Failed to retrieve redirect vehicle context:', err);
+        }
+      };
+
+      fetchAndSelect();
+      // Clear location state to prevent repeat triggers on reload
+      navigate(location.pathname, { replace: true, state: {} });
+    }
+  }, [location.state, navigate, location.pathname]);
 
   // Helper handler for search filter updates
   const handleFilterChange = (newFilters) => {
