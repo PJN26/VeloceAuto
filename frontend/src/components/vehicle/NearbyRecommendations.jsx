@@ -177,16 +177,16 @@ function NearbyRecommendations({ vehicleId, vehicleQuantity }) {
 
           {/* Card right: specs & dealership info */}
           <div className="flex-grow min-w-0">
-            <div className="flex justify-between items-start gap-1">
-              <div>
-                <h4 className="text-sm font-black text-brand-text truncate uppercase leading-tight">
+            <div className="flex justify-between items-start gap-2">
+              <div className="min-w-0">
+                <h4 className="text-sm font-black text-brand-text truncate uppercase leading-tight" title={`${recVehicle.make} ${recVehicle.model}`}>
                   {recVehicle.make} {recVehicle.model}
                 </h4>
-                <p className="text-[11px] text-brand-text-muted mt-0.5 font-semibold">
+                <p className="text-[11px] text-brand-text-muted mt-0.5 font-semibold truncate" title={dealership.name}>
                   {dealership.name}
                 </p>
               </div>
-              <span className="text-[10px] font-black text-brand-text-muted whitespace-nowrap bg-brand-surface border border-brand-border px-2 py-0.5 rounded-lg">
+              <span className="text-[10px] font-black text-brand-text whitespace-nowrap bg-brand-surface border border-brand-border px-2 py-0.5 rounded-lg flex-shrink-0">
                 ${recVehicle.price.toLocaleString()}
               </span>
             </div>
