@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { useForm } from 'react-hook-form';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link, useNavigate, useLocation } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import toast from 'react-hot-toast';
 import { useAuth } from '../context/AuthContext';
@@ -8,17 +8,15 @@ import { useAuth } from '../context/AuthContext';
 function Login() {
   const { login, isAuthenticated, user } = useAuth();
   const navigate = useNavigate();
+  const location = useLocation();
   const [loading, setLoading] = useState(false);
 
   React.useEffect(() => {
     if (isAuthenticated && user) {
-      if (user.role === 'admin') {
-        navigate('/admin', { replace: true });
-      } else {
-        navigate('/dashboard', { replace: true });
-      }
+      const from = location.state?.from || (user.role === 'admin' ? '/admin' : '/dashboard');
+      navigate(from, { replace: true, state: location.state });
     }
-  }, [isAuthenticated, user, navigate]);
+  }, [isAuthenticated, user, navigate, location.state]);
 
   const {
     register,
@@ -38,11 +36,8 @@ function Login() {
     try {
       const res = await login(data.email, data.password);
       toast.success('Welcome back!', { id: toastId });
-      if (res.data.user.role === 'admin') {
-        navigate('/admin');
-      } else {
-        navigate('/dashboard');
-      }
+      const from = location.state?.from || (res.data.user.role === 'admin' ? '/admin' : '/dashboard');
+      navigate(from, { state: location.state });
     } catch (err) {
       const errorMsg = err.message || 'Invalid email or password.';
       toast.error(errorMsg, { id: toastId });

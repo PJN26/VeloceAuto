@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { useLocation, useNavigate } from 'react-router-dom';
 import toast from 'react-hot-toast';
 import { motion } from 'framer-motion';
 import api from '../services/api';
@@ -7,6 +8,8 @@ import VehicleCard from '../components/vehicle/VehicleCard';
 import VehicleDetailsModal from '../components/vehicle/VehicleDetailsModal';
 
 function DashboardPlaceholder() {
+  const location = useLocation();
+  const navigate = useNavigate();
   const [vehicles, setVehicles] = useState([]);
   const [pagination, setPagination] = useState({
     currentPage: 1,
@@ -84,6 +87,33 @@ function DashboardPlaceholder() {
     // Clean up interval on unmount
     return () => clearInterval(interval);
   }, [page, debouncedFilters]);
+
+  // Handle restoration of vehicle details & purchase context after login redirect
+  useEffect(() => {
+    if (location.state?.selectVehicleId) {
+      const vehicleId = location.state.selectVehicleId;
+      const autoPurchase = location.state.autoPurchase;
+
+      const fetchAndSelect = async () => {
+        try {
+          const response = await api.get(`/vehicles/${vehicleId}`);
+          if (response.data?.success) {
+            const vehicle = response.data.data.vehicle;
+            setSelectedVehicle(vehicle);
+            if (autoPurchase && vehicle.quantity > 0) {
+              handlePurchase(vehicleId);
+            }
+          }
+        } catch (err) {
+          console.error('Failed to retrieve redirect vehicle context:', err);
+        }
+      };
+
+      fetchAndSelect();
+      // Clear location state to prevent repeat triggers on reload
+      navigate(location.pathname, { replace: true, state: {} });
+    }
+  }, [location.state, navigate, location.pathname]);
 
   // Handles vehicle purchase flow: triggers loading indicator, posts to backend,
   // optimistically updates inventory UI, and handles session token conflicts or rollbacks.
