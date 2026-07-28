@@ -42,6 +42,22 @@ const createVehicleSchema = Joi.object({
   image: Joi.string().allow('', null).optional().messages({
     'string.base': 'Image must be a string',
   }),
+  color: Joi.string().trim().required().messages({
+    'string.empty': 'Color is required',
+    'any.required': 'Color is required',
+  }),
+  transmission: Joi.string().trim().required().messages({
+    'string.empty': 'Transmission is required',
+    'any.required': 'Transmission is required',
+  }),
+  fuelType: Joi.string().trim().required().messages({
+    'string.empty': 'Fuel Type is required',
+    'any.required': 'Fuel Type is required',
+  }),
+  bodyType: Joi.string().trim().required().messages({
+    'string.empty': 'Body Type is required',
+    'any.required': 'Body Type is required',
+  }),
   dealership: Joi.string().regex(/^[0-9a-fA-F]{24}$/).optional().messages({
     'string.pattern.base': 'Invalid dealership ID format',
   }),
@@ -83,6 +99,18 @@ const updateVehicleSchema = Joi.object({
   }),
   image: Joi.string().allow('', null).optional().messages({
     'string.base': 'Image must be a string',
+  }),
+  color: Joi.string().trim().min(1).optional().messages({
+    'string.empty': 'Color cannot be empty',
+  }),
+  transmission: Joi.string().trim().min(1).optional().messages({
+    'string.empty': 'Transmission cannot be empty',
+  }),
+  fuelType: Joi.string().trim().min(1).optional().messages({
+    'string.empty': 'Fuel Type cannot be empty',
+  }),
+  bodyType: Joi.string().trim().min(1).optional().messages({
+    'string.empty': 'Body Type cannot be empty',
   }),
   dealership: Joi.string().regex(/^[0-9a-fA-F]{24}$/).optional().messages({
     'string.pattern.base': 'Invalid dealership ID format',
