@@ -291,6 +291,10 @@ npm run test
 *   `year`: Required integer between 1886 and 2100.
 *   `vin`: Required unique non-empty string.
 *   `price`: Required positive floating-point number.
+*   `color`: Required non-empty string.
+*   `transmission`: Required non-empty string.
+*   `fuelType`: Required non-empty string.
+*   `bodyType`: Required non-empty string (Body Style).
 *   `mileage`: Optional non-negative integer (defaults to 0).
 *   `status`: Optional string enum `['available', 'reserved', 'sold']` (defaults to `'available'`).
 *   `images`: Optional array of image URL strings.
