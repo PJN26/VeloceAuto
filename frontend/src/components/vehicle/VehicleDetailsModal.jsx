@@ -136,7 +136,7 @@ function VehicleDetailsModal({ vehicle, onClose, onPurchase, isPurchasing }) {
             {/* Right Column: Car Details / Purchase Panel */}
             <div className="flex flex-col justify-between h-full">
               <div>
-                <div className="flex justify-between items-baseline gap-2">
+                <div className="flex justify-between items-baseline gap-2 pr-12">
                   <h2 className="text-2xl md:text-4xl font-black text-brand-text uppercase tracking-tight leading-tight">
                     {make}
                   </h2>
