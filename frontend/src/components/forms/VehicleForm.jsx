@@ -51,6 +51,10 @@ function VehicleForm({ vehicle, onSubmit, onClose, isSubmitting }) {
       mileage: 0,
       quantity: 1,
       status: 'available',
+      color: '',
+      transmission: '',
+      fuelType: '',
+      bodyType: '',
     },
   });
 
@@ -254,6 +258,74 @@ function VehicleForm({ vehicle, onSubmit, onClose, isSubmitting }) {
               </div>
               {errors.status && (
                 <p className="mt-1.5 text-xs text-red-500 font-medium">{errors.status.message}</p>
+              )}
+            </div>
+          </div>
+
+          <div className="grid grid-cols-2 gap-4">
+            {/* Color */}
+            <div>
+              <label className="block text-[10px] font-bold text-brand-text-muted uppercase tracking-widest mb-2">
+                Color *
+              </label>
+              <input
+                type="text"
+                {...register('color', { required: 'Color is required' })}
+                className="w-full bg-brand-bg border border-brand-border/50 focus:border-brand-red focus:ring-2 focus:ring-brand-red/10 rounded-xl px-4 py-2.5 text-sm text-brand-text placeholder-brand-text-muted/40 transition-all outline-none"
+                placeholder="e.g. Red"
+              />
+              {errors.color && (
+                <p className="mt-1.5 text-xs text-red-500 font-medium">{errors.color.message}</p>
+              )}
+            </div>
+
+            {/* Body Style */}
+            <div>
+              <label className="block text-[10px] font-bold text-brand-text-muted uppercase tracking-widest mb-2">
+                Body Style *
+              </label>
+              <input
+                type="text"
+                {...register('bodyType', { required: 'Body Style is required' })}
+                className="w-full bg-brand-bg border border-brand-border/50 focus:border-brand-red focus:ring-2 focus:ring-brand-red/10 rounded-xl px-4 py-2.5 text-sm text-brand-text placeholder-brand-text-muted/40 transition-all outline-none"
+                placeholder="e.g. Sedan"
+              />
+              {errors.bodyType && (
+                <p className="mt-1.5 text-xs text-red-500 font-medium">{errors.bodyType.message}</p>
+              )}
+            </div>
+          </div>
+
+          <div className="grid grid-cols-2 gap-4">
+            {/* Transmission */}
+            <div>
+              <label className="block text-[10px] font-bold text-brand-text-muted uppercase tracking-widest mb-2">
+                Transmission *
+              </label>
+              <input
+                type="text"
+                {...register('transmission', { required: 'Transmission is required' })}
+                className="w-full bg-brand-bg border border-brand-border/50 focus:border-brand-red focus:ring-2 focus:ring-brand-red/10 rounded-xl px-4 py-2.5 text-sm text-brand-text placeholder-brand-text-muted/40 transition-all outline-none"
+                placeholder="e.g. Automatic"
+              />
+              {errors.transmission && (
+                <p className="mt-1.5 text-xs text-red-500 font-medium">{errors.transmission.message}</p>
+              )}
+            </div>
+
+            {/* Fuel Type */}
+            <div>
+              <label className="block text-[10px] font-bold text-brand-text-muted uppercase tracking-widest mb-2">
+                Fuel Type *
+              </label>
+              <input
+                type="text"
+                {...register('fuelType', { required: 'Fuel Type is required' })}
+                className="w-full bg-brand-bg border border-brand-border/50 focus:border-brand-red focus:ring-2 focus:ring-brand-red/10 rounded-xl px-4 py-2.5 text-sm text-brand-text placeholder-brand-text-muted/40 transition-all outline-none"
+                placeholder="e.g. Gasoline"
+              />
+              {errors.fuelType && (
+                <p className="mt-1.5 text-xs text-red-500 font-medium">{errors.fuelType.message}</p>
               )}
             </div>
           </div>
