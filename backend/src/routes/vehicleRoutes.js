@@ -37,20 +37,18 @@ router.post(
   vehicleController.create
 );
 
-router.get('/', authenticateUser, vehicleController.list);
+router.get('/', vehicleController.list);
 
 router.get(
   '/search',
-  authenticateUser,
   validate({ query: searchVehicleSchema }),
   vehicleController.search
 );
 
-router.get('/:id', authenticateUser, vehicleController.getById);
+router.get('/:id', vehicleController.getById);
 
 router.get(
   '/:id/nearby',
-  authenticateUser,
   validate({ params: idParamSchema }),
   vehicleController.getNearbyRecommendations
 );

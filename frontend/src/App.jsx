@@ -4,6 +4,7 @@ import { Toaster } from 'react-hot-toast';
 import { AuthProvider } from './context/AuthContext';
 import { ThemeProvider } from './context/ThemeContext';
 import ProtectedRoute from './routes/ProtectedRoute';
+import Layout from './components/layout/Layout';
 import Login from './pages/Login';
 import Register from './pages/Register';
 import DashboardPlaceholder from './pages/DashboardPlaceholder';
@@ -22,15 +23,19 @@ function App() {
             <Route path="/login" element={<Login />} />
             <Route path="/register" element={<Register />} />
 
-            {/* Protected Customer/Manager/Admin Routes */}
-            <Route element={<ProtectedRoute />}>
+            {/* Layout Wrapper with Navbar/Footer */}
+            <Route element={<Layout />}>
               <Route path="/dashboard" element={<DashboardPlaceholder />} />
-              <Route path="/profile" element={<Profile />} />
-            </Route>
 
-            {/* Role-Protected Admin Routes */}
-            <Route element={<ProtectedRoute allowedRoles={['admin']} />}>
-              <Route path="/admin" element={<AdminDashboard />} />
+              {/* Protected Customer/Manager/Admin Routes */}
+              <Route element={<ProtectedRoute />}>
+                <Route path="/profile" element={<Profile />} />
+              </Route>
+
+              {/* Role-Protected Admin Routes */}
+              <Route element={<ProtectedRoute allowedRoles={['admin']} />}>
+                <Route path="/admin" element={<AdminDashboard />} />
+              </Route>
             </Route>
 
             {/* Fallback to Root */}
