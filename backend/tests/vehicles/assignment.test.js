@@ -105,6 +105,9 @@ describe('Automatic Dealership Assignment API tests', () => {
     price: 45000,
     mileage: 5,
     category: 'Coupe',
+    transmission: 'Manual',
+    fuelType: 'Gasoline',
+    bodyType: 'Coupe',
     status: 'available',
     description: 'Automatic assignment test vehicle',
   };

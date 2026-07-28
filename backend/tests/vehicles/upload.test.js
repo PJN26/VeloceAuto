@@ -45,6 +45,10 @@ describe('Vehicle Image Upload', () => {
       .field('year', 2022)
       .field('vin', '1234567890HONDACV')
       .field('price', 22000)
+      .field('color', 'Black')
+      .field('transmission', 'Manual')
+      .field('fuelType', 'Gasoline')
+      .field('bodyType', 'Sedan')
       .attach('image', Buffer.from('dummy image content'), 'test.png');
 
     expect(res.statusCode).toBe(201);
@@ -61,6 +65,10 @@ describe('Vehicle Image Upload', () => {
       .field('year', 2022)
       .field('vin', '1234567890HONDACV')
       .field('price', 22000)
+      .field('color', 'Black')
+      .field('transmission', 'Manual')
+      .field('fuelType', 'Gasoline')
+      .field('bodyType', 'Sedan')
       .attach('image', Buffer.from('dummy doc content'), 'test.pdf');
 
     expect(res.statusCode).toBe(400);
@@ -79,6 +87,10 @@ describe('Vehicle Image Upload', () => {
       .field('year', 2022)
       .field('vin', '1234567890HONDACV')
       .field('price', 22000)
+      .field('color', 'Black')
+      .field('transmission', 'Manual')
+      .field('fuelType', 'Gasoline')
+      .field('bodyType', 'Sedan')
       .attach('image', largeBuffer, 'test.png');
 
     expect(res.statusCode).toBe(400);
