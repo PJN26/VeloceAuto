@@ -10,13 +10,31 @@ describe('Vehicle Management', () => {
   let customerToken;
   let adminUser;
 
+  let mockDealershipId;
+
   beforeEach(async () => {
+    // Insert a mock dealership
+    const dealRes = await mongoose.connection.db.collection('dealerships').insertOne({
+      name: 'Base Dealership',
+      address: '100 Base Blvd',
+      city: 'Detroit',
+      state: 'MI',
+      country: 'USA',
+      phone: '313-555-9000',
+      latitude: 42.0,
+      longitude: -83.0,
+      createdAt: new Date(),
+      updatedAt: new Date(),
+    });
+    mockDealershipId = dealRes.insertedId;
+
     // Insert an admin user
     const adminRes = await mongoose.connection.db.collection('users').insertOne({
       name: 'Admin User',
       email: 'admin@example.com',
       password: 'hashedpassword',
       role: 'admin',
+      dealershipId: mockDealershipId,
       createdAt: new Date(),
       updatedAt: new Date(),
     });
@@ -29,6 +47,7 @@ describe('Vehicle Management', () => {
       email: 'manager@example.com',
       password: 'hashedpassword',
       role: 'manager',
+      dealershipId: mockDealershipId,
       createdAt: new Date(),
       updatedAt: new Date(),
     });

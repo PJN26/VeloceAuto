@@ -19,6 +19,16 @@ class VehicleController {
         data: { vehicle },
       });
     } catch (error) {
+      if (error.code === 'NO_ASSOCIATED_DEALERSHIP') {
+        return res.status(400).json({
+          success: false,
+          error: {
+            code: 'VALIDATION_ERROR',
+            message: 'One or more input fields failed validation rules. Admin has no associated dealership.',
+            details: [{ field: 'dealership', issue: error.message }],
+          },
+        });
+      }
       if (error.code === 'DUPLICATE_VIN') {
         return res.status(400).json({
           success: false,

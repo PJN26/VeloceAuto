@@ -14,12 +14,27 @@ describe('Dealership Foundation', () => {
   let adminUser;
 
   beforeEach(async () => {
+    // Insert a mock dealership
+    const dealRes = await mongoose.connection.db.collection('dealerships').insertOne({
+      name: 'Base Dealership',
+      address: '100 Base Blvd',
+      city: 'Detroit',
+      state: 'MI',
+      country: 'USA',
+      phone: '313-555-9000',
+      latitude: 42.0,
+      longitude: -83.0,
+      createdAt: new Date(),
+      updatedAt: new Date(),
+    });
+
     // Insert an admin user for API request authentication
     const adminRes = await mongoose.connection.db.collection('users').insertOne({
       name: 'Admin User',
       email: 'admin@example.com',
       password: 'hashedpassword',
       role: 'admin',
+      dealershipId: dealRes.insertedId,
       createdAt: new Date(),
       updatedAt: new Date(),
     });
@@ -319,6 +334,12 @@ describe('Dealership Foundation', () => {
       };
       const dealership = new Dealership(dealershipData);
       const savedDealership = await dealership.save();
+
+      // Temporarily assign savedDealership._id to admin's dealershipId
+      await mongoose.connection.db.collection('users').updateOne(
+        { _id: adminUser.id },
+        { $set: { dealershipId: savedDealership._id } }
+      );
 
       const newVehiclePayload = {
         make: 'Toyota',

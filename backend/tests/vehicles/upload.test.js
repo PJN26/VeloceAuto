@@ -9,12 +9,27 @@ describe('Vehicle Image Upload', () => {
   let adminToken;
 
   beforeEach(async () => {
+    // Insert a mock dealership
+    const dealRes = await mongoose.connection.db.collection('dealerships').insertOne({
+      name: 'Base Dealership',
+      address: '100 Base Blvd',
+      city: 'Detroit',
+      state: 'MI',
+      country: 'USA',
+      phone: '313-555-9000',
+      latitude: 42.0,
+      longitude: -83.0,
+      createdAt: new Date(),
+      updatedAt: new Date(),
+    });
+
     // Insert an admin user
     const adminRes = await mongoose.connection.db.collection('users').insertOne({
       name: 'Admin User',
       email: 'admin@example.com',
       password: 'hashedpassword',
       role: 'admin',
+      dealershipId: dealRes.insertedId,
       createdAt: new Date(),
       updatedAt: new Date(),
     });

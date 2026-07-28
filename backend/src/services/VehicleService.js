@@ -1,5 +1,6 @@
 const mongoose = require('mongoose');
 const vehicleRepository = require('../repositories/VehicleRepository');
+const userRepository = require('../repositories/UserRepository');
 const { uploadToCloudinary } = require('../utils/cloudinary');
 const { calculateHaversineDistance } = require('../utils/geo');
 
@@ -12,6 +13,14 @@ class VehicleService {
    */
   async createVehicle(vehicleData, file, userId) {
     const { vin } = vehicleData;
+
+    // Retrieve authenticated user to fetch associated dealershipId
+    const user = await userRepository.findById(userId);
+    if (!user || !user.dealershipId) {
+      const error = new Error('Admin user has no associated dealership');
+      error.code = 'NO_ASSOCIATED_DEALERSHIP';
+      throw error;
+    }
 
     const existingVehicle = await vehicleRepository.findByVin(vin);
     if (existingVehicle) {
@@ -26,8 +35,15 @@ class VehicleService {
       imageUrl = result.secure_url;
     }
 
-    const vehicle = await vehicleRepository.create({
+    // Ignore dealership fields from request payload and enforce the admin's dealershipId
+    const sanitizedVehicleData = {
       ...vehicleData,
+      dealership: user.dealershipId,
+    };
+    delete sanitizedVehicleData.dealershipId;
+
+    const vehicle = await vehicleRepository.create({
+      ...sanitizedVehicleData,
       image: imageUrl,
       createdBy: userId,
     });
