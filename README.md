@@ -719,6 +719,19 @@ Sprint 17 enhances database integrity, simplifies the UI creation flows, and imp
 4. **Validation Safeguards**: Checks if the admin account is associated with a showroom before executing the creation logic. If the dealership mapping is missing, rejects the request with a `400 Bad Request` validation error.
 5. **Form Cleanup**: Removed dealership selection fields from the frontend creation form modal and explicitly filtered out dealership parameters during submission payload assembly.
 
+---
+
+## 32. Feature Expansion 1: Public Inventory & Protected Purchase (Sprint 18)
+
+Sprint 18 opens up the showroom inventory for anonymous visitors, allowing them to browse, search, filter, and view vehicle details and nearby dealership recommendations without signing in. However, purchasing a vehicle remains a strictly protected action that enforces authentication both on the frontend and backend.
+
+### Key Changes
+1. **Public Route Access**: Removed authentication requirements on GET requests for vehicle listings, details, search, and nearby recommendations.
+2. **Protected Purchase Flow**: Enforces Bearer JWT verification on the purchase POST route. Unauthenticated purchase attempts are blocked and return a `401 Unauthorized` response.
+3. **Seamless Login Redirection**: Unauthenticated visitors who click the purchase buttons on the frontend are redirected to the Login page. Their current vehicle context (ID) and purchase intent are stored in React Router's location state.
+4. **Context Restoration**: Upon successful login, the application automatically redirects the user back to the showroom, re-opens the specific vehicle details modal, and completes the purchase transaction instantly without losing context.
+
+
 
 
 

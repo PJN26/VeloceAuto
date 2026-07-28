@@ -5428,5 +5428,388 @@ Modify the vehicle creation flow so that every new vehicle is automatically assi
 - Updated `VehicleService.js` to look up the creator admin and automatically assign `vehicle.dealership = admin.dealershipId`, throwing `NO_ASSOCIATED_DEALERSHIP` if the admin lacks an associated dealership mapping.
 - Handled `NO_ASSOCIATED_DEALERSHIP` inside `vehicleController.js` to return `400 Bad Request` validation error.
 - Updated `AdminDashboard.jsx` form submission handler to filter out `dealership` and `dealershipId` inputs from the client payload.
+
+---
+
+## Feature Expansion 1 - Sprint 18: Public Showroom & Protected Purchase
+
+### Objectives
+Allow anonymous showroom guests to browse, search, and filter the vehicle catalog and view nearby recommendations without authentication. Require authentication only when attempting to purchase a vehicle, and gracefully redirect unauthenticated purchase attempts to the login flow while preserving user context.
+
+### Prompt
+```text
+# =====================================================
+# FEATURE EXPANSION 1
+# SPRINT 18 — PUBLIC INVENTORY & PROTECTED PURCHASE
+# =====================================================
+
+PROJECT
+
+VeloceAuto - Car Dealership Inventory System
+
+========================================================
+BACKGROUND
+========================================================
+
+Currently, authentication is required before users can access the inventory.
+
+The application should instead allow anyone to browse available vehicles.
+
+However, purchasing a vehicle must remain a protected action.
+
+This improves the shopping experience while maintaining secure purchasing.
+
+========================================================
+OBJECTIVE
+========================================================
+
+Allow anonymous visitors to:
+
+- View the inventory
+- Search vehicles
+- Filter vehicles
+- View vehicle details
+- View nearby availability
+
+Require authentication only when attempting to purchase a vehicle.
+
+========================================================
+FUNCTIONAL REQUIREMENTS
+========================================================
+
+Public users should be able to:
+
+✓ Browse inventory
+
+✓ Search vehicles
+
+✓ Filter vehicles
+
+✓ View vehicle details
+
+✓ View nearby recommendations
+
+without signing in.
+
+========================================================
+PURCHASE AUTHORIZATION
+========================================================
+
+Purchasing must require authentication.
+
+If an unauthenticated user clicks:
+
+Buy Now
+
+or
+
+Purchase
+
+The application should:
+
+1.
+
+Prevent purchase.
+
+2.
+
+Redirect to Login
+
+OR
+
+Open Login Modal
+
+(depending on the existing application design)
+
+3.
+
+After successful login,
+
+return the user to the same vehicle.
+
+========================================================
+BACKEND
+========================================================
+
+Update route protection.
+
+Public routes:
+
+GET /api/vehicles
+
+GET /api/vehicles/:id
+
+GET /api/vehicles/search
+
+GET /api/vehicles/:id/nearby
+
+Protected routes:
+
+POST purchase
+
+Vehicle CRUD
+
+Restock
+
+Admin operations
+
+========================================================
+FRONTEND
+========================================================
+
+Visitors should access the inventory without authentication.
+
+Vehicle cards should behave normally.
+
+Vehicle Details should remain accessible.
+
+========================================================
+PURCHASE BUTTON
+========================================================
+
+Authenticated user
+
+↓
+
+Show
+
+Buy Now
+
+Unauthenticated user
+
+↓
+
+Show
+
+Login to Purchase
+
+OR
+
+Buy Now
+
+which redirects to Login
+
+The design should match the existing UI.
+
+========================================================
+USER EXPERIENCE
+========================================================
+
+The user should never lose context.
+
+Example:
+
+Visitor
+
+↓
+
+Views Toyota Corolla
+
+↓
+
+Clicks Buy Now
+
+↓
+
+Login
+
+↓
+
+Returns to Toyota Corolla
+
+↓
+
+Completes purchase
+
+========================================================
+SECURITY
+========================================================
+
+Do NOT rely on frontend checks.
+
+Backend must still verify authentication before processing a purchase.
+
+Anonymous purchase requests must return:
+
+401 Unauthorized
+
+========================================================
+TESTING (TDD)
+========================================================
+
+Write tests first.
+
+Required tests:
+
+✓ anonymous users can browse inventory
+
+✓ anonymous users can search vehicles
+
+✓ anonymous users can view vehicle details
+
+✓ anonymous users can view nearby recommendations
+
+✓ anonymous users cannot purchase
+
+✓ authenticated users can purchase
+
+✓ unauthorized purchase returns 401
+
+✓ existing admin functionality still works
+
+All previous tests must continue passing.
+
+========================================================
+BACKWARD COMPATIBILITY
+========================================================
+
+Do NOT modify:
+
+Admin Login
+
+Vehicle CRUD
+
+Restock
+
+Nearby Recommendation Engine
+
+Automatic Dealership Assignment
+
+Image Upload
+
+========================================================
+CODE QUALITY
+========================================================
+
+Reuse existing authentication middleware.
+
+Avoid duplicated authorization logic.
+
+Keep controllers thin.
+
+========================================================
+GIT CHECKPOINTS
+========================================================
+
+Checkpoint 1
+
+test: add public inventory authorization tests
+
+--------------------------------------------------------
+
+Checkpoint 2
+
+feat: allow public inventory browsing
+
+--------------------------------------------------------
+
+Checkpoint 3
+
+feat: protect purchase endpoint
+
+--------------------------------------------------------
+
+Checkpoint 4
+
+feat: redirect anonymous users to login before purchase
+
+--------------------------------------------------------
+
+Checkpoint 5
+
+docs: update authentication flow documentation
+
+Each commit must include:
+
+- Meaningful commit body
+- AI usage disclosure
+- Co-authored-by: ChatGPT <AI@users.noreply.github.com>
+
+========================================================
+DOCUMENTATION
+========================================================
+
+Update README.md
+
+Add:
+
+Public Inventory Browsing
+
+Protected Purchase Flow
+
+Authentication Changes
+
+Append this sprint prompt to:
+
+PROMPTS.md
+
+Append this sprint prompt to:
+
+newFeaturePrompts.md
+
+Never overwrite either file.
+
+========================================================
+QUALITY REVIEW
+========================================================
+
+Before completing:
+
+Run tests
+
+Run lint
+
+Verify public browsing
+
+Verify protected purchase
+
+Verify admin operations
+
+Verify nearby recommendations
+
+Verify responsive behavior
+
+Remove:
+
+console.log
+
+TODO
+
+FIXME
+
+========================================================
+SPRINT SUMMARY
+========================================================
+
+Return:
+
+1. Public Routes
+2. Protected Routes
+3. Backend Changes
+4. Frontend Changes
+5. Authentication Flow
+6. Tests Added
+7. Backward Compatibility Verification
+8. Files Modified
+9. Build Status
+10. Git History
+
+Stop after Sprint 18.
+```
+
+### AI Response Summary
+- Removed `authenticateUser` middleware from listing, search, details, and nearby recommendations endpoints on the backend.
+- Created `publicInventory.test.js` verifying anonymous access and purchase authorization constraints.
+- Refactored `search.test.js` and `recommendation.test.js` to expect 200 OK for public request scenarios.
+- Created `Layout.jsx` shell component to house common Navbar/Footer rendering.
+- Nested public `/dashboard` route alongside protected `/profile` and `/admin` routes in `App.jsx`.
+- Cleaned up `ProtectedRoute.jsx` to delegate layout duties to `Layout.jsx` wrapper.
+- Updated `VehicleCard.jsx` and `VehicleDetailsModal.jsx` to render "Login to Purchase" when unauthenticated and navigate to login.
+- Modified `Login.jsx` to navigate to the target route stored in the router state after authentication.
+- Configured `DashboardPlaceholder.jsx` to parse context restoration states, open target modal details, and execute auto-purchasing.
+
+### AI Usage Disclosure
+This sprint was implemented using Gemini AI assistance.
+
 - Added comprehensive integration tests in `tests/vehicles/assignment.test.js` validating all requirements.
 - Updated existing test suites to associate mock admin users with dealerships.
