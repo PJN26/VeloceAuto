@@ -59,8 +59,8 @@ function VehicleForm({ vehicle, onSubmit, onClose, isSubmitting }) {
   });
 
   return (
-    <div className="fixed inset-0 z-50 overflow-y-auto flex items-center justify-center p-4 bg-zinc-950/85 backdrop-blur-sm">
-      <div className="bg-brand-card border border-brand-border/40 rounded-3xl max-w-xl w-full p-6 md:p-8 shadow-2xl relative animate-in fade-in zoom-in-95 duration-300">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-zinc-950/85 backdrop-blur-sm">
+      <div className="bg-brand-card border border-brand-border/40 rounded-3xl max-w-xl w-full max-h-[95vh] md:max-h-[90vh] flex flex-col p-6 md:p-8 shadow-2xl relative animate-in fade-in zoom-in-95 duration-300">
         {/* Header */}
         <div className="flex justify-between items-center mb-6">
           <h2 className="text-lg font-black uppercase text-brand-text tracking-tight">
@@ -83,7 +83,8 @@ function VehicleForm({ vehicle, onSubmit, onClose, isSubmitting }) {
         </div>
 
         {/* Form */}
-        <form onSubmit={handleSubmit(handleFormSubmitLocal)} className="space-y-5">
+        <form onSubmit={handleSubmit(handleFormSubmitLocal)} className="flex flex-col flex-grow min-h-0">
+          <div className="flex-grow overflow-y-auto pr-2 space-y-5 mb-4 scrollbar-thin scroll-smooth">
           <div className="grid grid-cols-2 gap-4">
             {/* Make */}
             <div>
@@ -387,9 +388,10 @@ function VehicleForm({ vehicle, onSubmit, onClose, isSubmitting }) {
               </div>
             </div>
           </div>
+        </div>
 
           {/* Action Buttons */}
-          <div className="flex justify-end gap-3 mt-8 border-t border-brand-border/30 pt-6">
+          <div className="flex justify-end gap-3 mt-4 border-t border-brand-border/30 pt-4 flex-shrink-0">
             <button
               type="button"
               onClick={onClose}
