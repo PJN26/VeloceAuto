@@ -1,11 +1,15 @@
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import NearbyRecommendations from './NearbyRecommendations';
+import { useNavigate } from 'react-router-dom';
+import { useAuth } from '../../context/AuthContext';
 import api from '../../services/api';
 
 function VehicleDetailsModal({ vehicle, onClose, onPurchase, isPurchasing }) {
   const isOutOfStock = vehicle ? vehicle.quantity === 0 : false;
   const [hasNearbyStores, setHasNearbyStores] = useState(false);
+  const { isAuthenticated } = useAuth();
+  const navigate = useNavigate();
 
   useEffect(() => {
     if (!vehicle || !isOutOfStock) {
@@ -204,6 +208,14 @@ function VehicleDetailsModal({ vehicle, onClose, onPurchase, isPurchasing }) {
                   onClick={() => {
                     if (isOutOfStock && hasNearbyStores) {
                       scrollToRecommendations();
+                    } else if (!isAuthenticated) {
+                      navigate('/login', {
+                        state: {
+                          from: '/dashboard',
+                          selectVehicleId: _id,
+                          autoPurchase: true,
+                        },
+                      });
                     } else {
                       onPurchase(_id);
                     }
@@ -242,6 +254,8 @@ function VehicleDetailsModal({ vehicle, onClose, onPurchase, isPurchasing }) {
                     </>
                   ) : isOutOfStock ? (
                     hasNearbyStores ? 'View Nearby Availability stores' : 'Sold Out'
+                  ) : !isAuthenticated ? (
+                    'Login to Purchase'
                   ) : (
                     <>
                       <svg

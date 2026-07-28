@@ -1,11 +1,15 @@
 import React, { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
+import { useNavigate } from 'react-router-dom';
+import { useAuth } from '../../context/AuthContext';
 import api from '../../services/api';
 
 function VehicleCard({ vehicle, onPurchase, isPurchasing, onSelect }) {
   const { _id, make, model, category, price, quantity, year, image } = vehicle;
   const isOutOfStock = quantity === 0;
   const [hasNearbyStores, setHasNearbyStores] = useState(false);
+  const { isAuthenticated } = useAuth();
+  const navigate = useNavigate();
 
   useEffect(() => {
     if (!isOutOfStock) {
@@ -111,6 +115,14 @@ function VehicleCard({ vehicle, onPurchase, isPurchasing, onSelect }) {
               e.stopPropagation();
               if (isOutOfStock && hasNearbyStores) {
                 onSelect();
+              } else if (!isAuthenticated) {
+                navigate('/login', {
+                  state: {
+                    from: '/dashboard',
+                    selectVehicleId: _id,
+                    autoPurchase: true,
+                  },
+                });
               } else {
                 onPurchase(_id);
               }
@@ -148,6 +160,8 @@ function VehicleCard({ vehicle, onPurchase, isPurchasing, onSelect }) {
               </>
             ) : isOutOfStock ? (
               hasNearbyStores ? 'View Nearby' : 'Sold Out'
+            ) : !isAuthenticated ? (
+              'Login to Purchase'
             ) : (
               <>
                 <svg
